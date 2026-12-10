@@ -1,0 +1,387 @@
+---
+// Every token and part of the page on one sheet, to judge by screenshot against the app (L3). Not
+// linked from the page and kept out of search engines. Each colour's hex is read from tokens.css
+// itself, so the sheet cannot drift from it.
+import Layout from "../layouts/Layout.astro";
+import Section from "../components/Section.astro";
+import Dot from "../components/Dot.astro";
+import Keys from "../components/Keys.astro";
+import Download from "../components/Download.astro";
+import Shot from "../components/Shot.astro";
+import tokens from "../styles/tokens.css?raw";
+// stand-in: the board mockup until the real app's (L7).
+import boardCalm from "../assets/shots/atelier-board-calm.png";
+
+const hex = (token: string) =>
+  tokens.match(new RegExp(`--${token}: (#[0-9a-f]{6});`))?.[1]?.toUpperCase() ?? "";
+
+// [token, the app's constant (theme.rs `colour`), what it is for]
+const colours = [
+  ["ground", "GROUND", "the page"],
+  ["hairline", "HAIRLINE", "a frame, a rule"],
+  ["text", "TEXT", "primary"],
+  ["text-secondary", "TEXT_SECONDARY", "secondary"],
+  ["border", "BORDER", "a key's chip, selection"],
+  ["idle-ring", "IDLE_RING", "the idle dot"],
+  ["quiet", "QUIET", "the done dot"],
+  ["agent", "AGENT", "an agent working"],
+  ["you", "YOU", "you can act"],
+  ["you-hover", "YOU_HOVER", "the button, pointed at"],
+  ["failed", "FAILED", "failure"],
+  ["automation", "AUTOMATION", "automation"],
+] as const;
+
+// [token, the app's constant (theme.rs `text`) or `page`, weight, what it is for, a sample]
+const sizes = [
+  ["headline", "page", 600, "the hero's headline only", "Never leave an agent waiting."],
+  ["title", "PREVIEW_TITLE", 600, "a section's title", "One dot. Everywhere."],
+  [
+    "reading",
+    "page",
+    400,
+    "paragraphs",
+    "Lime while an agent works. Blue when it is waiting on you. On the sidebar, the board, the tab and the status bar, so you always know where you are needed.",
+  ],
+  ["body", "BODY", 400, "the app's UI on the page", "brew install --cask atelier"],
+  ["meta", "META", 600, "task titles on cards", "Drag tasks between columns"],
+  ["meta", "META", 400, "labels, captions, meta", "drag-cards · 12m"],
+] as const;
+
+const spaces = [4, 8, 16, 24, 32, 48] as const;
+
+// [state, what the app says of it]
+const dots = [
+  ["idle", "idle"],
+  ["working", "working"],
+  ["waiting", "waiting on you"],
+  ["failed", "check failed"],
+  ["done", "done"],
+  ["automating", "hooks running"],
+] as const;
+---
+
+<Layout
+  title="Frame: the page's tokens and parts"
+  description="Every token and part of the Atelier landing page, for review."
+  noindex
+>
+  <main>
+    <Section title="The page's frame" eyebrow="/frame · not linked · noindex">
+      <p>
+        Every token and part the page is built from, to judge against the app. Values from the
+        atelier repo's <code>crates/app/src/theme.rs</code>, in <code>src/styles/tokens.css</code>.
+      </p>
+    </Section>
+
+    <Section title="Colour" eyebrow="tokens.css · theme.rs colour">
+      <ul class="swatches">
+        {colours.map(([token, constant, use]) => (
+          <li>
+            <span class:list={["swatch", token]} />
+            <span class="meta">
+              {constant}
+              <br />
+              {hex(token)}
+              <br />
+              {use}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section title="Type" eyebrow="tokens.css · theme.rs text · one family, two weights">
+      <ul class="rows">
+        {sizes.map(([token, constant, weight, use, sample]) => (
+          <li>
+            <span class="meta">
+              {`--size-${token}`}
+              <br />
+              {constant} · {weight}
+              <br />
+              {use}
+            </span>
+            <span class:list={["sample", token, { semibold: weight === 600 }]}>{sample}</span>
+          </li>
+        ))}
+        <li>
+          <span class="meta">
+            secondary tone
+            <br />
+            any size
+          </span>
+          <span class="sample body secondary">Resize the PTY</span>
+        </li>
+      </ul>
+    </Section>
+
+    <Section title="Space" eyebrow="tokens.css · theme.rs space · 4 · 8 · 16 · 24 · 32 · 48">
+      <ul class="rows">
+        {spaces.map((space) => (
+          <li>
+            <span class="meta">{`--space-${space}`}</span>
+            <span class:list={["bar", `space-${space}`]} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section title="Dot" eyebrow="Dot.astro · dot.rs">
+      <ul class="rows">
+        {dots.map(([state, says]) => (
+          <li>
+            <span class="meta">{state}</span>
+            <span class="said">
+              <Dot state={state} />
+              {says}
+            </span>
+          </li>
+        ))}
+        <li>
+          <span class="meta">the status bar</span>
+          <span class="said">
+            <Dot state="working" />2 agents working<span class="separator">·</span>
+            <Dot state="waiting" />1 waiting on you
+          </span>
+        </li>
+        <li>
+          <span class="meta">dots side by side</span>
+          <span class="said">
+            <span class="dots">
+              <Dot state="working" />
+              <Dot state="working" />
+              <Dot state="waiting" />
+              <Dot state="idle" />
+            </span>
+            web
+          </span>
+        </li>
+      </ul>
+      <p class="meta note">
+        Working and automating breathe on one clock; with reduced motion they hold still at full.
+      </p>
+    </Section>
+
+    <Section title="Keys" eyebrow="Keys.astro · chrome.rs key_hint">
+      <ul class="rows">
+        <li>
+          <span class="meta">beside its action</span>
+          <span class="said">
+            send to Claude Code <Keys keys="⌘L" />
+          </span>
+        </li>
+        <li>
+          <span class="meta">in a sentence</span>
+          <span class="sentence">
+            <Keys keys="⇧⌘U" /> takes you to the next agent waiting on you, from anywhere.
+          </span>
+        </li>
+        <li>
+          <span class="meta">one key</span>
+          <span class="said">
+            <Keys keys="↵" /> send
+          </span>
+        </li>
+      </ul>
+    </Section>
+
+    <Section title="Download" eyebrow="Download.astro · form.rs solid_button · src/site.ts">
+      <div class="download">
+        <Download />
+        <p class="meta">
+          The page's one solid blue: in the hero and at the close, nowhere else. Its words and
+          target wait on L0 call 2; until then it says "Get early access" and leads nowhere.
+        </p>
+      </div>
+    </Section>
+
+    <Section title="Shot" eyebrow="Shot.astro · AVIF, WebP, PNG · on a hairline">
+      <Shot
+        src={boardCalm}
+        alt="The Atelier board: four columns of tasks (todo, in-progress, review, done), two tasks in progress with lime dots, and the status bar reading 2 agents working."
+        caption="stand-in: atelier-board-calm, the mockup, until the app's own screenshot (L7)"
+      />
+    </Section>
+  </main>
+</Layout>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  code {
+    font-family: var(--font);
+    font-size: var(--size-body);
+  }
+
+  .meta {
+    font-size: var(--size-meta);
+    line-height: var(--leading);
+    color: var(--text-secondary);
+  }
+
+  .note {
+    margin-top: var(--space-24);
+  }
+
+  /* Colour */
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16ch, 1fr));
+    gap: var(--space-24) var(--space-16);
+  }
+
+  .swatches li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .swatch {
+    height: var(--space-48);
+  }
+
+  .ground {
+    background: var(--ground);
+    box-shadow: inset 0 0 0 var(--hairline-width) var(--border);
+  }
+  .hairline {
+    background: var(--hairline);
+  }
+  .text {
+    background: var(--text);
+  }
+  .text-secondary {
+    background: var(--text-secondary);
+  }
+  .border {
+    background: var(--border);
+  }
+  .idle-ring {
+    background: var(--idle-ring);
+  }
+  .quiet {
+    background: var(--quiet);
+  }
+  .agent {
+    background: var(--agent);
+  }
+  .you {
+    background: var(--you);
+  }
+  .you-hover {
+    background: var(--you-hover);
+  }
+  .failed {
+    background: var(--failed);
+  }
+  .automation {
+    background: var(--automation);
+  }
+
+  /* Rows: a label, then what it shows, over a hairline (the mockup's). */
+
+  .rows li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: var(--space-24);
+    align-items: baseline;
+    padding-block: var(--space-16);
+    border-bottom: var(--hairline-width) solid var(--hairline);
+  }
+
+  .rows li:first-child {
+    padding-top: 0;
+  }
+
+  /* Type */
+
+  .sample {
+    overflow-wrap: anywhere;
+  }
+  .sample.headline {
+    font-size: var(--size-headline);
+    line-height: var(--leading-title);
+  }
+  .sample.title {
+    font-size: var(--size-title);
+    line-height: var(--leading-title);
+  }
+  .sample.reading {
+    max-width: var(--measure);
+    font-size: var(--size-reading);
+    line-height: var(--leading-reading);
+  }
+  .sample.body {
+    font-size: var(--size-body);
+    line-height: var(--leading);
+  }
+  .sample.meta {
+    color: var(--text);
+  }
+  .semibold {
+    font-weight: var(--weight-semibold);
+  }
+  .secondary {
+    color: var(--text-secondary);
+  }
+
+  /* Space */
+
+  .bar {
+    height: var(--space-8);
+    background: var(--quiet);
+  }
+  .space-4 {
+    width: var(--space-4);
+  }
+  .space-8 {
+    width: var(--space-8);
+  }
+  .space-16 {
+    width: var(--space-16);
+  }
+  .space-24 {
+    width: var(--space-24);
+  }
+  .space-32 {
+    width: var(--space-32);
+  }
+  .space-48 {
+    width: var(--space-48);
+  }
+
+  /* Dot, Keys: drawn at the app's sizes. */
+
+  .said {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dot-label-gap);
+    font-size: var(--size-meta);
+    line-height: var(--leading);
+  }
+
+  .sentence {
+    font-size: var(--size-reading);
+  }
+
+  .separator {
+    color: var(--quiet);
+  }
+
+  .dots {
+    display: inline-flex;
+    gap: var(--dot-gap);
+  }
+
+  .download {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+  }
+</style>
