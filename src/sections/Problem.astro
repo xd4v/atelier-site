@@ -1,0 +1,74 @@
+---
+// 2. The problem (`docs/positioning.md` §7): anxiety, the arc's first feeling. Its one picture,
+// the page's only "before", is drawn in the page's own type: nine identical terminal tabs, one
+// with a small blue dot nobody can see.
+import Section from "../components/Section.astro";
+import Dot from "../components/Dot.astro";
+
+const tabs = Array.from({ length: 9 }, (_, i) => i);
+// The one waiting: low, in the middle, where no eye lands first.
+const waiting = 7;
+---
+
+<Section title="Agents got fast. Your attention didn't." id="the-problem">
+  <p>
+    You started three agents on three tasks. One is done. One has been asking permission to run{" "}
+    <code>cargo test</code> for twelve minutes. You will find out which when you click through every
+    tab. Terminals have no idea what they are for.
+  </p>
+  <ul
+    class="tabs"
+    role="img"
+    aria-label="Nine identical terminal tabs, each called zsh. One has a small blue dot."
+  >
+    {tabs.map((i) => (
+      <li>
+        zsh
+        {i === waiting && (
+          <span class="waiting">
+            <Dot state="waiting" />
+          </span>
+        )}
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  code {
+    font-family: var(--font);
+    font-size: var(--size-body);
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+    max-width: var(--measure);
+    margin: var(--space-32) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A tab as a terminal draws one: its name, centred, on a hairline. */
+  .tabs li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: var(--button-height);
+    border: var(--hairline-width) solid var(--hairline);
+    border-radius: var(--radius);
+    font-size: var(--size-meta);
+    line-height: var(--leading);
+    color: var(--text-secondary);
+  }
+
+  /* At the tab's edge, off its name, so the tab reads as identical as the rest. */
+  .waiting {
+    position: absolute;
+    right: var(--space-8);
+    display: flex;
+  }
+</style>

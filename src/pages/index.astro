@@ -1,6 +1,8 @@
 ---
-// A placeholder until L4 writes the hero. The page's frame (tokens, parts) is on /frame.
+// The page, top to bottom (`docs/positioning.md` §7): each section is its own file in src/sections.
 import Layout from "../layouts/Layout.astro";
+import Hero from "../sections/Hero.astro";
+import Problem from "../sections/Problem.astro";
 ---
 
 <Layout
@@ -8,21 +10,7 @@ import Layout from "../layouts/Layout.astro";
   description="Run Claude Code, Codex and pi side by side. Every task gets its own space, and one dot tells you which agent is waiting on you."
 >
   <main>
-    <h1>Never leave an agent waiting.</h1>
+    <Hero />
+    <Problem />
   </main>
 </Layout>
-
-<style>
-  main {
-    display: grid;
-    place-items: center;
-    min-height: 100svh;
-  }
-
-  h1 {
-    font-size: var(--size-headline);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-title);
-    text-align: center;
-  }
-</style>
