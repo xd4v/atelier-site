@@ -62,6 +62,17 @@ The site sells a fast native app; it must be fast itself.
 `pnpm check` runs `astro check` (types, `astro/tsconfigs/strictest`), `prettier --check` and
 `astro build`. CI runs it on every push and pull request. Run it before every commit.
 
+## Review and hosting
+
+A task's work is looked at on this Mac, not on Vercel: when the task moves to review, the
+board's hook runs `scripts/preview.sh`, which builds the task's copy, serves it in the background
+and opens it in David's browser; done stops it. Run it yourself to see the page as built
+(`sh scripts/preview.sh`, it prints the URL); `pnpm dev` while working.
+
+Vercel builds `main` only, and `main` is production (`task/*` branches do not deploy:
+`vercel.json`). Every build costs build minutes, so push a task's branch when it moves to review,
+not after each commit.
+
 ## Hard rules
 
 - **No emoji**, anywhere: copy, code, comments, commits, docs. Reach for type, a glyph, a dot,
