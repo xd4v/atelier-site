@@ -1,0 +1,31 @@
+---
+// A key hint as the app draws one beside what it does (`send to Claude Code ⌘L`): the whole
+// shortcut in one chip, a hairline border, the meta size (atelier repo, crates/app/src/chrome.rs
+// `key_hint`).
+interface Props {
+  /** The shortcut as the app shows it, modifiers first: `⌘L`, `⇧⌘U`, `↵`. */
+  keys: string;
+}
+
+const { keys } = Astro.props;
+---
+
+<kbd>{keys}</kbd>
+
+<style>
+  kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: var(--key-height);
+    padding-inline: var(--key-pad);
+    border: var(--hairline-width) solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--font);
+    font-size: var(--size-meta);
+    color: var(--text);
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+// A section of the page: the space over and under it, its title, an optional quiet line over the
+// title (the eyebrow), and its text kept to the app's reading measure.
+interface Props {
+  title: string;
+  /** A quiet line over the title, in the app's meta size and secondary tone. */
+  eyebrow?: string;
+  /** The section's anchor, for a link to it. */
+  id?: string;
+}
+
+const { title, eyebrow, id } = Astro.props;
+---
+
+<section id={id}>
+  <header>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2>{title}</h2>
+  </header>
+  <slot />
+</section>
+
+<style>
+  section {
+    padding-block: var(--section-space);
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--eyebrow-gap);
+    margin-bottom: var(--title-gap);
+  }
+
+  .eyebrow {
+    font-size: var(--size-meta);
+    line-height: var(--leading);
+    color: var(--text-secondary);
+  }
+
+  h2 {
+    max-width: var(--measure);
+    font-size: var(--size-title);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-title);
+  }
+
+  section :global(p) {
+    max-width: var(--measure);
+  }
+</style>

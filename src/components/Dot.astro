@@ -1,0 +1,84 @@
+---
+// The app's dot (atelier repo, crates/app/src/dot.rs; decisions.md §7): one 6 px dot, a meaning
+// each. Working breathes lime and automating breathes violet, as the app's do: on one shared
+// clock, so every breathing dot on the page rises and falls together; under reduced motion they
+// hold still at full, as the app's do. Plain CSS, no script.
+type State = "idle" | "working" | "waiting" | "done" | "failed" | "automating";
+
+interface Props {
+  state: State;
+  /** What the dot says, for a screen reader; none when words beside it already say it. */
+  label?: string;
+}
+
+const { state, label } = Astro.props;
+---
+
+<span
+  class:list={["dot", state]}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+></span>
+
+<style>
+  .dot {
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+  }
+
+  /* Queued, no agent yet: a hollow ring. */
+  .idle {
+    border: var(--hairline-width) solid var(--idle-ring);
+  }
+
+  .working {
+    background: var(--agent);
+  }
+
+  /* Your move. */
+  .waiting {
+    background: var(--you);
+  }
+
+  /* In the last column it goes quiet. */
+  .done {
+    background: var(--quiet);
+  }
+
+  .failed {
+    background: var(--failed);
+  }
+
+  /* Its column's hooks are running. */
+  .automating {
+    background: var(--automation);
+  }
+
+  /*
+   * dot.rs `breath_opacity`: from the floor to full and back in one breath, each half eased with
+   * CSS's ease-in-out, which the app's curve copies. Every dot starts with the page, so they share
+   * a clock.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .working,
+    .automating {
+      animation: breathe var(--breath) ease-in-out infinite;
+    }
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: var(--breath-floor);
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+</style>
