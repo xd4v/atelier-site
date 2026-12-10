@@ -40,7 +40,6 @@ export interface Step {
   metas?: Record<string, string>;
   working?: number;
   waiting?: number;
-  review?: number;
   /** A card that just changed, lit a moment. */
   flash?: string;
   /** The banner comes in (true) or goes (false). */
@@ -63,7 +62,6 @@ export const steps: Step[] = [
     },
     working: 3,
     waiting: 0,
-    review: 2,
   },
   {
     at: 2600,
@@ -98,7 +96,6 @@ export const steps: Step[] = [
     },
     working: 2,
     waiting: 0,
-    review: 3,
     flash: "esc",
   },
   { at: 14500, reset: true },
@@ -110,7 +107,6 @@ export interface State {
   metas: Record<string, string>;
   working: number;
   waiting: number;
-  review: number;
 }
 
 /** The board as it stands after `step`, from `state`. */
@@ -121,7 +117,6 @@ export function apply(state: State, step: Step): State {
     metas: { ...state.metas, ...step.metas },
     working: step.working ?? state.working,
     waiting: step.waiting ?? state.waiting,
-    review: step.review ?? state.review,
   };
 }
 
@@ -133,7 +128,6 @@ export function first(): State {
     metas: {},
     working: 0,
     waiting: 0,
-    review: 0,
   };
   return apply(empty, steps[0] ?? { at: 0 });
 }
@@ -168,14 +162,13 @@ export function board(state: State): string {
     .join("");
 }
 
-/** The status bar. */
+/** The status bar: agents working and waiting on you, as the app's says it (decisions.md §7). */
 export function status(state: State): string {
-  const { working, waiting, review } = state;
+  const { working, waiting } = state;
   let line = `<span class="it"><i class="dot working"></i>${working} agent${working > 1 ? "s" : ""} working</span>`;
   if (waiting) {
     line += `<span class="sep">·</span><span class="it lk"><i class="dot waiting"></i>${waiting} waiting on you</span>`;
   }
-  line += `<span class="sep">·</span><span class="lk">${review} to review</span>`;
   line += '<span class="r"><kbd class="key" id="kbd">⇧⌘U</kbd>&nbsp; next waiting</span>';
   return line;
 }

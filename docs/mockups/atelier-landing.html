@@ -753,10 +753,9 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
       const dx=(b.left-a.left)/sc,dy=(b.top-a.top)/sc;if(Math.abs(dx)+Math.abs(dy)<1)return;
       e.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'});});
     if(flash){const f=board.querySelector('[data-id="'+flash+'"]');if(f)f.classList.add('flash');}
-    const w=st.work,q=st.wait,r=st.review;
+    const w=st.work,q=st.wait;
     let h='<span class="it"><i class="dot working"></i>'+w+' agent'+(w>1?'s':'')+' working</span>';
     if(q)h+='<span class="sep">·</span><span class="it lk"><i class="dot waiting"></i>'+q+' waiting on you</span>';
-    h+='<span class="sep">·</span><span class="lk">'+r+' to review</span>';
     h+='<span class="r"><kbd class="key" id="kbd">⇧⌘U</kbd>&nbsp; next waiting</span>';
     sbar.innerHTML=h;
     const dots=[];['esc','ren','drag'].forEach(id=>{if(st.cols['ongoing'].includes(id))dots.push(st.s[id]||'idle');});
