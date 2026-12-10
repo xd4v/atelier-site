@@ -1,0 +1,93 @@
+/*
+ * The page's tokens: every colour, size, space and duration a component uses. Each is the app's
+ * (atelier repo, crates/app/src/theme.rs; decisions.md §16; mockups/atelier-type-and-colour.html),
+ * named after the theme constant it copies, so a change there is easy to carry over. The few a
+ * page needs and the app has not (a headline, reading text, the space between sections) say so,
+ * each one dial.
+ */
+
+:root {
+  /* Colour: theme.rs `colour` (the greys in core/src/ink.rs, which `colour` reads). */
+  --ground: #0e0f13; /* GROUND_HEX */
+  --hairline: #1d1e24; /* HAIRLINE */
+  --text: #e6e6ea; /* TEXT_HEX */
+  --text-secondary: #8b8d98; /* TEXT_SECONDARY_HEX, ink::SECONDARY */
+  --border: #2a2b32; /* BORDER: input borders, a key's chip */
+  --selection: #2a2b32; /* §16: selected text is washed in this grey, blue stays for acting */
+  --agent: #c9ff3b; /* AGENT: lime, only where an agent is working */
+  --you: #7c9cff; /* YOU: blue, only where you can act */
+  --you-hover: #a3b8ff; /* YOU_HOVER */
+  --on-you: var(--ground); /* ON_YOU: text on the solid blue */
+  --failed: #ff7a6b; /* FAILED, ink::FAILED: coral, only for failure; text and dots, never fills */
+  --automation: #ae88ba; /* AUTOMATION, ink::AUTOMATION: violet, what your files run for you */
+  --idle-ring: #5c5f6b; /* IDLE_RING */
+  --quiet: #4a4c55; /* QUIET, ink::QUIET: the done dot */
+
+  /* Type: theme.rs `text`. One family, two weights. */
+  --font: var(--font-mono), monospace; /* FAMILY; --font-mono is Astro's, astro.config.mjs */
+  --weight-regular: 400; /* REGULAR */
+  --weight-semibold: 600; /* SEMIBOLD */
+  /*
+   * Sizes: the app's two (META, BODY) and its one exception (PREVIEW_TITLE), plus two a page needs,
+   * on the same 7:6 step, rounded to the 4 px grid.
+   */
+  --size-meta: 12px; /* META: labels, captions, the line under a screenshot */
+  --size-body: 14px; /* BODY: the app's UI as drawn on the page (key hints, `brew install`) */
+  --size-reading: 16px; /* page only: paragraphs */
+  --size-title: 20px; /* PREVIEW_TITLE: a section's title */
+  --size-headline: 40px; /* page only: the hero's headline, nowhere else */
+  --leading: 1.5; /* LINE_HEIGHT */
+  --leading-reading: 1.6; /* layout::PREVIEW_LINE_HEIGHT: a markdown preview's text */
+  --leading-title: 1.3; /* PREVIEW_TITLE_LINE_HEIGHT: a title that wraps stays one block */
+  /* layout::PREVIEW_MEASURE is 62 characters; a monospaced `ch` is one character. */
+  --measure: 62ch;
+
+  /* Space: theme.rs `space`, 4 · 8 · 16 · 24 · 32 · 48. */
+  --space-4: 4px; /* S4 */
+  --space-8: 8px; /* S8 */
+  --space-16: 16px; /* S16 */
+  --space-24: 24px; /* S24 */
+  --space-32: 32px; /* S32 */
+  --space-48: 48px; /* S48 */
+
+  /* Measures: theme.rs `layout`. */
+  --hairline-width: 1px; /* HAIRLINE */
+  --radius: 4px; /* RADIUS */
+  --dot: 6px; /* DOT */
+  --dot-gap: var(--space-4); /* DOT_GAP: dots side by side */
+  --dot-label-gap: var(--space-8); /* STATUS_DOT_GAP: a dot and its words */
+  --key-height: 18px; /* KEY_HINT_HEIGHT: a key said in a chip (`⌘L`) */
+  --key-pad: 5px; /* KEY_HINT_PAD_X */
+  --button-height: 32px; /* BUTTON_HEIGHT */
+  --button-pad: var(--space-16); /* BUTTON_PAD_X */
+
+  /* Motion: theme.rs `motion`, the working dot's breath (§7, dot.rs `breath_opacity`). */
+  --breath: 2400ms; /* BREATH */
+  --breath-floor: 0.3; /* BREATH_FLOOR */
+
+  /*
+   * The page: no app value to copy, so each is a dial. Its width is the app's widest measure
+   * (layout::TIMELINE_MAX_WIDTH); its side padding grows from a phone's to the app's main area's
+   * (MAIN_PAD, 48); sections sit twice the scale's top step apart, the way the mockups' pages do.
+   */
+  --page-width: 1040px;
+  --page-pad: var(--space-16);
+  --section-space: 64px;
+  --title-gap: var(--space-16); /* a section's title to its text (PREVIEW_H1_SPACE's under) */
+  --eyebrow-gap: var(--space-8); /* an eyebrow to its title */
+}
+
+/* A tablet, and the app's smallest window (layout::WINDOW_MIN_SIZE). */
+@media (min-width: 640px) {
+  :root {
+    --page-pad: var(--space-24);
+  }
+}
+
+/* Wide enough for the page's width and the app's own side padding. */
+@media (min-width: 1136px) {
+  :root {
+    --page-pad: var(--space-48);
+    --section-space: 96px;
+  }
+}
