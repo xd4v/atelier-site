@@ -1,0 +1,48 @@
+---
+// The page's frame: the document, its head and the font. L3 brings the tokens; until then the
+// two colours below are the app's (atelier repo, crates/app/src/theme.rs `GROUND`, `TEXT`).
+import Analytics from "@vercel/analytics/astro";
+import { Font } from "astro:assets";
+import { VERCEL_ENV } from "astro:env/server";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <Font cssVariable="--font-mono" preload />
+  </head>
+  <body>
+    <slot />
+    {
+      // Vercel Web Analytics: the page's only client JavaScript. Cookieless, served from this
+      // site's own /_vercel/insights/, and built into production only, so a preview visit does
+      // not count. In <body>, not <head>: its <vercel-analytics> element would end the head
+      // early, and the browser ignores a CSP <meta> outside the head.
+      VERCEL_ENV === "production" && <Analytics />
+    }
+  </body>
+</html>
+
+<style is:global>
+  html {
+    background: #0e0f13;
+    color: #e6e6ea;
+    font-family: var(--font-mono);
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+  }
+</style>

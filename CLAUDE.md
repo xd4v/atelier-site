@@ -48,7 +48,12 @@ The site sells a fast native app; it must be fast itself.
   the commit says it too.
 - **No UI framework, no CSS framework.** Astro components and plain CSS with custom properties.
 - **Fonts are self-hosted** (`src/assets/fonts`, subset by `scripts/subset-fonts.sh` from the
-  app's own files), never from a font CDN. No third-party scripts, no tracking.
+  app's own files), never from a font CDN. No third-party scripts. The one measure is Vercel
+  Web Analytics (David, 10 December 2026): cookieless, served from the site's own domain, on
+  production only, its script the page's only client JavaScript. Nothing else counts visitors.
+- **The Content-Security-Policy stays self only.** Astro writes it into each page
+  (`security.csp` in `astro.config.mjs`), hashing every inline style and script; the other
+  headers are in `vercel.json`. Never add `'unsafe-inline'` or another origin to it.
 - **Keep dependencies to a bare minimum.** Take one only for what is genuinely out of reach, and
   say why in the commit that adds it.
 

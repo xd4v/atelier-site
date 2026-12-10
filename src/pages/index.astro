@@ -1,40 +1,18 @@
 ---
-// A placeholder so L2 has something to deploy. L3 brings the tokens and the layout; until then
-// the two colours below are the app's (atelier repo, crates/app/src/theme.rs `GROUND`, `TEXT`).
-import { Font } from "astro:assets";
+// A placeholder so L2 has something to deploy. L3 brings the tokens and the page's parts.
+import Layout from "../layouts/Layout.astro";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Atelier: a native Mac workspace for running coding agents</title>
-    <meta
-      name="description"
-      content="Run Claude Code, Codex and pi side by side. Every task gets its own space, and one dot tells you which agent is waiting on you."
-    />
-    <Font cssVariable="--font-mono" preload />
-  </head>
-  <body>
-    <main>
-      <h1>Never leave an agent waiting.</h1>
-    </main>
-  </body>
-</html>
+<Layout
+  title="Atelier: a native Mac workspace for running coding agents"
+  description="Run Claude Code, Codex and pi side by side. Every task gets its own space, and one dot tells you which agent is waiting on you."
+>
+  <main>
+    <h1>Never leave an agent waiting.</h1>
+  </main>
+</Layout>
 
-<style is:global>
-  html {
-    background: #0e0f13;
-    color: #e6e6ea;
-    font-family: var(--font-mono);
-    color-scheme: dark;
-  }
-
-  body {
-    margin: 0;
-  }
-
+<style>
   main {
     display: grid;
     place-items: center;
