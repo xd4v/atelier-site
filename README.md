@@ -1,7 +1,7 @@
 # atelier-site
 
-The landing page for Atelier: one static page, Astro and plain CSS, no client JavaScript but
-Vercel Web Analytics on production.
+The landing page for Atelier: one static page, Astro and plain CSS, a few small scripts where the
+page moves, and Vercel Web Analytics on production.
 
 ```sh
 nvm use        # Node from .nvmrc
@@ -17,4 +17,5 @@ Hosted on Vercel, from `main` only: `main` is production, task branches do not d
 
 What the page says is [`docs/positioning.md`](docs/positioning.md); how to work here is
 [`CLAUDE.md`](CLAUDE.md). The fonts are JetBrains Mono (SIL Open Font License,
-`src/assets/fonts/OFL.txt`), subset from the app's own files by `scripts/subset-fonts.sh`.
+`src/assets/fonts/OFL.txt`), subset from the app's own files, and Archivo (SIL Open Font License,
+`src/assets/fonts/OFL-Archivo.txt`), from google/fonts, both by `scripts/subset-fonts.sh`.

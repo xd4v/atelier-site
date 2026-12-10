@@ -57,5 +57,23 @@ export default defineConfig({
         ],
       },
     },
+    {
+      // The brand's face for the site's words (atelier repo, brand/design-system/05-type.md):
+      // Archivo from google/fonts, variable, its width fixed and its weights 400 to 700 kept, subset
+      // by scripts/subset-fonts.sh.
+      provider: fontProviders.local(),
+      name: "Archivo",
+      cssVariable: "--font-sans",
+      fallbacks: ["Helvetica Neue", "Arial", "sans-serif"],
+      options: {
+        variants: [
+          {
+            src: ["./src/assets/fonts/Archivo.woff2"],
+            weight: "400 700",
+            style: "normal",
+          },
+        ],
+      },
+    },
   ],
 });
