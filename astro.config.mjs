@@ -1,8 +1,38 @@
 // @ts-check
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig, envField, fontProviders } from "astro/config";
 
 // Static output, no adapter: one page needs no server.
 export default defineConfig({
+  env: {
+    schema: {
+      // Set by Vercel at build time; unset on this Mac and in CI. Only production loads analytics.
+      VERCEL_ENV: envField.enum({
+        context: "server",
+        access: "public",
+        values: ["production", "preview", "development"],
+        optional: true,
+      }),
+    },
+  },
+  // No Markdown on the page; Shiki's inline styles would not pass the policy below anyway.
+  markdown: { syntaxHighlight: false },
+  security: {
+    // The Content-Security-Policy, as a <meta> Astro writes into each page: it hashes the inline
+    // <style>s (the font's @font-face rules, the page's CSS) and scripts, so neither directive
+    // needs 'unsafe-inline'. 'self' is for the analytics script (/_vercel/insights/script.js).
+    // frame-ancestors has no effect in a <meta>, so it is a header (vercel.json), with the
+    // other headers.
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "base-uri 'none'",
+        "form-action 'self'",
+        "object-src 'none'",
+      ],
+      scriptDirective: { resources: ["'self'"] },
+      styleDirective: { resources: ["'self'"] },
+    },
+  },
   fonts: [
     {
       // The app's family (atelier repo, crates/app/src/theme.rs `FAMILY`), subset by
