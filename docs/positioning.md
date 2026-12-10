@@ -222,11 +222,14 @@ hype, no mascots).
 
 ## 7. The page, top to bottom
 
-The page should look like the app: dark ground `#0E0F13`, JetBrains Mono, hairlines, real
-screenshots. **And it should obey the app's colour rules:** lime only where an agent is working
-(the breathing dot in the hero), blue only where you can act (the download button, and nothing
-else), coral only for failure. The page itself teaches the language of the dot before anyone
-installs.
+The page should look like the app: dark ground `#0E0F13`, hairlines, the product itself. Its look
+is David's mockup, `docs/mockups/atelier-landing.html` (10 December 2026): Archivo for the page's
+words, in bone for headlines, and JetBrains Mono for the product's (brand/design-system/05-type.md);
+the product drawn in HTML at its own size and scaled to fit, live where it moves. **And it should
+obey the app's colour rules:** lime only where an agent is working (the breathing dots in the
+hero), blue only where you can act (the download button, the page's only solid blue; inside a
+drawing of the app, where the app draws it), coral only for failure. The page itself teaches the
+language of the dot before anyone installs.
 
 **The arc: anxiety, relief, confidence, pride.** The page is one story, told in four feelings.
 Anxiety: nine tabs, an agent stuck since lunch (the problem). Relief: one dot tells you where
@@ -238,13 +241,15 @@ Every section belongs to one of the four; a section that belongs to none is cut.
 
 - **Headline:** **Never leave an agent waiting.**
 - **Sub:** Atelier is a native Mac workspace for running coding agents in parallel. Every task gets
-  its own terminals, branch and markdown file, and one dot, everywhere, tells you which agent is
-  working and which is waiting on you.
-- **Button (the one solid blue):** Download for Mac. Under it, quiet: `brew install --cask
-atelier` · free for solo use · Claude Code, Codex, pi and any CLI agent. **confirm** the cask
-  name and the price line; before launch the button is "Get early access".
-- **Visual:** the board (`atelier-board-calm`), live: two dots breathe lime, one turns blue, the
-  status bar reads `2 agents working · 1 waiting on you`. No laptop frame, no gradient.
+  its own terminals, branch and markdown file, and **one dot, everywhere, tells you which agent is
+  working and which is waiting on you.** (the last clause in the primary tone)
+- **Button (the one solid blue):** Download for Mac, and beside it `brew install --cask a5r` with
+  a copy button. Under them, quiet: free for solo use · Claude Code, Codex, pi and any CLI agent.
+  **confirm** the cask name (L0 calls 1 and 2) and the price line (L0 call 3).
+- **Visual:** the board, drawn live: three agents breathe lime; one turns blue, asking permission,
+  and a macOS banner slides in (`Claude Code needs permission`); ⇧⌘U is pressed, it works again;
+  a task slides into review on its own. The status bar reads `2 agents working · 1 waiting on you`
+  while one waits. No laptop frame, no gradient.
 
 Headline alternatives, in order of preference: "Run five agents. Miss none." / "See every agent.
 Answer the one that needs you." / "Agents do the work. You sign off."
@@ -252,11 +257,14 @@ Answer the one that needs you." / "Agents do the work. You sign off."
 ### 2. The problem
 
 - **Heading:** Agents got fast. Your attention didn't.
+- **Label:** the problem · 9 tabs
 - **Body:** You started three agents on three tasks. One is done. One has been asking permission
   to run `cargo test` for twelve minutes. You will find out which when you click through every
-  tab. Terminals have no idea what they are for.
-- **Visual:** a plain grid of nine identical terminal tabs, one with a small blue dot nobody can
-  see. Restraint: this is the only "before" image.
+  tab. **Terminals have no idea what they are for.**
+- **Visual:** a terminal window with nine tabs named only for what runs in them (`zsh`, `claude`,
+  `node`, `cargo`), one with a blue dot too small to see; the tab in front shows an agent that
+  finished a while ago. Restraint: this is the only "before" image.
+- **Under it:** You have nine tabs open. One of them has been asking for permission since lunch.
 
 ### 3. The dot (Pillar 1)
 

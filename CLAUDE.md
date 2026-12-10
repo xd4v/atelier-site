@@ -31,26 +31,32 @@ where the product is.
 
 ## Design: the page looks like the app
 
-Dark ground `#0E0F13`, JetBrains Mono, hairlines, real screenshots. Every value comes from the
-tokens (`src/styles/tokens.css`, from L3 on), each named after the app's theme constant it copies;
-never hardcode a value in a component. The page obeys the app's colour rules, and teaches them:
+Dark ground `#0E0F13`, hairlines, the product itself. The look is David's mockup,
+[`docs/mockups/atelier-landing.html`](docs/mockups/atelier-landing.html): build each section as it
+draws it. Archivo for the page's words, JetBrains Mono for the product's (the atelier repo's
+`brand/design-system/05-type.md`); the product drawn in HTML at its own size and scaled to fit
+(`Drawn`). Every colour, family and type size comes from the tokens (`src/styles/tokens.css`),
+each named after the app's theme constant it copies, or said to be the page's own. The page obeys
+the app's colour rules, and teaches them:
 
 - **Lime** only on a working dot (an agent working).
 - **Blue** only on the download button: the one solid blue, used once in the hero and once at
-  the close, nowhere else.
+  the close. Inside a drawing of the app, blue is where the app draws it.
 - **Coral** only for failure.
 
 ## Weight and speed
 
 The site sells a fast native app; it must be fast itself.
 
-- **Zero client JavaScript by default.** A component that needs any says why in a comment, and
-  the commit says it too.
+- **Client JavaScript only where the mockup moves** (the hero's board playing, a section rising
+  into view, the top bar's hairline, the copy button). A component that needs any says why in a
+  comment, and the commit says it too. The page reads complete without it, and it never shifts
+  the layout: what scripts change is drawn first on the server, and moves are transforms.
 - **No UI framework, no CSS framework.** Astro components and plain CSS with custom properties.
 - **Fonts are self-hosted** (`src/assets/fonts`, subset by `scripts/subset-fonts.sh` from the
-  app's own files), never from a font CDN. No third-party scripts. The one measure is Vercel
+  app's own files and google/fonts' Archivo), never from a font CDN. No third-party scripts. The one measure is Vercel
   Web Analytics (David, 10 December 2026): cookieless, served from the site's own domain, on
-  production only, its script the page's only client JavaScript. Nothing else counts visitors.
+  production only. Nothing else counts visitors.
 - **The Content-Security-Policy stays self only.** Astro writes it into each page
   (`security.csp` in `astro.config.mjs`), hashing every inline style and script; the other
   headers are in `vercel.json`. Never add `'unsafe-inline'` or another origin to it.

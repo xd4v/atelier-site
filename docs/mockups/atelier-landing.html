@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier: a native Mac workspace for running coding agents</title>
+<meta name="description" content="Run Claude Code, Codex and pi side by side. Every task gets its own space, and one dot tells you which agent is waiting on you.">
+<meta name="claude:search" content="The a5r.sh landing page for Atelier, a native Mac workspace for running coding agents in parallel, in its Cell identity. Dark, JetBrains Mono and Archivo, hairlines, the real product drawn live: a board where agents breathe lime and one turns blue, a task space, a check that stops a bad move, plain files in git, measured speed, what it does not do, pricing, FAQ and a week of shipped work.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141518'/%3E%3Cg fill='%232C2D33'%3E%3Ccircle cx='42' cy='16' r='7'/%3E%3Ccircle cx='22' cy='32' r='7'/%3E%3Ccircle cx='42' cy='32' r='7'/%3E%3Ccircle cx='22' cy='48' r='7'/%3E%3Ccircle cx='42' cy='48' r='7'/%3E%3C/g%3E%3Ccircle cx='22' cy='16' r='7' fill='%23ECE8DF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Atelier, a5r.sh. The page behaves like the app: night ground, hairlines, the real product.
+   Colour keeps its meaning: lime only where an agent works, blue only where you act
+   (on the page: the two download buttons), coral only for failure, violet only for automation. */
+:root{color-scheme:dark;
+  --ground:#0E0F13;--raise:#121318;--hover:#16171C;--hair:#1D1E24;--hair2:#26272D;
+  --prim:#E6E6EA;--sec:#8B8D98;--dim:#4A4C55;--bone:#ECE8DF;
+  --lime:#C9FF3B;--blue:#7C9CFF;--coral:#FF7A6B;--violet:#AE88BA;
+  --sans:Archivo,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --wrap:1200px;--gut:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--prim);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+code,kbd,.mono{font-family:var(--mono)}
+.wrap{max-width:calc(var(--wrap) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
+:focus-visible{outline:2px solid var(--prim);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* the dot, as in the app */
+.dot{display:inline-block;flex:none;width:6px;height:6px;border-radius:50%}
+.dot.idle{box-shadow:inset 0 0 0 1px #5C5F6B}
+.dot.working{background:var(--lime);animation:breathe 2.4s ease-in-out infinite}
+.dot.waiting{background:var(--blue)}
+.dot.failed{background:var(--coral)}
+.dot.done{background:#4A4C55}
+.dot.auto{background:var(--violet)}
+@keyframes breathe{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* top */
+.top{position:sticky;top:0;z-index:20;background:rgba(14,15,19,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--hair)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:64px}
+.top .logo{display:flex}.top .logo svg{height:22px;width:auto}
+.top nav{margin-left:auto;display:flex;gap:28px;font-size:15px}
+.top nav a{color:var(--sec);text-decoration:none}.top nav a:hover{color:var(--prim)}
+.top .get{font:13px var(--mono);color:var(--prim);text-decoration:none;padding:7px 12px;border:1px solid var(--hair2);border-radius:6px}
+.top .get:hover{background:var(--hover)}
+@media(max-width:760px){.top nav{display:none}.top .get{margin-left:auto}}
+
+/* hero */
+.hero{padding:clamp(56px,9vw,124px) 0 clamp(40px,5vw,64px)}
+.hero h1{margin:0;font:520 clamp(46px,7.6vw,104px)/.98 var(--sans);letter-spacing:-.04em;color:var(--bone);max-width:11ch;text-wrap:balance}
+.hero .sub{margin:30px 0 0;max-width:54ch;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--sec)}
+.hero .sub b{font-weight:400;color:var(--prim)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--blue);color:#0E0F13;font:600 16px var(--sans);text-decoration:none;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn svg{width:15px;height:15px}
+.brew{display:flex;align-items:center;gap:10px;font:13px var(--mono);color:var(--sec)}
+.brew code{color:var(--prim)}
+.copy{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:5px;color:var(--sec)}
+.copy:hover{background:var(--hover);color:var(--prim)}
+.copy:focus-visible{outline:2px solid var(--prim)}
+.fine{margin-top:14px;font:12px var(--mono);color:#6E707A}
+
+/* product shots: drawn at a fixed width, scaled to fit */
+.shot{position:relative;overflow:hidden}
+.shot>.inner{position:absolute;left:0;top:0;transform-origin:0 0}
+.win{background:var(--ground);border:1px solid var(--hair2);border-radius:12px;overflow:hidden;font:14px/1.5 var(--mono);color:var(--prim);box-shadow:0 40px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.6)}
+.hero-shot{margin-top:clamp(48px,6vw,80px)}
+.tl{width:12px;height:12px;border-radius:50%;display:inline-block;background:#2A2B31}
+.tbar{height:40px;display:flex;align-items:center;gap:16px;padding:0 12px 0 20px;border-bottom:1px solid var(--hair);font-size:12px}
+.tbar .lights{display:flex;gap:8px;margin-right:8px}
+.tbar .ic{width:16px;height:16px;color:var(--sec)}
+.side{width:224px;flex:none;border-right:1px solid var(--hair);display:flex;flex-direction:column}
+.side .vault{padding:14px 16px 4px;font-size:12px;color:var(--sec);display:flex;align-items:center;gap:8px}
+.side nav{padding:6px 16px;display:flex;flex-direction:column;font-size:14px}
+.side nav span.b{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:4px;color:var(--sec)}
+.side nav span.b.on{background:var(--hover);color:var(--prim)}
+.side nav .ds{margin-left:auto;display:flex;gap:4px}
+.cols{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding:24px 40px 40px;align-items:start}
+.ch{display:flex;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--hair);font-size:12px;line-height:18px;color:var(--sec)}
+.card{display:grid;grid-template-columns:6px minmax(0,1fr);column-gap:10px;row-gap:4px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:12px;background:var(--ground)}
+.card .dot{margin-top:6px}
+.card .t{font-weight:600;color:var(--prim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .m{grid-column:2;color:var(--sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .m .w{color:var(--prim)}
+.card .m .q{color:var(--blue)}
+.card.dn{padding:10px 0}.card.dn .t{font-weight:400;color:var(--sec)}
+.card.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%{background:#1A1C26}100%{background:var(--ground)}}
+.sbar{display:flex;align-items:center;gap:16px;padding:8px 40px;border-top:1px solid var(--hair);font-size:12px;min-height:35px}
+.sbar .it{display:inline-flex;align-items:center;gap:8px}
+.sbar .sep{color:var(--dim)}
+.sbar .lk{color:var(--blue)}
+.sbar .r{margin-left:auto;color:var(--sec)}
+.key{display:inline-flex;align-items:center;gap:6px;padding:2px 7px;border:1px solid var(--hair2);border-radius:4px;color:var(--prim);background:var(--raise);font-size:11px;transition:background .15s,border-color .15s}
+.key.press{background:#22242C;border-color:#3A3D48}
+
+/* macOS banner */
+.banner{position:absolute;right:16px;top:52px;width:356px;padding:12px 14px;border-radius:16px;background:rgba(40,41,48,.86);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 50px rgba(0,0,0,.5);font:13px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;color:#F2F2F4;display:grid;grid-template-columns:38px 1fr;gap:2px 10px;transform:translateX(120%);opacity:0;transition:transform .55s cubic-bezier(.2,.9,.25,1),opacity .4s}
+.banner.in{transform:none;opacity:1}
+.banner .ai{grid-row:1/4;width:38px;height:38px}
+.banner .h{display:flex;gap:8px}.banner .h b{font-weight:600}.banner .h span{margin-left:auto;color:#A6A7AE;font-size:12px}
+.banner .s{color:#C9CAD0}.banner .x{color:#E2E3E7}
+
+/* section scaffolding: a section opens like a column header in the app */
+section.s{padding:clamp(88px,11vw,160px) 0 0}
+.lab{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--hair);font:12px var(--mono);color:var(--sec)}
+.lab .n{color:var(--dim)}
+.lab .r{margin-left:auto}
+h2.h{margin:44px 0 0;font:520 clamp(36px,5.2vw,68px)/1.02 var(--sans);letter-spacing:-.035em;color:var(--bone);max-width:16ch;text-wrap:balance}
+.lede{margin:24px 0 0;max-width:58ch;font-size:clamp(17px,1.35vw,19px);color:var(--sec)}
+.lede b{font-weight:400;color:var(--prim)}
+.lede code,.body code{font-size:.86em;color:var(--prim)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start;margin-top:0}
+.split .txt h2.h{max-width:12ch}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.stage{margin-top:clamp(40px,5vw,64px)}
+.aside{margin-top:20px;font:13px/1.6 var(--mono);color:#6E707A;max-width:72ch}
+
+/* problem */
+.tabs9{display:flex;height:38px;background:#0B0C0F;border-bottom:1px solid var(--hair);font-size:12px;color:var(--sec)}
+.tabs9 span{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border-right:1px solid var(--hair);white-space:nowrap}
+.tabs9 span.on{background:var(--ground);color:var(--prim)}
+.tabs9 .tiny{width:4px;height:4px;border-radius:50%;background:var(--blue);opacity:.75}
+.term{margin:0;padding:20px 22px;font:12px/1.75 var(--mono);color:var(--prim);white-space:pre}
+.term .m{color:var(--sec)}.term .d{color:var(--dim)}
+.joke{margin-top:22px;font:14px var(--mono);color:var(--sec)}
+
+/* the dot */
+.states{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.st{padding:28px 22px 26px;border-right:1px solid var(--hair);display:flex;flex-direction:column;gap:18px;min-height:190px}
+.st:last-child{border-right:0}
+.st .big{width:14px;height:14px}
+.st b{display:block;font:500 15px var(--mono);color:var(--prim)}
+.st p{margin:0;font:13px/1.55 var(--mono);color:var(--sec)}
+@media(max-width:900px){.states{grid-template-columns:1fr 1fr}.st{border-bottom:1px solid var(--hair)}.st:nth-child(2n){border-right:0}}
+@media(max-width:520px){.states{grid-template-columns:1fr}.st{border-right:0;min-height:0}}
+.where{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.where>div{border:1px solid var(--hair);border-radius:10px;padding:16px;font:12px var(--mono);color:var(--sec);display:flex;flex-direction:column;gap:14px;min-height:118px}
+.where .demo{display:flex;align-items:center;gap:8px;color:var(--prim)}
+.where .cap{margin-top:auto;color:#6E707A}
+@media(max-width:900px){.where{grid-template-columns:1fr 1fr}}@media(max-width:520px){.where{grid-template-columns:1fr}.where>div{min-height:0}}
+
+/* space */
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hair)}
+.pane{background:var(--ground);display:flex;flex-direction:column;min-height:0}
+.ptabs{display:flex;align-items:stretch;height:34px;background:#0B0C0F;border-bottom:1px solid var(--hair);font-size:12px;color:var(--sec)}
+.ptabs span{display:flex;align-items:center;gap:8px;padding:0 14px;border-right:1px solid var(--hair);white-space:nowrap}
+.ptabs span.on{background:var(--ground);color:var(--prim)}
+.ptabs .r{margin-left:auto;border:0}
+.ln{display:inline-block;width:3ch;margin-right:2ch;text-align:right;color:var(--dim)}
+.caret{display:inline-block;width:7px;height:14px;vertical-align:-2px;background:var(--lime);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:44px}
+.notes div{border-top:1px solid var(--hair);padding-top:16px;font-size:15px;color:var(--sec)}
+.notes b{display:block;margin-bottom:6px;font-weight:500;color:var(--prim)}
+.notes code{font-size:.86em;color:var(--prim)}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+
+/* sign-off */
+.panel{border:1px solid var(--hair2);border-radius:12px;overflow:hidden;background:var(--ground);font:12px/1.6 var(--mono)}
+.panel+.panel{margin-top:16px}
+.panel .hd{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--hair);color:var(--sec)}
+.panel .hd .r{margin-left:auto}
+.row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 18px;border-bottom:1px solid var(--hair)}
+.row:last-child{border-bottom:0}
+.row .v{color:var(--sec)}.row .v.bad{color:var(--coral)}
+.row .c{color:var(--prim)}.row .c.off{color:var(--dim)}
+.out{margin:0;padding:14px 18px;background:#0B0C0F;border-bottom:1px solid var(--hair);color:var(--sec);white-space:pre;overflow:hidden}
+.out .e{color:var(--prim)}
+.stop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:14px 18px}
+.stop .why{color:var(--coral)}
+.stop .act{margin-left:auto;color:var(--blue)}
+.pass{display:flex;flex-wrap:wrap;gap:8px 22px;padding:14px 18px;color:var(--prim)}
+.pass span{white-space:nowrap}.pass i{font-style:normal;color:var(--sec)}
+
+/* files */
+.files{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:12px;margin-top:clamp(40px,5vw,64px)}
+@media(max-width:900px){.files{grid-template-columns:1fr}}
+.file{border:1px solid var(--hair2);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;font:12px/1.75 var(--mono)}
+.file .fh{display:flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-bottom:1px solid var(--hair);background:#0B0C0F;color:var(--sec)}
+.file .fh b{font-weight:400;color:var(--prim)}
+.file .fh .r{margin-left:auto}
+.file pre{margin:0;padding:16px;white-space:pre;overflow:hidden;color:var(--prim);flex:1}
+.file .m{color:var(--sec)}.file .d{color:var(--dim)}.file .k{color:var(--sec)}
+.file .del{display:block;margin:0 -16px;padding:0 16px;color:var(--sec);background:#121318}
+.file .add{display:block;margin:0 -16px;padding:0 16px;color:var(--bone);background:#17181E}
+.file .cap{padding:12px 16px;border-top:1px solid var(--hair);color:#6E707A}
+
+/* agents */
+.agents{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--hair);margin-top:clamp(40px,5vw,64px)}
+.agents div{padding:26px 20px 26px 0;border-bottom:1px solid var(--hair)}
+.agents b{display:block;font:500 clamp(24px,2.6vw,34px)/1.1 var(--sans);letter-spacing:-.02em;color:var(--bone)}
+.agents span{display:block;margin-top:10px;font:12px var(--mono);color:var(--sec)}
+@media(max-width:760px){.agents{grid-template-columns:1fr 1fr}}
+.hook{margin-top:16px;border:1px solid var(--hair2);border-radius:12px;font:13px/1.8 var(--mono);padding:18px 20px;color:var(--prim);display:grid;grid-template-columns:auto 1fr;gap:0 28px}
+.hook .m{color:var(--sec)}
+.hook .r{display:flex;align-items:center;gap:10px;color:var(--sec)}
+@media(max-width:620px){.hook{grid-template-columns:1fr}.hook .r{display:none}}
+
+/* speed */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hair);margin-top:clamp(40px,5vw,64px)}
+.nums div{padding:34px 24px 30px 0;border-right:1px solid var(--hair)}
+.nums div+div{padding-left:28px}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font:500 clamp(64px,9vw,132px)/.9 var(--sans);letter-spacing:-.05em;color:var(--bone)}
+.nums b small{font-size:.36em;letter-spacing:-.01em;margin-left:.12em;color:var(--sec);font-weight:400}
+.nums span{display:block;margin-top:18px;font:13px/1.6 var(--mono);color:var(--sec);max-width:28ch}
+@media(max-width:760px){.nums{grid-template-columns:1fr}.nums div,.nums div+div{padding:28px 0;border-right:0;border-bottom:1px solid var(--hair)}}
+
+/* not */
+.not{list-style:none;margin:clamp(40px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,64px);border-top:1px solid var(--hair)}
+.not li{display:grid;grid-template-columns:28px 1fr;padding:20px 0;border-bottom:1px solid var(--hair);font-size:17px;color:var(--prim)}
+.not li::before{content:"";width:9px;height:1px;background:var(--dim);margin-top:.8em}
+.not li span{color:var(--sec)}
+@media(max-width:760px){.not{grid-template-columns:1fr}}
+
+/* pricing */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:clamp(40px,5vw,56px)}
+.price>div{border:1px solid var(--hair2);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:12px;min-height:240px}
+.price .p{font:500 52px/1 var(--sans);letter-spacing:-.04em;color:var(--bone)}
+.price .p small{font:14px var(--mono);letter-spacing:0;color:var(--sec);margin-left:8px}
+.price h3{margin:0;font:500 14px var(--mono);color:var(--prim)}
+.price ul{margin:auto 0 0;padding:0;list-style:none;font:13px/1.9 var(--mono);color:var(--sec)}
+.price .later{border-style:dashed;border-color:var(--hair2)}
+.price .later .p{color:var(--sec)}
+@media(max-width:760px){.price{grid-template-columns:1fr}}
+
+/* faq */
+.faq{margin-top:clamp(40px,5vw,56px);border-top:1px solid var(--hair)}
+.faq details{border-bottom:1px solid var(--hair)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:20px;padding:22px 0;font-size:19px;color:var(--prim)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";margin-left:auto;flex:none;width:11px;height:11px;background:linear-gradient(var(--sec),var(--sec)) center/11px 1px no-repeat,linear-gradient(var(--sec),var(--sec)) center/1px 11px no-repeat;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--bone)}
+.faq .a{padding:0 0 24px;max-width:64ch;color:var(--sec)}
+.faq .a code{font-size:.86em;color:var(--prim)}
+
+/* shipped */
+.tlw{border:1px solid var(--hair2);border-radius:12px;overflow:hidden;margin-top:clamp(40px,5vw,64px);font:12px/1.5 var(--mono)}
+.day{display:flex;align-items:center;gap:10px;padding:16px 24px 8px;color:var(--sec)}
+.day b{font-weight:400;color:var(--prim)}
+.day .n{color:var(--dim)}
+.ev{display:grid;grid-template-columns:52px 6px minmax(0,1fr) auto auto 18px;align-items:center;gap:14px;padding:9px 24px;color:var(--sec);position:relative}
+.ev .tm{color:var(--dim)}
+.ev .ti{color:var(--prim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev .id{color:var(--dim)}
+.ev .av{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:9px;color:var(--prim);background:#23252C}
+.ev .av.m{background:#2B2730}
+.ev::before{content:"";position:absolute;left:93px;top:0;bottom:0;width:1px;background:var(--hair)}
+.ev .dot{position:relative;z-index:1;box-shadow:0 0 0 4px var(--ground)}
+@media(max-width:620px){.ev{grid-template-columns:40px 6px minmax(0,1fr) auto;padding:9px 16px}.ev .id,.ev .av{display:none}.ev::before{left:73px}.day{padding:16px 16px 8px}}
+
+/* close */
+.close{padding:clamp(120px,15vw,220px) 0 clamp(80px,10vw,140px);text-align:left}
+.close h2{margin:0;font:520 clamp(44px,8vw,112px)/.98 var(--sans);letter-spacing:-.045em;color:var(--bone)}
+footer.f{border-top:1px solid var(--hair);padding:48px 0 64px;font:13px/1.7 var(--mono);color:var(--sec)}
+footer.f .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer.f .logo svg{height:20px;width:auto}
+footer.f a{color:var(--sec);text-decoration:none}footer.f a:hover{color:var(--prim)}
+footer.f h4{margin:0 0 10px;font:400 12px var(--mono);color:var(--dim)}
+footer.f .tag{margin-top:18px;color:#6E707A}
+footer.f .br{display:flex;align-items:center;gap:14px;margin-top:22px;color:#6E707A}
+footer.f .br svg{height:22px;width:auto}
+@media(max-width:760px){footer.f .wrap{grid-template-columns:1fr 1fr}footer.f .wrap>div:first-child{grid-column:1/-1}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+<div class="wrap">
+<a class="logo" href="#" aria-label="Atelier, home"><svg role="img" aria-label="atelier" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3355 741"><circle cx="83" cy="83" r="83" fill="#ECE8DF"/><circle cx="83" cy="361" r="83" fill="#2C2D33"/><circle cx="83" cy="639" r="83" fill="#2C2D33"/><circle cx="361" cy="83" r="83" fill="#2C2D33"/><circle cx="361" cy="361" r="83" fill="#2C2D33"/><circle cx="361" cy="639" r="83" fill="#2C2D33"/><g transform="translate(666 0)"><path fill="#ECE8DF" d="M200 735Q176 735 147.0 729.0Q118 723 92.5 707.5Q67 692 50.5 663.0Q34 634 34 588Q34 534 59.0 498.5Q84 463 128.5 443.0Q173 423 234.5 415.0Q296 407 369 407V357Q369 332 361.0 313.0Q353 294 332.0 283.0Q311 272 270 272Q230 272 207.0 282.0Q184 292 175.0 307.0Q166 322 166 338V353H61Q60 348 60.0 343.0Q60 338 60 331Q60 285 86.5 252.0Q113 219 161.0 202.0Q209 185 272 185Q342 185 387.5 204.5Q433 224 456.0 260.5Q479 297 479 348V610Q479 629 489.0 637.0Q499 645 512 645H547V719Q535 724 517.0 729.0Q499 734 473 734Q447 734 428.0 725.0Q409 716 396.5 699.0Q384 682 379 659H373Q356 682 331.0 699.0Q306 716 273.5 725.5Q241 735 200 735Z M232 645Q262 645 287.5 635.5Q313 626 331.0 609.0Q349 592 359.0 568.0Q369 544 369 515V484Q305 484 254.5 491.5Q204 499 175.5 520.0Q147 541 147 578Q147 599 156.5 614.0Q166 629 185.5 637.0Q205 645 232 645Z M732 735Q686 735 659.5 717.0Q633 699 622.0 670.5Q611 642 611 611V287H547V197H614L634 50H721V197H815V287H721V598Q721 621 731.0 633.0Q741 645 764 645H815V719Q805 723 790.5 726.5Q776 730 760.5 732.5Q745 735 732 735Z M1103 735Q1021 735 966.0 705.5Q911 676 883.0 615.0Q855 554 855 460Q855 365 883.0 304.5Q911 244 966.0 214.5Q1021 185 1104 185Q1179 185 1230.0 213.5Q1281 242 1307.0 300.0Q1333 358 1333 449V487H968Q969 541 983.5 577.0Q998 613 1027.5 630.5Q1057 648 1104 648Q1131 648 1153.0 641.0Q1175 634 1191.0 620.0Q1207 606 1215.5 586.0Q1224 566 1225 541H1332Q1332 588 1315.5 624.5Q1299 661 1268.0 685.5Q1237 710 1195.0 722.5Q1153 735 1103 735Z M969 408H1219Q1219 371 1210.5 345.5Q1202 320 1187.0 303.5Q1172 287 1150.5 280.0Q1129 273 1103 273Q1061 273 1032.5 287.5Q1004 302 989.0 332.0Q974 362 969 408Z M1428 723V0H1538V723Z M1662 723V197H1772V723Z M1653.0 83.0a64 64 0 1 0 128 0a64 64 0 1 0 -128 0Z M2113 735Q2031 735 1976.0 705.5Q1921 676 1893.0 615.0Q1865 554 1865 460Q1865 365 1893.0 304.5Q1921 244 1976.0 214.5Q2031 185 2114 185Q2189 185 2240.0 213.5Q2291 242 2317.0 300.0Q2343 358 2343 449V487H1978Q1979 541 1993.5 577.0Q2008 613 2037.5 630.5Q2067 648 2114 648Q2141 648 2163.0 641.0Q2185 634 2201.0 620.0Q2217 606 2225.5 586.0Q2234 566 2235 541H2342Q2342 588 2325.5 624.5Q2309 661 2278.0 685.5Q2247 710 2205.0 722.5Q2163 735 2113 735Z M1979 408H2229Q2229 371 2220.5 345.5Q2212 320 2197.0 303.5Q2182 287 2160.5 280.0Q2139 273 2113 273Q2071 273 2042.5 287.5Q2014 302 1999.0 332.0Q1984 362 1979 408Z M2434 723V197H2525L2534 281H2541Q2550 257 2564.5 235.0Q2579 213 2602.5 199.0Q2626 185 2660 185Q2675 185 2688.0 188.0Q2701 191 2708 193V296H2673Q2641 296 2616.5 305.5Q2592 315 2575.5 334.5Q2559 354 2551.5 381.5Q2544 409 2544 444V723Z"/></g></svg></a>
+<nav aria-label="Main"><a href="#how">How it works</a><a href="#files">Plain files</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<a class="get" href="#download">Download</a>
+</div>
+</header>
+
+<main>
+<section class="hero" id="download">
+<div class="wrap">
+<h1 class="rv">Never leave an agent waiting.</h1>
+<p class="sub rv">Atelier is a native Mac workspace for running coding agents in parallel. Every task gets its own terminals, branch and markdown file, and <b>one dot, everywhere, tells you which agent is working and which is waiting on you.</b></p>
+<div class="cta rv">
+<a class="btn" href="#download"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.2 8.5c0-1.6 1.3-2.3 1.3-2.4-.7-1-1.8-1.2-2.2-1.2-.9-.1-1.8.6-2.3.6-.5 0-1.2-.5-2-.5-1 0-2 .6-2.5 1.5-1.1 1.9-.3 4.6.8 6.1.5.7 1.1 1.6 1.9 1.5.8 0 1-.5 2-.5s1.2.5 2 .5c.8 0 1.3-.8 1.8-1.5.6-.8.8-1.6.8-1.7 0 0-1.6-.6-1.6-2.4zM9.8 3.8c.4-.5.7-1.2.6-1.9-.6 0-1.3.4-1.8.9-.4.4-.7 1.1-.6 1.8.7.1 1.4-.3 1.8-.8z"/></svg>Download for Mac</a>
+<span class="brew"><code>brew install --cask a5r</code><button class="copy" type="button" data-copy="brew install --cask a5r" aria-label="Copy the install command"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"/></svg></button></span>
+</div>
+<p class="fine rv">free for solo use · Claude Code, Codex, pi and any CLI agent</p>
+
+<div class="shot hero-shot rv" data-w="1280" data-min=".7" role="img" aria-label="The Atelier board. Three agents work, their dots breathing lime. One turns blue: it needs permission. A macOS banner appears, the status bar reads 2 agents working, 1 waiting on you, and one key takes you there.">
+<div class="inner" style="width:1280px">
+<div class="win" style="position:relative">
+<div class="tbar">
+<span class="lights" aria-hidden="true"><i class="tl"></i><i class="tl"></i><i class="tl"></i></span>
+<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M6 2.5v11"/></svg>
+<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+<span>atelier</span><span style="color:var(--sec)" id="hcount">47 tasks</span>
+</div>
+<div style="display:flex;min-height:520px">
+<aside class="side">
+<div class="vault">personal <svg width="8" height="8" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></div>
+<nav><span class="b on">atelier<span class="ds" id="sdots"></span></span><span class="b">website</span><span class="b">infra</span><span class="b">experiments<span class="ds"><i class="dot idle"></i></span></span></nav>
+</aside>
+<div style="flex:1;display:flex;flex-direction:column">
+<div class="cols" id="board"></div>
+<div class="sbar" id="sbar"></div>
+</div>
+</div>
+<div class="banner" id="banner" aria-hidden="true">
+<svg class="ai" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#141518"/><rect x=".5" y=".5" width="63" height="63" rx="13.5" fill="none" stroke="#2C2D33"/><g fill="#2C2D33"><circle cx="40" cy="17" r="6.5"/><circle cx="24" cy="32" r="6.5"/><circle cx="40" cy="32" r="6.5"/><circle cx="24" cy="47" r="6.5"/><circle cx="40" cy="47" r="6.5"/></g><circle cx="24" cy="17" r="6.5" fill="#ECE8DF"/></svg>
+<div class="h"><b>Claude Code needs permission</b><span>now</span></div>
+<div class="s">atelier · drag-cards</div>
+<div class="x">Allow Bash: cargo test board::drag?</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- anxiety -->
+<section class="s" id="how">
+<div class="wrap">
+<div class="lab rv"><span>the problem</span><span class="r">9 tabs</span></div>
+<div class="split">
+<div class="txt">
+<h2 class="h rv">Agents got fast. Your attention didn't.</h2>
+<p class="lede rv">You started three agents on three tasks. One is done. One has been asking permission to run <code>cargo test</code> for twelve minutes. You will find out which when you click through every tab. <b>Terminals have no idea what they are for.</b></p>
+</div>
+<div class="stage rv" style="margin-top:44px">
+<div class="shot" data-w="760" data-min=".46">
+<div class="inner" style="width:760px">
+<div class="win">
+<div class="tbar"><span class="lights" aria-hidden="true"><i class="tl"></i><i class="tl"></i><i class="tl"></i></span><span style="color:var(--sec)">Terminal</span></div>
+<div class="tabs9" aria-hidden="true"><span>zsh</span><span>claude</span><span>zsh</span><span class="on">claude</span><span>node</span><span>zsh</span><span>claude<i class="tiny"></i></span><span>cargo</span><span>zsh</span></div>
+<pre class="term" style="height:276px"><span class="m">$</span> claude "Export a board as markdown"
+
+<span class="m">edit</span>   src/export/markdown.rs  <span class="m">+122 −0</span>
+<span class="m">edit</span>   src/export/mod.rs       <span class="m">+4 −1</span>
+<span class="m">run</span>    cargo test export        <span class="m">ok · 9 passed</span>
+
+Done. Two files changed, nine tests pass.
+
+<span class="m">&gt;</span> <span class="d">_</span></pre>
+</div>
+</div>
+</div>
+<p class="joke">You have nine tabs open. One of them has been asking for permission since lunch.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- relief: the dot -->
+<section class="s">
+<div class="wrap">
+<div class="lab rv"><span>the dot</span><span class="r">6 px, five meanings</span></div>
+<h2 class="h rv">One dot. Everywhere.</h2>
+<p class="lede rv">Lime while an agent works. Blue when it is waiting on you. On the sidebar, the board, the tab and the status bar, so you always know where you are needed. <b><kbd class="key" style="font-size:13px">⇧⌘U</kbd> takes you there.</b></p>
+<div class="stage rv">
+<div class="states">
+<div class="st"><i class="dot idle big"></i><div><b>idle</b><p>Nothing running. Waiting for you to start it.</p></div></div>
+<div class="st"><i class="dot working big"></i><div><b>working</b><p>An agent is on it. It breathes so you can leave it alone.</p></div></div>
+<div class="st"><i class="dot waiting big"></i><div><b>waiting on you</b><p>A permission, a question, a finished turn. The only one that asks for you.</p></div></div>
+<div class="st"><i class="dot failed big"></i><div><b>check failed</b><p>Your board's check stopped the move. It shows you why.</p></div></div>
+<div class="st"><i class="dot done big"></i><div><b>done</b><p>Signed off. It goes quiet.</p></div></div>
+</div>
+<div class="where">
+<div><div class="demo">atelier <span style="margin-left:auto;display:flex;gap:4px"><i class="dot working"></i><i class="dot working"></i><i class="dot waiting"></i></span></div><span class="cap">the sidebar</span></div>
+<div><div class="demo" style="align-items:flex-start"><i class="dot waiting" style="margin-top:6px"></i><span><b style="font-weight:600">Drag tasks between columns</b><br><span style="color:var(--sec)">drag-cards · <span style="color:var(--blue)">needs permission</span></span></span></div><span class="cap">the board</span></div>
+<div><div class="demo"><span style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--hair);border-bottom-color:var(--ground);border-radius:6px 6px 0 0"><i class="dot waiting"></i>Claude Haiku 5.5</span></div><span class="cap">a tab, even in the background</span></div>
+<div><div class="demo"><i class="dot working"></i>2 working <span style="color:var(--dim)">·</span> <span style="color:var(--blue)">1 waiting on you</span></div><span class="cap">the status bar, on every screen</span></div>
+</div>
+<p class="aside">Away from the window, a macOS banner only when something waits on you. Never for working. The Dock badge counts what waits.</p>
+</div>
+</div>
+</section>
+
+<!-- relief: the space -->
+<section class="s">
+<div class="wrap">
+<div class="lab rv"><span>the space</span><span class="r">task/drag-cards</span></div>
+<h2 class="h rv">Every task gets its own desk.</h2>
+<p class="lede rv">Open a task and its space opens: terminals in its own worktree, its markdown file beside them, the worktree set up as your repo needs. Type <code>claude</code>, <code>codex</code> or <code>pi</code> as you always do. <b>Close the app and everything comes back, agents included.</b></p>
+<div class="stage rv">
+<div class="shot" data-w="1280" data-min=".5" role="img" aria-label="A task space: one agent working in a terminal, a second agent asking permission to run cargo test, the task's markdown file and a source file, with the status bar underneath.">
+<div class="inner" style="width:1280px">
+<div class="win">
+<div class="tbar"><span class="lights" aria-hidden="true"><i class="tl"></i><i class="tl"></i><i class="tl"></i></span><span style="color:var(--sec)">atelier</span><span style="color:var(--dim)">/</span><span>Drag tasks between columns</span></div>
+<div class="panes" style="height:620px">
+<div style="display:grid;grid-template-rows:3fr 2fr;gap:1px;min-height:0">
+<div class="pane"><div class="ptabs"><span class="on"><i class="dot working"></i>Claude Opus 5.5 high</span><span>zsh</span><span class="r">thinking</span></div>
+<pre class="term" style="flex:1"><span class="m">$</span> claude "Drag tasks between columns"
+
+<span class="m">read</span>   src/board/mod.rs
+<span class="m">read</span>   src/board/column.rs
+
+<span class="m">edit</span>   src/board/drag.rs  <span class="m">+38 −2</span>
+       pub struct DragState {
+           task: TaskId,
+           origin: ColumnId,
+           hover: Option&lt;ColumnId&gt;,
+       }
+
+<span class="m">run</span>    cargo check  <span class="m">ok · 3.4s</span>
+
+<span style="color:var(--lime)">thinking</span> <span class="m">· drop-target highlight</span> <i class="caret"></i></pre></div>
+<div class="pane"><div class="ptabs"><span class="on"><i class="dot waiting"></i>Claude Haiku 5.5</span><span class="r">needs permission</span></div>
+<pre class="term" style="flex:1"><span class="m">$</span> claude --model haiku "Write tests for DragState"
+
+<span class="m">write</span>  tests/board/drag_test.rs  <span class="m">+64</span>
+
+Allow Bash: cargo test board::drag ?
+<span style="color:var(--blue)">›</span> 1. Yes
+  2. Yes, and don't ask again for cargo test
+  3. No, tell Claude what to do differently</pre></div>
+</div>
+<div style="display:grid;grid-template-rows:1fr 1fr;gap:1px;min-height:0">
+<div class="pane"><div class="ptabs"><span class="on">drag-cards.md</span><span>README.md</span></div>
+<pre class="term" style="flex:1"><span class="m">---
+id: drag-cards
+status: ongoing
+branch: task/drag-cards
+---</span>
+
+## Spec
+Drag a task to another column to change its
+status. Escape cancels. Order within a column
+is kept.
+
+## Decisions
+<span class="m">- 12-01: commit on drop, not on hover</span></pre></div>
+<div class="pane"><div class="ptabs"><span>zsh</span><span>cargo test</span><span class="on">drag.rs</span><span class="r">src/board · modified</span></div>
+<pre class="term" style="flex:1"><span class="ln">1</span><span class="m">use</span> gpui::{Pixels, Point};
+<span class="ln">2</span>
+<span class="ln">3</span><span class="m">/// A task being dragged between columns.</span>
+<span class="ln">4</span><span class="m">pub struct</span> DragState {
+<span class="ln">5</span>    task: TaskId,
+<span class="ln">6</span>    origin: ColumnId,
+<span class="ln">7</span>    hover: Option&lt;ColumnId&gt;,
+<span class="ln">8</span>}
+<span class="ln">9</span>
+<span class="ln">10</span><span class="m">impl</span> DragState {
+<span class="ln">11</span>    <span class="m">fn</span> hit_test(&amp;self, pos: Point&lt;Pixels&gt;) -&gt; Option&lt;ColumnId&gt; {</pre></div>
+</div>
+</div>
+<div class="sbar" style="padding:8px 16px"><span class="it"><i class="dot working"></i>1 agent working</span><span class="sep">·</span><span class="it lk"><i class="dot waiting"></i>1 waiting on you</span><span class="r">task/drag-cards · 12m</span></div>
+</div>
+</div>
+</div>
+<div class="notes">
+<div><b>Long commands get their own pane.</b>A command that runs past 10 seconds pops out with a timer, and reads <code>quiet 1m</code> when it stops printing. Slow keeps printing. Stuck goes quiet.</div>
+<div><b>A worktree per task.</b>Each repo a task touches gets <code>task/&lt;id&gt;</code>, set up by your <code>repos.yml</code> before your shell starts: dependencies installed, <code>.env</code> linked.</div>
+<div><b>Nothing is lost.</b>Layout, folders, each agent's session and what each shell showed come back. <code>⇧⌘F</code> searches what any task's terminals printed, closed ones included.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- confidence: sign-off -->
+<section class="s">
+<div class="wrap">
+<div class="lab rv"><span>the sign-off</span><span class="r">review → done</span></div>
+<div class="split">
+<div class="txt">
+<h2 class="h rv">Be sure before the PR.</h2>
+<p class="lede rv">Your agent moves its task to review on its own and writes what it did in the task file. When it is right, the task moves on, and <b>your board's checks run first</b>: tests, push, the pull request. A failing check stops the move and shows you why.</p>
+<p class="lede rv">The diff shows what changed since you last looked, so each round reads on its own. Select lines, press <code>⌘L</code>, and your note goes to the agent. No ritual to learn: your board says what moving on means.</p>
+</div>
+<div class="stage rv" style="margin-top:44px">
+<div class="panel">
+<div class="hd"><i class="dot auto"></i>on move to done<span class="r">from board.yml</span></div>
+<div class="row"><i class="dot failed"></i><span class="c">cargo test</span><span class="v bad">failed · exit 101 · 6.2s</span></div>
+<div class="row"><span></span><span class="c off">git push -u origin HEAD</span><span class="v">not run</span></div>
+<div class="row"><span></span><span class="c off">gh pr create --fill</span><span class="v">not run</span></div>
+<pre class="out">---- space::layout::restores_cwd stdout ----
+panicked at tests/space_layout.rs:42:5
+<span class="e">assertion `left == right` failed</span>
+  left: "/tmp/wt/pane-layout"
+ right: "/Users/david/code/atelier"
+test result: FAILED. 40 passed; 1 failed</pre>
+<div class="stop"><span class="why">Not moved to done: cargo test failed</span><span style="color:var(--sec)">still in review</span><span class="act">send to Claude Code ⌘L</span></div>
+</div>
+<div class="panel">
+<div class="hd"><i class="dot done"></i>one round later<span class="r">4 commits · +184 −22</span></div>
+<div class="pass"><span>✓ cargo test <i>· 41 passed</i></span><span>✓ git push</span><span>✓ gh pr create</span></div>
+</div>
+<p class="aside">GitHub stays where your team reviews. Atelier is where you decide the work is ready to go there.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- confidence: files -->
+<section class="s" id="files">
+<div class="wrap">
+<div class="lab rv"><span>plain files</span><span class="r">~/vault/atelier</span></div>
+<h2 class="h rv">Your board is a folder. Your workflow is a file.</h2>
+<p class="lede rv">Every task is a markdown file in git. Atelier changes a status by rewriting one line, commits on its own and syncs in the background. Read your tasks on GitHub, edit them in vim. <b>Nothing lives in our database, because there isn't one.</b></p>
+<div class="files rv">
+<div class="file"><div class="fh"><b>drag-cards.md</b><span class="r">task</span></div>
+<pre><span class="m">---
+id: drag-cards
+status: done
+branch: task/drag-cards
+---</span>
+
+## Spec
+Drag a task to another column to
+change its status. Escape cancels.
+
+## Implementation
+DragState tracks the task, its origin
+and the hovered column. Commits on
+drop. 12 tests.</pre>
+</div>
+<div class="file"><div class="fh"><b>git diff</b><span class="r">one line</span></div>
+<pre><span class="m">tasks/drag-cards.md</span>
+<span class="d">@@ -2,3 +2,3 @@</span>
+ id: drag-cards
+<span class="del">-status: review</span><span class="add">+status: done</span> branch: task/drag-cards</pre>
+<div class="cap">committed by Atelier, 17:52</div>
+</div>
+<div class="file"><div class="fh"><b>board.yml</b><span class="r"><i class="dot auto" style="margin-right:8px"></i>ran on that move</span></div>
+<pre><span class="k">columns:</span>
+  todo:
+  ongoing:
+  review:
+  done:
+    - cargo test
+    - git push -u origin HEAD
+    - gh pr create --fill
+
+<span class="m"># one line each. anything that runs
+# in a shell: a deploy, a message
+# to your chat.</span></pre>
+<div class="cap">every command asks before it first runs</div>
+</div>
+</div>
+<p class="aside">Beside the board: <code style="color:var(--prim)">template.md</code>, what a new task looks like and what it asks of its agent, and <code style="color:var(--prim)">repos.yml</code>, how a fresh worktree gets ready. If Atelier disappeared tomorrow, you would still have every task.</p>
+</div>
+</section>
+
+<!-- confidence: agents -->
+<section class="s">
+<div class="wrap">
+<div class="lab rv"><span>your agents</span><span class="r">no model of its own</span></div>
+<h2 class="h rv">Bring your own agent.</h2>
+<p class="lede rv">Claude Code, Codex and pi connect in one click. Any other CLI agent reports with one line. <b>Your agents, your subscriptions, your choice.</b> Switch tomorrow; the board does not care.</p>
+<div class="agents rv">
+<div><b>Claude Code</b><span>one click · Settings › Agents</span></div>
+<div><b>Codex</b><span>one click · Settings › Agents</span></div>
+<div><b>pi</b><span>one click · Settings › Agents</span></div>
+<div><b style="color:var(--sec)">any CLI agent</b><span>one line, below</span></div>
+</div>
+<div class="hook rv">
+<div><span class="m"># in your agent's hooks</span><br>a5r status working<br>a5r status waiting<br>a5r status done</div>
+<div class="r" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:0"><span style="display:flex;align-items:center;gap:10px;line-height:1.8">&nbsp;</span><span style="display:flex;align-items:center;gap:10px;line-height:1.8"><i class="dot working"></i>lime on every surface</span><span style="display:flex;align-items:center;gap:10px;line-height:1.8"><i class="dot waiting"></i>blue, a banner, the Dock badge</span><span style="display:flex;align-items:center;gap:10px;line-height:1.8"><i class="dot done"></i>quiet</span></div>
+</div>
+</div>
+</section>
+
+<!-- confidence: speed -->
+<section class="s">
+<div class="wrap">
+<div class="lab rv"><span>speed</span><span class="r">rust · gpui · alacritty_terminal</span></div>
+<h2 class="h rv">Native, and measured.</h2>
+<p class="lede rv">Written in Rust and drawn on the GPU with GPUI, the framework behind Zed. Terminals run on <code>alacritty_terminal</code>. Three numbers, not adjectives.</p>
+<div class="nums rv">
+<div><b>1<small>ms</small></b><span>a frame, scrolling a board of 1,000 tasks</span></div>
+<div><b>3<small>ms</small></b><span>a keystroke, searching 10,000 task files</span></div>
+<div><b>2<small>ms</small></b><span>to open an 8 MB file</span></div>
+</div>
+<p class="aside">Measured on the release build, on [Mac model].</p>
+</div>
+</section>
+
+<!-- what it is not -->
+<section class="s">
+<div class="wrap">
+<div class="lab rv"><span>on purpose</span><span class="r">6</span></div>
+<h2 class="h rv">What it doesn't do.</h2>
+<ul class="not rv">
+<li><div>It doesn't run agents in the cloud. <span>They run on your Mac, where you can see them.</span></div></li>
+<li><div>It doesn't start or prompt your agents. <span>You do.</span></div></li>
+<li><div>It has no AI of its own. <span>No model, no tokens, no bill from us.</span></div></li>
+<li><div>It doesn't impose a process. <span>Your columns, your hooks, your template.</span></div></li>
+<li><div>No plugins, no git panel, no browser. <span>A column hook is one line of YAML, and it can run anything.</span></div></li>
+<li><div>It doesn't need an account. <span>Open it and point it at a folder.</span></div></li>
+</ul>
+</div>
+</section>
+
+<!-- pricing -->
+<section class="s" id="pricing">
+<div class="wrap">
+<div class="lab rv"><span>pricing</span><span class="r">no account</span></div>
+<h2 class="h rv">Free for one person.</h2>
+<p class="lede rv">Atelier is free for solo use, with your own git remote for sync. Teams will pay for a hosted relay later. <b>We will tell you before it exists, not after.</b></p>
+<div class="price rv">
+<div><h3>solo</h3><div class="p">Free</div><ul><li>every feature in the app</li><li>sync through your own git remote</li><li>any number of boards and agents</li></ul></div>
+<div class="later"><h3>teams</h3><div class="p">Later</div><ul><li>a hosted relay for shared boards</li><li>announced here first</li><li>solo stays free</li></ul></div>
+</div>
+</div>
+</section>
+
+<!-- faq -->
+<section class="s" id="faq">
+<div class="wrap">
+<div class="lab rv"><span>faq</span><span class="r">8</span></div>
+<h2 class="h rv">Questions people ask.</h2>
+<div class="faq rv">
+<details><summary>How is this different from tmux or a terminal with tabs?</summary><div class="a">A tab doesn't know what it's for. In Atelier every terminal belongs to a task, and every task knows whether its agent needs you.</div></details>
+<details><summary>How is it different from background or cloud agents?</summary><div class="a">Those hand you a result. Atelier keeps the work in front of you, so you can steer it mid-run.</div></details>
+<details><summary>Which agents work?</summary><div class="a">Claude Code, Codex and pi connect in one click. Any CLI agent with hooks reports with <code>a5r status</code>.</div></details>
+<details><summary>Does it touch my agent's config?</summary><div class="a">Only when you click Connect. It backs the file up first, and Disconnect gives it back exactly as it was, unless something else changed it since; then only Atelier's hooks come out.</div></details>
+<details><summary>Do I have to change how my team reviews?</summary><div class="a">No. Pull requests stay where your team reads them; a column's hook opens them. Atelier is where you are sure of the work before the PR exists.</div></details>
+<details><summary>Where is my data?</summary><div class="a">In a folder of markdown files on your disk, in your git.</div></details>
+<details><summary>Linux? Windows?</summary><div class="a">Mac first. Linux later, from the same code.</div></details>
+<details><summary>Why a5r?</summary><div class="a">The app is Atelier. a5r is how you type it: an a, five letters, an r. It's the address, the command and the cask: <code>a5r.sh</code>, <code>a5r status</code>, <code>brew install --cask a5r</code>. Say it however you like; we say atelier.</div></details>
+</div>
+</div>
+</section>
+
+<!-- pride -->
+<section class="s">
+<div class="wrap">
+<div class="lab rv"><span>done</span><span class="r">last 7 days · 11 tasks</span></div>
+<h2 class="h rv">Look what you shipped.</h2>
+<p class="lede rv">Every task you signed off, a day at a time: when it landed, what it changed, who did it. <b>Not a report for anyone else. Yours.</b></p>
+<div class="tlw rv" role="img" aria-label="The done timeline: tasks signed off today, yesterday and on Friday, each with a time, its change size and who did it.">
+<div class="day"><b>today</b>· sun 6 dec<span class="n">5</span></div>
+<div class="ev"><span class="tm">17:52</span><i class="dot done"></i><span class="ti">M4.2 Pull, push, sync states</span><span class="id">m4-2</span><span>+210 −34</span><span class="av">D</span></div>
+<div class="ev"><span class="tm">17:31</span><i class="dot done"></i><span class="ti">M4.4 Code state, read only</span><span class="id">m4-4</span><span>+96 −12</span><span class="av">D</span></div>
+<div class="ev"><span class="tm">16:08</span><i class="dot done"></i><span class="ti">M5.1 Go to (⌘P) and commands (⇧⌘P)</span><span class="id">m5-1</span><span>+388 −41</span><span class="av">D</span></div>
+<div class="ev"><span class="tm">15:40</span><i class="dot done"></i><span class="ti">M1.7 Reopen a closed pane</span><span class="id">m1-7</span><span>+54 −3</span><span class="av m">M</span></div>
+<div class="ev"><span class="tm">14:55</span><i class="dot done"></i><span class="ti">M1.8 Tabs in panes</span><span class="id">m1-8</span><span>+172 −20</span><span class="av">D</span></div>
+<div class="day"><b>yesterday</b>· sat 5 dec<span class="n">4</span></div>
+<div class="ev"><span class="tm">19:12</span><i class="dot done"></i><span class="ti">M1.9 The app's icon in the Dock</span><span class="id">m1-9</span><span>+31 −2</span><span class="av">D</span></div>
+<div class="ev"><span class="tm">18:47</span><i class="dot done"></i><span class="ti">M2.7 The task menu</span><span class="id">m2-7</span><span>+140 −18</span><span class="av m">M</span></div>
+<div class="ev"><span class="tm">11:20</span><i class="dot done"></i><span class="ti">M4.5 Several vaults</span><span class="id">m4-5</span><span>+265 −77</span><span class="av">D</span></div>
+<div class="ev"><span class="tm">10:03</span><i class="dot done"></i><span class="ti">M4.3 A clash keeps yours, and says so</span><span class="id">m4-3</span><span>+88 −9</span><span class="av">D</span></div>
+<div class="day"><b>fri 4 dec</b><span class="n">2</span></div>
+<div class="ev"><span class="tm">22:41</span><i class="dot done"></i><span class="ti">M5.3 Search the vault (⇧⌘F)</span><span class="id">m5-3</span><span>+204 −11</span><span class="av">D</span></div>
+<div class="ev" style="padding-bottom:22px"><span class="tm">09:15</span><i class="dot done"></i><span class="ti">M4.1 Vault auto-commit</span><span class="id">m4-1</span><span>+119 −6</span><span class="av">D</span></div>
+</div>
+</div>
+</section>
+
+<section class="close">
+<div class="wrap">
+<h2 class="rv">Your agents work.<br>You sign off.</h2>
+<div class="cta rv">
+<a class="btn" href="#download"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.2 8.5c0-1.6 1.3-2.3 1.3-2.4-.7-1-1.8-1.2-2.2-1.2-.9-.1-1.8.6-2.3.6-.5 0-1.2-.5-2-.5-1 0-2 .6-2.5 1.5-1.1 1.9-.3 4.6.8 6.1.5.7 1.1 1.6 1.9 1.5.8 0 1-.5 2-.5s1.2.5 2 .5c.8 0 1.3-.8 1.8-1.5.6-.8.8-1.6.8-1.7 0 0-1.6-.6-1.6-2.4zM9.8 3.8c.4-.5.7-1.2.6-1.9-.6 0-1.3.4-1.8.9-.4.4-.7 1.1-.6 1.8.7.1 1.4-.3 1.8-.8z"/></svg>Download for Mac</a>
+<span class="brew"><code>brew install --cask a5r</code><button class="copy" type="button" data-copy="brew install --cask a5r" aria-label="Copy the install command"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"/></svg></button></span>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="f">
+<div class="wrap">
+<div>
+<span class="logo"><svg role="img" aria-label="atelier" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3355 741"><circle cx="83" cy="83" r="83" fill="#ECE8DF"/><circle cx="83" cy="361" r="83" fill="#2C2D33"/><circle cx="83" cy="639" r="83" fill="#2C2D33"/><circle cx="361" cy="83" r="83" fill="#2C2D33"/><circle cx="361" cy="361" r="83" fill="#2C2D33"/><circle cx="361" cy="639" r="83" fill="#2C2D33"/><g transform="translate(666 0)"><path fill="#ECE8DF" d="M200 735Q176 735 147.0 729.0Q118 723 92.5 707.5Q67 692 50.5 663.0Q34 634 34 588Q34 534 59.0 498.5Q84 463 128.5 443.0Q173 423 234.5 415.0Q296 407 369 407V357Q369 332 361.0 313.0Q353 294 332.0 283.0Q311 272 270 272Q230 272 207.0 282.0Q184 292 175.0 307.0Q166 322 166 338V353H61Q60 348 60.0 343.0Q60 338 60 331Q60 285 86.5 252.0Q113 219 161.0 202.0Q209 185 272 185Q342 185 387.5 204.5Q433 224 456.0 260.5Q479 297 479 348V610Q479 629 489.0 637.0Q499 645 512 645H547V719Q535 724 517.0 729.0Q499 734 473 734Q447 734 428.0 725.0Q409 716 396.5 699.0Q384 682 379 659H373Q356 682 331.0 699.0Q306 716 273.5 725.5Q241 735 200 735Z M232 645Q262 645 287.5 635.5Q313 626 331.0 609.0Q349 592 359.0 568.0Q369 544 369 515V484Q305 484 254.5 491.5Q204 499 175.5 520.0Q147 541 147 578Q147 599 156.5 614.0Q166 629 185.5 637.0Q205 645 232 645Z M732 735Q686 735 659.5 717.0Q633 699 622.0 670.5Q611 642 611 611V287H547V197H614L634 50H721V197H815V287H721V598Q721 621 731.0 633.0Q741 645 764 645H815V719Q805 723 790.5 726.5Q776 730 760.5 732.5Q745 735 732 735Z M1103 735Q1021 735 966.0 705.5Q911 676 883.0 615.0Q855 554 855 460Q855 365 883.0 304.5Q911 244 966.0 214.5Q1021 185 1104 185Q1179 185 1230.0 213.5Q1281 242 1307.0 300.0Q1333 358 1333 449V487H968Q969 541 983.5 577.0Q998 613 1027.5 630.5Q1057 648 1104 648Q1131 648 1153.0 641.0Q1175 634 1191.0 620.0Q1207 606 1215.5 586.0Q1224 566 1225 541H1332Q1332 588 1315.5 624.5Q1299 661 1268.0 685.5Q1237 710 1195.0 722.5Q1153 735 1103 735Z M969 408H1219Q1219 371 1210.5 345.5Q1202 320 1187.0 303.5Q1172 287 1150.5 280.0Q1129 273 1103 273Q1061 273 1032.5 287.5Q1004 302 989.0 332.0Q974 362 969 408Z M1428 723V0H1538V723Z M1662 723V197H1772V723Z M1653.0 83.0a64 64 0 1 0 128 0a64 64 0 1 0 -128 0Z M2113 735Q2031 735 1976.0 705.5Q1921 676 1893.0 615.0Q1865 554 1865 460Q1865 365 1893.0 304.5Q1921 244 1976.0 214.5Q2031 185 2114 185Q2189 185 2240.0 213.5Q2291 242 2317.0 300.0Q2343 358 2343 449V487H1978Q1979 541 1993.5 577.0Q2008 613 2037.5 630.5Q2067 648 2114 648Q2141 648 2163.0 641.0Q2185 634 2201.0 620.0Q2217 606 2225.5 586.0Q2234 566 2235 541H2342Q2342 588 2325.5 624.5Q2309 661 2278.0 685.5Q2247 710 2205.0 722.5Q2163 735 2113 735Z M1979 408H2229Q2229 371 2220.5 345.5Q2212 320 2197.0 303.5Q2182 287 2160.5 280.0Q2139 273 2113 273Q2071 273 2042.5 287.5Q2014 302 1999.0 332.0Q1984 362 1979 408Z M2434 723V197H2525L2534 281H2541Q2550 257 2564.5 235.0Q2579 213 2602.5 199.0Q2626 185 2660 185Q2675 185 2688.0 188.0Q2701 191 2708 193V296H2673Q2641 296 2616.5 305.5Q2592 315 2575.5 334.5Q2559 354 2551.5 381.5Q2544 409 2544 444V723Z"/></g></svg></span>
+<div class="tag">your atelier</div>
+<div class="br"><svg viewBox="0 0 180 50" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="#ECE8DF"/><circle cx="5" cy="25" r="5" fill="#2C2D33"/><circle cx="5" cy="45" r="5" fill="#2C2D33"/><circle cx="25" cy="5" r="5" fill="#2C2D33"/><circle cx="25" cy="25" r="5" fill="#2C2D33"/><circle cx="25" cy="45" r="5" fill="#2C2D33"/><circle cx="55" cy="5" r="5" fill="#2C2D33"/><circle cx="55" cy="25" r="5" fill="#2C2D33"/><circle cx="55" cy="45" r="5" fill="#ECE8DF"/><circle cx="75" cy="5" r="5" fill="#ECE8DF"/><circle cx="75" cy="25" r="5" fill="#ECE8DF"/><circle cx="75" cy="45" r="5" fill="#ECE8DF"/><circle cx="105" cy="5" r="5" fill="#ECE8DF"/><circle cx="105" cy="25" r="5" fill="#2C2D33"/><circle cx="105" cy="45" r="5" fill="#2C2D33"/><circle cx="125" cy="5" r="5" fill="#2C2D33"/><circle cx="125" cy="25" r="5" fill="#ECE8DF"/><circle cx="125" cy="45" r="5" fill="#2C2D33"/><circle cx="155" cy="5" r="5" fill="#ECE8DF"/><circle cx="155" cy="25" r="5" fill="#ECE8DF"/><circle cx="155" cy="45" r="5" fill="#ECE8DF"/><circle cx="175" cy="5" r="5" fill="#2C2D33"/><circle cx="175" cy="25" r="5" fill="#ECE8DF"/><circle cx="175" cy="45" r="5" fill="#2C2D33"/></svg><span>a5r, as in atelier</span></div>
+</div>
+<div><h4>product</h4><a href="#download">Download</a><br><a href="#how">How it works</a><br><a href="#pricing">Pricing</a><br><a href="#faq">FAQ</a></div>
+<div><h4>elsewhere</h4><a href="#">GitHub</a><br><a href="#">Changelog</a><br><a href="#">@a5r</a></div>
+<div><h4>a5r.sh</h4><span>Made in Saint-Ouen.</span><br><span>© 2026</span></div>
+</div>
+</footer>
+
+<script>
+/* product shots: draw at a fixed width, scale to fit, crop below a minimum */
+(function(){
+  const shots=[...document.querySelectorAll('.shot')];
+  function fit(){shots.forEach(s=>{const inner=s.querySelector('.inner');const w=+s.dataset.w;const min=+(s.dataset.min||.5);
+    const sc=Math.min(1,Math.max(s.clientWidth/w,min));inner.style.transform='scale('+sc+')';s.style.height=Math.ceil(inner.offsetHeight*sc)+'px';});}
+  new ResizeObserver(fit).observe(document.body);fit();document.fonts&&document.fonts.ready.then(fit);
+})();
+
+/* copy the install command */
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+  try{navigator.clipboard.writeText(b.dataset.copy)}catch(e){}
+  const o=b.innerHTML;b.innerHTML='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';b.setAttribute('aria-label','Copied');
+  setTimeout(()=>{b.innerHTML=o;b.setAttribute('aria-label','Copy the install command')},1400);
+}));
+
+/* top bar hairline once scrolled */
+(function(){const t=document.getElementById('top');const f=()=>t.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f();})();
+
+/* reveal on scroll */
+(function(){const els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('on'));return;}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(e=>io.observe(e));})();
+
+/* the hero board, live */
+(function(){
+  const board=document.getElementById('board'),sbar=document.getElementById('sbar'),sdots=document.getElementById('sdots'),banner=document.getElementById('banner');
+  const COLS=['todo','ongoing','review','done'];
+  const T={
+    m63:{t:'M6.3 Domain, landing page, brand assets',m:'m6-3 · 10h ago'},
+    m61:{t:'M6.1 Signing, notarization, DMG, Homebrew cask',m:'m6-1 · 1d ago'},
+    m62:{t:'M6.2 Auto-update',m:'m6-2 · 1d ago'},
+    m55:{t:'M5.5 Settings: shortcuts and theme',m:'m5-5 · 2d ago'},
+    m52:{t:'M5.2 Views and the filter query',m:'m5-2 · 2d ago'},
+    esc:{t:'Replace "esc" in the new task sheet with a close button'},
+    ren:{t:'Click the task name in the title bar to rename it'},
+    drag:{t:'Drag tasks between columns'},
+    m46:{t:'M4.6 From a branch to its task',m:'m4-6 · +46 −9 · 2h ago'},
+    m56:{t:'M5.6 Away from the window',m:'m5-6 · +131 −20 · 3h ago'},
+    d1:{t:'M4.2 Pull, push, sync states'},d2:{t:'M4.4 Code state, read only'},d3:{t:'M5.1 Go to (⌘P) and commands (⇧⌘P)'},
+    d4:{t:'M1.7 Reopen a closed pane'},d5:{t:'M1.8 Tabs in panes'},d6:{t:'M1.9 The app\'s icon in the Dock'},d7:{t:'M2.7 The task menu'}
+  };
+  const done=['d1','d2','d3','d4','d5','d6','d7'];
+  // each step: columns, states, metas, footer
+  const steps=[
+    {at:0,cols:{todo:['m63','m61','m62','m55','m52'],'ongoing':['esc','ren','drag'],review:['m46','m56'],done},
+     s:{esc:'working',ren:'working',drag:'working'},
+     m:{esc:'esc-close · <span class="w">testing</span> 16s',ren:'rename · <span class="w">editing</span> 4s',drag:'drag-cards · <span class="w">cargo check</span> 12m'},
+     work:3,wait:0,review:2},
+    {at:2600,s:{drag:'waiting'},m:{drag:'drag-cards · <span class="q">permission</span>',esc:'esc-close · <span class="w">testing</span> 19s',ren:'rename · <span class="w">editing</span> 7s'},work:2,wait:1,flash:'drag'},
+    {at:3200,banner:true},
+    {at:6200,key:true},
+    {at:6700,banner:false,s:{drag:'working'},m:{drag:'drag-cards · <span class="w">cargo test</span> 0s'},work:3,wait:0},
+    {at:9400,cols:{todo:['m63','m61','m62','m55','m52'],'ongoing':['ren','drag'],review:['esc','m46','m56'],done},
+     s:{esc:'idle'},m:{esc:'esc-close · +12 −1 · now',ren:'rename · <span class="w">editing</span> 13s',drag:'drag-cards · <span class="w">cargo test</span> 3s'},work:2,wait:0,review:3,flash:'esc'},
+    {at:14500,reset:true}
+  ];
+  let st={};
+  function card(id){
+    const c=T[id];const isDone=done.includes(id);const s=isDone?'done':(st.s[id]||'idle');const m=isDone?'':(st.m[id]||c.m||'');
+    return '<div class="card'+(isDone?' dn':'')+'" data-id="'+id+'"><i class="dot '+s+'"></i><span class="t">'+c.t+'</span>'+(m?'<span class="m">'+m+'</span>':'')+'</div>';
+  }
+  function render(flash){
+    const before={};board.querySelectorAll('.card').forEach(e=>before[e.dataset.id]=e.getBoundingClientRect());
+    board.innerHTML=COLS.map(c=>{const list=st.cols[c];const n=c==='done'?35:list.length;
+      return '<section><div class="ch">'+c+'<span>'+n+'</span></div>'+list.map(card).join('')+(c==='done'?'<div style="padding:12px 0 0 16px;font-size:12px;color:var(--sec)">28 more</div>':'')+'</section>';}).join('');
+    // FLIP: cards glide to their new place
+    const sc=board.getBoundingClientRect().width/board.offsetWidth||1;
+    board.querySelectorAll('.card').forEach(e=>{const b=before[e.dataset.id];if(!b)return;const a=e.getBoundingClientRect();
+      const dx=(b.left-a.left)/sc,dy=(b.top-a.top)/sc;if(Math.abs(dx)+Math.abs(dy)<1)return;
+      e.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'});});
+    if(flash){const f=board.querySelector('[data-id="'+flash+'"]');if(f)f.classList.add('flash');}
+    const w=st.work,q=st.wait,r=st.review;
+    let h='<span class="it"><i class="dot working"></i>'+w+' agent'+(w>1?'s':'')+' working</span>';
+    if(q)h+='<span class="sep">·</span><span class="it lk"><i class="dot waiting"></i>'+q+' waiting on you</span>';
+    h+='<span class="sep">·</span><span class="lk">'+r+' to review</span>';
+    h+='<span class="r"><kbd class="key" id="kbd">⇧⌘U</kbd>&nbsp; next waiting</span>';
+    sbar.innerHTML=h;
+    const dots=[];['esc','ren','drag'].forEach(id=>{if(st.cols['ongoing'].includes(id))dots.push(st.s[id]||'idle');});
+    sdots.innerHTML=dots.filter(d=>d!=='idle').map(d=>'<i class="dot '+d+'"></i>').join('');
+  }
+  function apply(step){
+    if(step.cols)st.cols=JSON.parse(JSON.stringify(step.cols));
+    if(step.s)Object.assign(st.s,step.s);
+    if(step.m)Object.assign(st.m,step.m);
+    ['work','wait','review'].forEach(k=>{if(step[k]!==undefined)st[k]=step[k];});
+  }
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function start(){
+    st={s:{},m:{}};apply(steps[0]);
+    if(reduce){apply(steps[1]);render();banner.classList.add('in');return;}
+    render();
+    steps.slice(1).forEach(step=>setTimeout(()=>{
+      if(step.reset){banner.classList.remove('in');start();return;}
+      if(step.banner!==undefined)banner.classList.toggle('in',step.banner);
+      if(step.key){const k=document.getElementById('kbd');if(k){k.classList.add('press');setTimeout(()=>k.classList.remove('press'),380);}return;}
+      if(step.cols||step.s||step.m||step.work!==undefined){apply(step);render(step.flash);}
+    },step.at));
+  }
+  start();
+})();
+</script>
+</body>
+</html>
