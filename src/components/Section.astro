@@ -1,51 +1,72 @@
 ---
-// A section of the page: the space over and under it, its title, an optional quiet line over the
-// title (the eyebrow), and its text kept to the app's reading measure.
+// A section of the page, as the mockup opens one (atelier-landing, David, 10 December 2026): like a
+// column header in the app, a quiet label over a hairline, what it is on the left and a count or
+// a fact on the right; then its headline (`.h`) and its first paragraph (`.lede`), set by the
+// section in its slot, so it can lay them out beside a picture.
 interface Props {
-  title: string;
-  /** A quiet line over the title, in the app's meta size and secondary tone. */
-  eyebrow?: string;
+  /** What it is, in the label's left: `the problem`. */
+  label: string;
+  /** A count or a fact, in the label's right: `9 tabs`. */
+  aside?: string;
   /** The section's anchor, for a link to it. */
   id?: string;
 }
 
-const { title, eyebrow, id } = Astro.props;
+const { label, aside, id } = Astro.props;
 ---
 
-<section id={id}>
-  <header>
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    <h2>{title}</h2>
-  </header>
-  <slot />
+<section class="s" id={id}>
+  <div class="wrap">
+    <div class="lab rv">
+      <span>{label}</span>
+      {aside && <span class="r">{aside}</span>}
+    </div>
+    <slot />
+  </div>
 </section>
 
 <style>
-  section {
-    padding-block: var(--section-space);
+  .s {
+    padding: var(--section-top) 0 0;
   }
 
-  header {
+  .lab {
     display: flex;
-    flex-direction: column;
-    gap: var(--eyebrow-gap);
-    margin-bottom: var(--title-gap);
-  }
-
-  .eyebrow {
-    font-size: var(--size-meta);
-    line-height: var(--leading);
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: var(--hairline-width) solid var(--hairline);
     color: var(--text-secondary);
+    font: 12px var(--font);
   }
 
-  h2 {
-    max-width: var(--measure);
-    font-size: var(--size-title);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-title);
+  .r {
+    margin-left: auto;
   }
 
-  section :global(p) {
-    max-width: var(--measure);
+  .s :global(.h) {
+    max-width: 16ch;
+    margin: 44px 0 0;
+    color: var(--bone);
+    font: var(--weight-display) var(--size-section) / var(--leading-section) var(--font-text);
+    letter-spacing: var(--tracking-section);
+    text-wrap: balance;
+  }
+
+  .s :global(.lede) {
+    max-width: 58ch;
+    margin: 24px 0 0;
+    color: var(--text-secondary);
+    font-size: var(--size-lede);
+  }
+
+  .s :global(.lede b) {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .s :global(.lede code) {
+    color: var(--text);
+    font-size: 0.86em;
   }
 </style>

@@ -1,6 +1,8 @@
 ---
-// The page, top to bottom (`docs/positioning.md` §7): each section is its own file in src/sections.
+// The page, top to bottom (`docs/positioning.md` §7; the atelier-landing mockup, David, 10 December
+// 2026): each section is its own file in src/sections.
 import Layout from "../layouts/Layout.astro";
+import Top from "../components/Top.astro";
 import Hero from "../sections/Hero.astro";
 import Problem from "../sections/Problem.astro";
 ---
@@ -9,6 +11,7 @@ import Problem from "../sections/Problem.astro";
   title="Atelier: a native Mac workspace for running coding agents"
   description="Run Claude Code, Codex and pi side by side. Every task gets its own space, and one dot tells you which agent is waiting on you."
 >
+  <Top />
   <main>
     <Hero />
     <Problem />

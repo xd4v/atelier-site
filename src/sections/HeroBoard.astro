@@ -1,0 +1,498 @@
+---
+// The hero's picture: the board, drawn in HTML at 1280 px and playing (hero-board.ts), as the
+// mockup draws it (atelier-landing, David, 10 December 2026). It replaces the still stand-in;
+// the 30-second loop from L7 may replace it in turn. Its first moment is drawn here, so the page
+// shows it before any script runs and nothing shifts when it starts to play.
+import Drawn from "../components/Drawn.astro";
+import "../styles/dot.css";
+import { board, first, sidebar, status } from "./hero-board";
+
+const state = first();
+---
+
+<Drawn
+  class="hero-shot rv"
+  label="The Atelier board. Three agents work, their dots breathing lime. One turns blue: it needs permission. A macOS banner appears, the status bar reads 2 agents working, 1 waiting on you, and one key takes you there."
+>
+  <div class="hero-board">
+    <div class="tbar">
+      <span class="lights" aria-hidden="true">
+        <i class="tl"></i>
+        <i class="tl"></i>
+        <i class="tl"></i>
+      </span>
+      <svg
+        class="ic"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.2"
+        aria-hidden="true"
+      >
+        <rect x="1.5" y="2.5" width="13" height="11" rx="2"></rect>
+        <path d="M6 2.5v11"></path>
+      </svg>
+      <svg
+        class="ic"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.2"
+        aria-hidden="true"
+      >
+        <path d="M8 3v10M3 8h10"></path>
+      </svg>
+      <span>atelier</span>
+      <span class="count">47 tasks</span>
+    </div>
+    <div class="body">
+      <aside class="side">
+        <div class="vault">
+          personal{" "}
+          <svg
+            width="8"
+            height="8"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M3 6l5 5 5-5"></path>
+          </svg>
+        </div>
+        <nav>
+          <span class="b on">
+            atelier
+            <span class="ds" id="sdots" set:html={sidebar(state)} />
+          </span>
+          <span class="b">website</span>
+          <span class="b">infra</span>
+          <span class="b">
+            experiments
+            <span class="ds">
+              <i class="dot idle"></i>
+            </span>
+          </span>
+        </nav>
+      </aside>
+      <div class="main">
+        <div class="cols" id="board" set:html={board(state)} />
+        <div class="sbar" id="sbar" set:html={status(state)} />
+      </div>
+    </div>
+    <div class="banner" id="banner" aria-hidden="true">
+      <svg class="ai" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#141518"></rect>
+        <rect x=".5" y=".5" width="63" height="63" rx="13.5" fill="none" stroke="#2C2D33"></rect>
+        <g fill="#2C2D33">
+          <circle cx="40" cy="17" r="6.5"></circle>
+          <circle cx="24" cy="32" r="6.5"></circle>
+          <circle cx="40" cy="32" r="6.5"></circle>
+          <circle cx="24" cy="47" r="6.5"></circle>
+          <circle cx="40" cy="47" r="6.5"></circle>
+        </g>
+        <circle cx="24" cy="17" r="6.5" fill="#ECE8DF"></circle>
+      </svg>
+      <div class="h">
+        <b>Claude Code needs permission</b>
+        <span>now</span>
+      </div>
+      <div class="s">atelier · drag-cards</div>
+      <div class="x">Allow Bash: cargo test board::drag?</div>
+    </div>
+  </div>
+</Drawn>
+
+<script>
+  // Client JavaScript, the mockup's (David, 10 December 2026): it plays the board (hero-board.ts).
+  // Each step redraws the board, the status bar and the sidebar's dots; a card that changes
+  // column glides there (FLIP, transforms only, so nothing on the page shifts). Under reduced
+  // motion it shows the one moment that says it all, an agent waiting on you and its banner, and
+  // stops.
+  import { apply, board, first, sidebar, status, steps, type State, type Step } from "./hero-board";
+
+  const columns = document.getElementById("board");
+  const bar = document.getElementById("sbar");
+  const dots = document.getElementById("sdots");
+  const banner = document.getElementById("banner");
+
+  if (columns && bar && dots && banner) {
+    let state: State = first();
+    const timers: number[] = [];
+
+    const render = (flash?: string) => {
+      const before = new Map<string, DOMRect>();
+      columns.querySelectorAll<HTMLElement>(".card").forEach((card) => {
+        before.set(card.dataset["id"] ?? "", card.getBoundingClientRect());
+      });
+      columns.innerHTML = board(state);
+      // The drawing is scaled; a move measured on screen is undone in its own pixels.
+      const scale = columns.getBoundingClientRect().width / columns.offsetWidth || 1;
+      columns.querySelectorAll<HTMLElement>(".card").forEach((card) => {
+        const was = before.get(card.dataset["id"] ?? "");
+        if (!was) return;
+        const now = card.getBoundingClientRect();
+        const dx = (was.left - now.left) / scale;
+        const dy = (was.top - now.top) / scale;
+        if (Math.abs(dx) + Math.abs(dy) < 1) return;
+        card.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], {
+          duration: 700,
+          easing: "cubic-bezier(.2,.8,.2,1)",
+        });
+      });
+      if (flash) columns.querySelector(`[data-id="${flash}"]`)?.classList.add("flash");
+      bar.innerHTML = status(state);
+      dots.innerHTML = sidebar(state);
+    };
+
+    const play = (step: Step) => {
+      if (step.reset) {
+        banner.classList.remove("in");
+        start();
+        return;
+      }
+      if (step.banner !== undefined) banner.classList.toggle("in", step.banner);
+      if (step.key) {
+        const key = document.getElementById("kbd");
+        key?.classList.add("press");
+        setTimeout(() => key?.classList.remove("press"), 380);
+        return;
+      }
+      if (step.columns || step.dots || step.metas || step.working !== undefined) {
+        state = apply(state, step);
+        render(step.flash);
+      }
+    };
+
+    const start = () => {
+      timers.splice(0).forEach(clearTimeout);
+      state = first();
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const waiting = steps[1];
+        if (waiting) state = apply(state, waiting);
+        render();
+        banner.classList.add("in");
+        return;
+      }
+      render();
+      steps.slice(1).forEach((step) => timers.push(window.setTimeout(() => play(step), step.at)));
+    };
+
+    start();
+  }
+</script>
+
+<style is:global>
+  /* The drawing's own measures: the app's window at 1280 by 570, as the mockup draws it. */
+  .hero-shot {
+    --w: 1280px;
+    --h: 570px;
+    --min: 0.7;
+    margin-top: clamp(48px, 6vw, 80px);
+  }
+
+  .hero-board {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border: var(--hairline-width) solid var(--hairline-strong);
+    border-radius: 12px;
+    background: var(--ground);
+    box-shadow:
+      0 40px 120px -40px rgb(0 0 0 / 90%),
+      0 0 0 1px rgb(0 0 0 / 60%);
+    color: var(--text);
+    font: 14px/1.5 var(--font);
+  }
+
+  .hero-board .tl {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--light-off);
+  }
+
+  .hero-board .tbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 40px;
+    padding: 0 12px 0 20px;
+    border-bottom: var(--hairline-width) solid var(--hairline);
+    font-size: 12px;
+  }
+
+  .hero-board .lights {
+    display: flex;
+    gap: 8px;
+    margin-right: 8px;
+  }
+
+  .hero-board .ic {
+    width: 16px;
+    height: 16px;
+    color: var(--text-secondary);
+  }
+
+  .hero-board .count {
+    color: var(--text-secondary);
+  }
+
+  .hero-board .body {
+    display: flex;
+    min-height: 520px;
+  }
+
+  .hero-board .side {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: 224px;
+    border-right: var(--hairline-width) solid var(--hairline);
+  }
+
+  .hero-board .vault {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px 4px;
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  .hero-board .side nav {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 16px;
+    font-size: 14px;
+  }
+
+  .hero-board .b {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    color: var(--text-secondary);
+  }
+
+  .hero-board .b.on {
+    background: var(--selected);
+    color: var(--text);
+  }
+
+  .hero-board .ds {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .hero-board .main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .hero-board .cols {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    align-items: start;
+    padding: 24px 40px 40px;
+  }
+
+  .hero-board .ch {
+    display: flex;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: var(--hairline-width) solid var(--hairline);
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .hero-board .card {
+    display: grid;
+    grid-template-columns: 6px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 4px;
+    padding: 12px 0;
+    border-bottom: var(--hairline-width) solid var(--hairline);
+    background: var(--ground);
+    font-size: 12px;
+  }
+
+  .hero-board .card .dot {
+    margin-top: 6px;
+  }
+
+  .hero-board .card .t {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--text);
+    font-weight: 600;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .hero-board .card .m {
+    grid-column: 2;
+    overflow: hidden;
+    color: var(--text-secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hero-board .card .m .w {
+    color: var(--text);
+  }
+
+  .hero-board .card .m .q {
+    color: var(--you);
+  }
+
+  .hero-board .card.dn {
+    padding: 10px 0;
+  }
+
+  .hero-board .card.dn .t {
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  .hero-board .card.flash {
+    animation: flash 1.6s ease-out;
+  }
+
+  @keyframes flash {
+    0% {
+      background: var(--flash);
+    }
+
+    100% {
+      background: var(--ground);
+    }
+  }
+
+  .hero-board .more {
+    padding: 12px 0 0 16px;
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  .hero-board .sbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 35px;
+    padding: 8px 40px;
+    border-top: var(--hairline-width) solid var(--hairline);
+    font-size: 12px;
+  }
+
+  .hero-board .sbar .it {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-board .sbar .sep {
+    color: var(--quiet);
+  }
+
+  .hero-board .sbar .lk {
+    color: var(--you);
+  }
+
+  .hero-board .sbar .r {
+    margin-left: auto;
+    color: var(--text-secondary);
+  }
+
+  .hero-board .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 7px;
+    border: var(--hairline-width) solid var(--hairline-strong);
+    border-radius: 4px;
+    background: var(--sheet);
+    color: var(--text);
+    font-size: 11px;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+  }
+
+  .hero-board .key.press {
+    border-color: var(--key-pressed-border);
+    background: var(--key-pressed);
+  }
+
+  /* A macOS banner, as macOS draws it: its type is the system's, not the page's. */
+  .hero-board .banner {
+    position: absolute;
+    top: 52px;
+    right: 16px;
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    gap: 2px 10px;
+    width: 356px;
+    padding: 12px 14px;
+    border: var(--hairline-width) solid var(--banner-border);
+    border-radius: 16px;
+    background: var(--banner-ground);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    box-shadow: 0 20px 50px rgb(0 0 0 / 50%);
+    color: var(--banner-text);
+    font:
+      13px/1.35 -apple-system,
+      BlinkMacSystemFont,
+      "SF Pro Text",
+      "Helvetica Neue",
+      sans-serif;
+    opacity: 0;
+    transform: translateX(120%);
+    transition:
+      transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1),
+      opacity 0.4s;
+  }
+
+  .hero-board .banner.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-board .banner .ai {
+    grid-row: 1 / 4;
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero-board .banner .h {
+    display: flex;
+    gap: 8px;
+  }
+
+  .hero-board .banner .h b {
+    font-weight: 600;
+  }
+
+  .hero-board .banner .h span {
+    margin-left: auto;
+    color: var(--banner-time);
+    font-size: 12px;
+  }
+
+  .hero-board .banner .s {
+    color: var(--banner-secondary);
+  }
+
+  .hero-board .banner .x {
+    color: var(--banner-body);
+  }
+</style>

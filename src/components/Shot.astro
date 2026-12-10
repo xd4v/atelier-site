@@ -10,7 +10,7 @@ interface Props {
   src: ImageMetadata;
   /** What it shows, said plainly. */
   alt: string;
-  /** The quiet line under it; or, for more than words, the default slot. */
+  /** The quiet line under it. */
   caption?: string;
   /** Above the fold: loaded first and at once (the hero's). */
   priority?: boolean;
@@ -29,12 +29,7 @@ const { src, alt, caption, priority = false } = Astro.props;
     sizes="(min-width: 1040px) 1040px, 100vw"
     priority={priority}
   />
-  {(caption || Astro.slots.has("default")) && (
-    <figcaption>
-      {caption}
-      <slot />
-    </figcaption>
-  )}
+  {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
 <style>

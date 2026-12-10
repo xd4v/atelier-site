@@ -1,0 +1,46 @@
+---
+// A piece of the product drawn in HTML at the app's own size, scaled down to fit its column, as
+// the mockup draws its product shots (atelier-landing, David, 10 December 2026): never larger
+// than drawn, never smaller than `--min` of it; below that the right side is cropped. Plain CSS:
+// the scale is the column's width over the drawing's (`tan(atan2())` turns that ratio of lengths
+// into a number), and its height is set from the drawing's, so nothing shifts as it loads.
+// Its sizes are custom properties the page sets on its class (a style attribute would need
+// 'unsafe-inline' in the CSP): `--w`, the drawing's width at full size; `--h`, its height, which
+// its content is drawn to; `--min`, the smallest scale it is drawn at.
+interface Props {
+  /** The class its sizes are set on. */
+  class: string;
+  /** What it shows, for a screen reader. */
+  label?: string;
+}
+
+const { class: className, label } = Astro.props;
+---
+
+<div class:list={["drawn", className]} role={label ? "img" : undefined} aria-label={label}>
+  <div class="frame">
+    <div class="inner">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<style>
+  .drawn {
+    container-type: inline-size;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .frame {
+    --s: clamp(var(--min), tan(atan2(100cqw, var(--w))), 1);
+    height: calc(var(--h) * var(--s));
+  }
+
+  .inner {
+    width: var(--w);
+    height: var(--h);
+    transform: scale(var(--s));
+    transform-origin: 0 0;
+  }
+</style>

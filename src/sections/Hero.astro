@@ -1,141 +1,143 @@
 ---
-// 1. Hero (`docs/positioning.md` §7): the headline, the sub, the one blue button and its quiet
-// line, then the board with its status bar's line, the product in one sentence. The first
-// feeling of the page's arc, anxiety, is the reader's own; the hero promises the relief.
-import Dot from "../components/Dot.astro";
+// 1. Hero (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David, 10 December
+// 2026): the headline, the sub, the one blue button and the install command beside it, the fine
+// line under them, then the board, live. The arc's first feeling, anxiety, is the reader's own;
+// the hero promises the relief.
 import Download from "../components/Download.astro";
-import Shot from "../components/Shot.astro";
-import { underDownload } from "../site";
-// stand-in: atelier-board-calm (the atelier repo's mockups/, 6 December 2026) as the app's dots
-// and status bar have said it since §7's 7 December rule, until the app's own board, then the
-// 30-second loop (L7). Drawn from the mockup with four changes: M4.6's dot blue, its meta line
-// `done · 2m ago`, a blue dot beside the sidebar's two lime, and the status bar's `3 to review`
-// now `1 waiting on you`; the lime dots held at full, as the 2x screenshot was taken.
-import board from "../assets/shots/atelier-board-hero.png";
-
-const { install, price, agents } = underDownload;
+import HeroBoard from "./HeroBoard.astro";
+import { fine, install } from "../site";
 ---
 
-<section class="hero">
-  <div class="words">
-    <h1>Never leave an agent waiting.</h1>
-    <p class="sub">
+<section class="hero" id="download">
+  <div class="wrap">
+    <h1 class="rv">Never leave an agent waiting.</h1>
+    <p class="sub rv">
       Atelier is a native Mac workspace for running coding agents in parallel. Every task gets its
-      own terminals, branch and markdown file, and one dot, everywhere, tells you which agent is
-      working and which is waiting on you.
+      own terminals, branch and markdown file, and{" "}
+      <b>one dot, everywhere, tells you which agent is working and which is waiting on you.</b>
     </p>
-    <div class="download">
+    <div class="cta rv">
       <Download />
-      <p class="under">
-        {install && <code>{install}</code>}
-        {install && (
-          <span class="separator" aria-hidden="true">
-            ·
-          </span>
-        )}
-        <span data-pending={price.pending}>{price.words}</span>
-        <span class="separator" aria-hidden="true">
-          ·
-        </span>
-        <span>{agents}</span>
-      </p>
+      <span class="brew" data-pending={install.pending}>
+        <code>{install.command}</code>
+        <button
+          class="copy"
+          type="button"
+          data-copy={install.command}
+          aria-label="Copy the install command"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.3"
+            aria-hidden="true"
+          >
+            <rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect>
+            <path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"></path>
+          </svg>
+        </button>
+      </span>
     </div>
+    <p class="fine rv">
+      <span data-pending={fine.pending}>{fine.price}</span> · {fine.agents}
+    </p>
+    <HeroBoard />
   </div>
-  <Shot
-    src={board}
-    alt="The Atelier board: four columns of tasks. Two tasks in progress have lime dots, one in review has a blue dot, and the status bar reads 2 agents working, 1 waiting on you."
-    priority
-  >
-    {/* The status bar's line, set in the page's type, so a phone can read it too; its lime breathes. */}
-    <span class="status">
-      <span class="said">
-        <Dot state="working" />2 agents working
-      </span>
-      <span class="separator" aria-hidden="true">
-        ·
-      </span>
-      <span class="said">
-        <Dot state="waiting" />1 waiting on you
-      </span>
-    </span>
-  </Shot>
 </section>
+
+<script>
+  // Client JavaScript, the mockup's: the copy button puts the install command on the clipboard and
+  // says so with a check for a moment.
+  const copied =
+    '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+  document.querySelectorAll<HTMLButtonElement>(".copy").forEach((button) => {
+    button.addEventListener("click", () => {
+      navigator.clipboard?.writeText(button.dataset["copy"] ?? "").catch(() => {});
+      const icon = button.innerHTML;
+      button.innerHTML = copied;
+      button.setAttribute("aria-label", "Copied");
+      setTimeout(() => {
+        button.innerHTML = icon;
+        button.setAttribute("aria-label", "Copy the install command");
+      }, 1400);
+    });
+  });
+</script>
 
 <style>
   .hero {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-48);
-    padding-block: var(--section-space);
-  }
-
-  .words {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    padding: clamp(56px, 9vw, 124px) 0 clamp(40px, 5vw, 64px);
   }
 
   h1 {
-    max-width: var(--measure);
-    font-size: var(--size-headline);
-    font-weight: var(--weight-semibold);
-    line-height: var(--leading-title);
+    max-width: 11ch;
+    margin: 0;
+    color: var(--bone);
+    font: var(--weight-display) var(--size-display) / var(--leading-display) var(--font-text);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
   }
 
   .sub {
-    max-width: var(--measure);
-    margin-top: var(--space-24);
+    max-width: 54ch;
+    margin: 30px 0 0;
     color: var(--text-secondary);
+    font-size: var(--size-sub);
+    line-height: 1.55;
   }
 
-  .download {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-16);
-    margin-top: var(--space-32);
+  .sub b {
+    color: var(--text);
+    font-weight: 400;
   }
 
-  .under,
-  .status {
+  .cta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    column-gap: var(--dot-label-gap);
-    font-size: var(--size-meta);
-    line-height: var(--leading);
+    gap: 14px 26px;
+    margin-top: 38px;
+  }
+
+  .brew {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     color: var(--text-secondary);
+    font: 13px var(--font);
   }
 
-  .under code {
-    font-family: var(--font);
-    font-size: var(--size-meta);
+  .brew code {
     color: var(--text);
   }
 
-  /* A phone: a part a line, so no `·` is left hanging at a line's end. */
-  @media (max-width: 639px) {
-    .under {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .under .separator {
-      display: none;
-    }
-  }
-
-  .status {
-    color: var(--text);
-  }
-
-  .said {
+  .copy {
+    all: unset;
     display: inline-flex;
     align-items: center;
-    gap: var(--dot-label-gap);
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    color: var(--text-secondary);
+    cursor: pointer;
   }
 
-  .separator {
-    color: var(--quiet);
+  .copy:hover {
+    background: var(--selected);
+    color: var(--text);
+  }
+
+  .copy:focus-visible {
+    outline: 2px solid var(--text);
+  }
+
+  .fine {
+    margin: 14px 0 0;
+    color: var(--text-fine);
+    font: 12px var(--font);
   }
 </style>

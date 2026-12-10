@@ -66,14 +66,16 @@ const dots = [
   noindex
 >
   <main>
-    <Section title="The page's frame" eyebrow="/frame · not linked · noindex">
+    <Section label="/frame · not linked · noindex">
+      <h2 class="h">The page's frame</h2>
       <p>
         Every token and part the page is built from, to judge against the app. Values from the
         atelier repo's <code>crates/app/src/theme.rs</code>, in <code>src/styles/tokens.css</code>.
       </p>
     </Section>
 
-    <Section title="Colour" eyebrow="tokens.css · theme.rs colour">
+    <Section label="tokens.css · theme.rs colour">
+      <h2 class="h">Colour</h2>
       <ul class="swatches">
         {colours.map(([token, constant, use]) => (
           <li>
@@ -90,7 +92,8 @@ const dots = [
       </ul>
     </Section>
 
-    <Section title="Type" eyebrow="tokens.css · theme.rs text · one family, two weights">
+    <Section label="tokens.css · theme.rs text · one family, two weights">
+      <h2 class="h">Type</h2>
       <ul class="rows">
         {sizes.map(([token, constant, weight, use, sample]) => (
           <li>
@@ -115,7 +118,8 @@ const dots = [
       </ul>
     </Section>
 
-    <Section title="Space" eyebrow="tokens.css · theme.rs space · 4 · 8 · 16 · 24 · 32 · 48">
+    <Section label="tokens.css · theme.rs space · 4 · 8 · 16 · 24 · 32 · 48">
+      <h2 class="h">Space</h2>
       <ul class="rows">
         {spaces.map((space) => (
           <li>
@@ -126,7 +130,8 @@ const dots = [
       </ul>
     </Section>
 
-    <Section title="Dot" eyebrow="Dot.astro · dot.rs">
+    <Section label="Dot.astro · dot.rs">
+      <h2 class="h">Dot</h2>
       <ul class="rows">
         {dots.map(([state, says]) => (
           <li>
@@ -162,7 +167,8 @@ const dots = [
       </p>
     </Section>
 
-    <Section title="Keys" eyebrow="Keys.astro · chrome.rs key_hint">
+    <Section label="Keys.astro · chrome.rs key_hint">
+      <h2 class="h">Keys</h2>
       <ul class="rows">
         <li>
           <span class="meta">beside its action</span>
@@ -185,7 +191,8 @@ const dots = [
       </ul>
     </Section>
 
-    <Section title="Download" eyebrow="Download.astro · form.rs solid_button · src/site.ts">
+    <Section label="Download.astro · form.rs solid_button · src/site.ts">
+      <h2 class="h">Download</h2>
       <div class="download">
         <Download />
         <p class="meta">
@@ -195,7 +202,8 @@ const dots = [
       </div>
     </Section>
 
-    <Section title="Shot" eyebrow="Shot.astro · AVIF, WebP, PNG · on a hairline">
+    <Section label="Shot.astro · AVIF, WebP, PNG · on a hairline">
+      <h2 class="h">Shot</h2>
       <Shot
         src={boardCalm}
         alt="The Atelier board: four columns of tasks (todo, in-progress, review, done), two tasks in progress with lime dots, and the status bar reading 2 agents working."

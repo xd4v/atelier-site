@@ -1,74 +1,185 @@
 ---
-// 2. The problem (`docs/positioning.md` §7): anxiety, the arc's first feeling. Its one picture,
-// the page's only "before", is drawn in the page's own type: nine identical terminal tabs, one
-// with a small blue dot nobody can see.
+// 2. The problem (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David, 10
+// December 2026): anxiety, the arc's first feeling. Beside the words, the page's only "before": a
+// terminal with nine tabs that say nothing of what they are for, one with a blue dot too small to
+// see, showing an agent that finished a while ago.
 import Section from "../components/Section.astro";
-import Dot from "../components/Dot.astro";
+import Drawn from "../components/Drawn.astro";
 
-const tabs = Array.from({ length: 9 }, (_, i) => i);
-// The one waiting: low, in the middle, where no eye lands first.
-const waiting = 7;
+const tabs = ["zsh", "claude", "zsh", "claude", "node", "zsh", "claude", "cargo", "zsh"];
+const current = 3;
+const waiting = 6;
 ---
 
-<Section title="Agents got fast. Your attention didn't." id="the-problem">
-  <p>
-    You started three agents on three tasks. One is done. One has been asking permission to run{" "}
-    <code>cargo test</code> for twelve minutes. You will find out which when you click through every
-    tab. Terminals have no idea what they are for.
-  </p>
-  <ul
-    class="tabs"
-    role="img"
-    aria-label="Nine identical terminal tabs, each called zsh. One has a small blue dot."
-  >
-    {tabs.map((i) => (
-      <li>
-        zsh
-        {i === waiting && (
-          <span class="waiting">
-            <Dot state="waiting" />
-          </span>
-        )}
-      </li>
-    ))}
-  </ul>
+<Section label="the problem" aside="9 tabs" id="how">
+  <div class="split">
+    <div class="txt">
+      <h2 class="h rv">Agents got fast. Your attention didn't.</h2>
+      <p class="lede rv">
+        You started three agents on three tasks. One is done. One has been asking permission to run{" "}
+        <code>cargo test</code> for twelve minutes. You will find out which when you click through
+        every tab. <b>Terminals have no idea what they are for.</b>
+      </p>
+    </div>
+    <div class="stage rv">
+      <Drawn class="problem-shot">
+        <div class="win">
+          <div class="tbar">
+            <span class="lights" aria-hidden="true">
+              <i class="tl"></i>
+              <i class="tl"></i>
+              <i class="tl"></i>
+            </span>
+            <span class="title">Terminal</span>
+          </div>
+          <div class="tabs" aria-hidden="true">
+            {tabs.map((tab, i) => (
+              <span class:list={{ on: i === current }}>
+                {tab}
+                {i === waiting && <i class="tiny" />}
+              </span>
+            ))}
+          </div>
+          <pre class="term"><span class="m">$</span> claude "Export a board as markdown"
+
+<span class="m">edit</span>   src/export/markdown.rs  <span class="m">+122 −0</span>
+<span class="m">edit</span>   src/export/mod.rs       <span class="m">+4 −1</span>
+<span class="m">run</span>    cargo test export        <span class="m">ok · 9 passed</span>
+
+Done. Two files changed, nine tests pass.
+
+<span class="m">&gt;</span> <span class="d">_</span></pre>
+        </div>
+      </Drawn>
+      <p class="joke">
+        You have nine tabs open. One of them has been asking for permission since lunch.
+      </p>
+    </div>
+  </div>
 </Section>
 
 <style>
-  code {
-    font-family: var(--font);
-    font-size: var(--size-body);
-  }
-
-  .tabs {
+  .split {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-8);
-    max-width: var(--measure);
-    margin: var(--space-32) 0 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
   }
 
-  /* A tab as a terminal draws one: its name, centred, on a hairline. */
-  .tabs li {
-    position: relative;
+  .txt .h {
+    max-width: 12ch;
+  }
+
+  @media (max-width: 900px) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .stage {
+    margin-top: 44px;
+  }
+
+  /* The drawing's own measures: a terminal window at 760 by 356, as the mockup draws it. */
+  .stage :global(.problem-shot) {
+    --w: 760px;
+    --h: 356px;
+    --min: 0.46;
+  }
+
+  .win {
+    overflow: hidden;
+    border: var(--hairline-width) solid var(--hairline-strong);
+    border-radius: 12px;
+    background: var(--ground);
+    box-shadow:
+      0 40px 120px -40px rgb(0 0 0 / 90%),
+      0 0 0 1px rgb(0 0 0 / 60%);
+    color: var(--text);
+    font: 14px/1.5 var(--font);
+  }
+
+  .tbar {
     display: flex;
     align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    height: var(--button-height);
-    border: var(--hairline-width) solid var(--hairline);
-    border-radius: var(--radius);
-    font-size: var(--size-meta);
-    line-height: var(--leading);
+    gap: 16px;
+    height: 40px;
+    padding: 0 12px 0 20px;
+    border-bottom: var(--hairline-width) solid var(--hairline);
+    font-size: 12px;
+  }
+
+  .lights {
+    display: flex;
+    gap: 8px;
+    margin-right: 8px;
+  }
+
+  .tl {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--light-off);
+  }
+
+  .title {
     color: var(--text-secondary);
   }
 
-  /* At the tab's edge, off its name, so the tab reads as identical as the rest. */
-  .waiting {
-    position: absolute;
-    right: var(--space-8);
+  .tabs {
     display: flex;
+    height: 38px;
+    border-bottom: var(--hairline-width) solid var(--hairline);
+    background: var(--strip);
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  .tabs span {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-right: var(--hairline-width) solid var(--hairline);
+    white-space: nowrap;
+  }
+
+  .tabs span.on {
+    background: var(--ground);
+    color: var(--text);
+  }
+
+  /* The one waiting: smaller than the app's dot, and dimmed, so nobody sees it. */
+  .tiny {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--you);
+    opacity: 0.75;
+  }
+
+  .term {
+    height: 276px;
+    margin: 0;
+    padding: 20px 22px;
+    color: var(--text);
+    font: 12px/1.75 var(--font);
+    white-space: pre;
+  }
+
+  .term .m {
+    color: var(--text-secondary);
+  }
+
+  .term .d {
+    color: var(--quiet);
+  }
+
+  .joke {
+    margin-top: 22px;
+    color: var(--text-secondary);
+    font: 14px var(--font);
   }
 </style>
