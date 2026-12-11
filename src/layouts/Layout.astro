@@ -102,14 +102,13 @@ const Feedback = import.meta.env.DEV
   }
 
   /*
-   * A proposal drawn on the page for David to judge in place (L10): red until he keeps it, then
-   * the class goes; one he drops goes with it.
+   * A proposal drawn on the page for David to judge in place (L10): outlined in red, its colours
+   * left as they are, until he keeps it, then the class goes; one he drops goes with it.
    */
   .draft {
     position: relative;
     outline: 1px dashed #ff4d6d;
     outline-offset: 8px;
-    background-image: linear-gradient(rgb(255 77 109 / 7%), rgb(255 77 109 / 7%));
   }
 
   .draft::after {

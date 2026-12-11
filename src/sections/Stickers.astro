@@ -3,8 +3,9 @@
 // developers actually put on a laptop"), drawn as a draft for David to judge: the brand's loud
 // moments as people share them (positioning.md §8, Volume), scattered as stickers, before the
 // close. The box, `O.` on a disc, the command, the two lines and the pixel slab, each tilted (the
-// box's one exception: stickers, brand/oyez/README.md). Drawn at 1400 by 400 and scaled to fit
-// (`Drawn`); it does not move.
+// box's one exception: stickers, brand/oyez/README.md), close enough to overlap as on a sheet.
+// HTML and CSS, the marks inline SVG, no image. Drawn at 1340 by 330 and scaled to fit (`Drawn`);
+// it does not move.
 import Drawn from "../components/Drawn.astro";
 import Mark from "../components/Mark.astro";
 import PixelSlab from "../components/PixelSlab.astro";
@@ -49,14 +50,20 @@ import PixelSlab from "../components/PixelSlab.astro";
   }
 
   .wrap :global(.sheet) {
-    --w: 1400px;
-    --h: 400px;
+    --w: 1340px;
+    --h: 330px;
     --min: 0.25;
   }
 
   .board {
     position: relative;
     height: 100%;
+  }
+
+  /* The sheet in the middle of the page, at most its drawn width. */
+  .wrap :global(.sheet) {
+    max-width: 1340px;
+    margin: 0 auto;
   }
 
   /* A sticker: placed, tilted, lifted off the ground by a shadow, as the board draws them. */
@@ -68,7 +75,7 @@ import PixelSlab from "../components/PixelSlab.astro";
 
   .box {
     top: 40px;
-    left: 20px;
+    left: 40px;
     transform: rotate(-5deg);
   }
 
@@ -77,8 +84,8 @@ import PixelSlab from "../components/PixelSlab.astro";
   }
 
   .disc {
-    top: 20px;
-    left: 380px;
+    top: 10px;
+    left: 330px;
     display: grid;
     place-items: center;
     width: 172px;
@@ -104,8 +111,8 @@ import PixelSlab from "../components/PixelSlab.astro";
   }
 
   .help {
-    top: 56px;
-    left: 610px;
+    top: 82px;
+    left: 488px;
     padding: 16px 22px;
     border: 2px solid var(--bone);
     background: var(--night);
@@ -119,8 +126,8 @@ import PixelSlab from "../components/PixelSlab.astro";
   }
 
   .pixels {
-    top: 36px;
-    left: 960px;
+    top: 30px;
+    left: 730px;
     padding: 14px;
     background: var(--night);
     transform: rotate(4deg);
@@ -139,8 +146,8 @@ import PixelSlab from "../components/PixelSlab.astro";
   }
 
   .line {
-    top: 250px;
-    left: 30px;
+    top: 196px;
+    left: 60px;
     padding: 14px 22px 10px;
     background: var(--bone);
     color: var(--night);
@@ -148,13 +155,13 @@ import PixelSlab from "../components/PixelSlab.astro";
   }
 
   .close {
-    top: 220px;
-    left: 920px;
+    top: 176px;
+    left: 890px;
     padding: 14px 20px 10px;
     border: 2px solid var(--bone);
     background: var(--night);
     color: var(--bone);
-    font-size: 36px;
+    font-size: 32px;
     transform: rotate(-3deg);
   }
 </style>
