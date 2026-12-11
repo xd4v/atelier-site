@@ -1,7 +1,9 @@
 // The comment tool's store, for `pnpm dev` only (a Vite plugin, `apply: "serve"`): the page's
 // Feedback part sends each note left on an element here, and this keeps them in
-// feedback/comments.json (git ignores it), where the agent reads them. The built page never has
-// it. No dependency: Node's own fs and the dev server's middleware.
+// feedback/comments.json (git ignores it), where the agent reads them. Each note holds its thread:
+// the agent answers with POST /__feedback/reply ({ id, text, by: "agent" }), the person answers
+// back from the page, and only the person resolves a note (DELETE /__feedback?id=). The built page
+// never has it. No dependency: Node's own fs and the dev server's middleware.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 const file = new URL("../feedback/comments.json", import.meta.url);
@@ -41,7 +43,25 @@ export function feedback() {
         };
         try {
           const comments = await load();
-          if (req.method === "POST") {
+          const path = new URL(req.url ?? "", "http://x").pathname;
+          if (req.method === "POST" && path === "/reply") {
+            const { id, text, by } = await body(req);
+            const note = comments.find((each) => each.id === id);
+            if (!note || !text) {
+              res.statusCode = 404;
+              send({ error: `no note ${id}, or no text` });
+              return;
+            }
+            const replies = Array.isArray(note["replies"]) ? note["replies"] : [];
+            replies.push({
+              by: by === "agent" ? "agent" : "you",
+              at: new Date().toISOString(),
+              text,
+            });
+            note["replies"] = replies;
+            await save(comments);
+            send(note);
+          } else if (req.method === "POST") {
             const { selector, section, text, comment, page } = await body(req);
             const note = {
               id: Date.now().toString(36),

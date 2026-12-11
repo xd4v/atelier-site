@@ -137,3 +137,33 @@
   background: #ff4d6d;
   color: #0e0f13;
 }
+
+/* An answer from the agent waits on you. */
+.fb-pin.answered {
+  border: 2px solid #ff4d6d;
+  background: #0e0f13;
+  color: #ff4d6d;
+}
+
+.fb-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.fb-said span {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.fb-said p {
+  margin: 2px 0 0;
+  white-space: pre-wrap;
+}
+
+.fb-said.fb-agent {
+  padding-left: 10px;
+  border-left: 2px solid #ff4d6d;
+}

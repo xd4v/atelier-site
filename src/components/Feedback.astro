@@ -3,7 +3,10 @@
 // page never has it): press C, or the button at the bottom right, then click any element of the
 // page and write what to change. Each note is kept by the dev server in feedback/comments.json
 // (scripts/feedback.mjs), with where it was left (the section, a CSS path, the element's words),
-// and shows on the page as a numbered pin; a pin opens its note, and Resolve takes it away.
+// and shows on the page as a numbered pin. The agent answers on the note; a pin with an answer
+// you have not replied to is drawn hollow. A pin opens its thread, where you answer back or
+// Resolve it, which takes it away. The page asks for the notes every few seconds, so an answer
+// shows without a reload.
 ---
 
 <button class="fb-toggle" type="button" aria-pressed="false">
@@ -21,6 +24,7 @@
     selector: string;
     text: string;
     comment: string;
+    replies?: { by: "you" | "agent"; at: string; text: string }[];
   };
 
   const api = "/__feedback";
@@ -84,9 +88,10 @@
       const rect = element.getBoundingClientRect();
       const pin = document.createElement("button");
       pin.type = "button";
-      pin.className = "fb-pin";
+      const last = note.replies?.at(-1);
+      pin.className = last?.by === "agent" ? "fb-pin answered" : "fb-pin";
       pin.textContent = String(i + 1);
-      pin.title = note.comment;
+      pin.title = last ? `${note.comment}\n\n${last.by}: ${last.text}` : note.comment;
       pin.style.top = `${rect.top + scrollY - 10}px`;
       pin.style.left = `${rect.right + scrollX - 10}px`;
       pin.addEventListener("click", (event) => {
@@ -97,10 +102,12 @@
     });
   };
 
+  let seen = "";
   const load = async () => {
-    notes = (await (await fetch(api)).json()).filter(
-      (note: Note) => note.page === location.pathname,
-    );
+    const text = await (await fetch(api)).text();
+    if (text === seen) return;
+    seen = text;
+    notes = (JSON.parse(text) as Note[]).filter((note) => note.page === location.pathname);
     drawPins();
   };
 
@@ -162,23 +169,60 @@
     box.querySelector("[data-cancel]")?.addEventListener("click", close);
   };
 
+  const line = (by: string, text: string) => {
+    const said = document.createElement("div");
+    said.className = `fb-said fb-${by}`;
+    const who = document.createElement("span");
+    who.textContent = by === "agent" ? "agent" : "you";
+    const words = document.createElement("p");
+    words.textContent = text;
+    said.append(who, words);
+    return said;
+  };
+
   const openNote = (note: Note, i: number, rect: DOMRect) => {
     close();
-    const box = document.createElement("div");
+    const box = document.createElement("form");
     box.className = "fb-ui fb-pop";
     const where = document.createElement("div");
     where.className = "fb-where";
     where.textContent = `${i + 1} · ${note.section}`;
-    const text = document.createElement("p");
-    text.textContent = note.comment;
+    const thread = document.createElement("div");
+    thread.className = "fb-thread";
+    thread.append(
+      line("you", note.comment),
+      ...(note.replies ?? []).map((reply) => line(reply.by, reply.text)),
+    );
+    const field = document.createElement("textarea");
+    field.placeholder = "Reply";
+    field.rows = 2;
     const actions = document.createElement("div");
     actions.className = "fb-actions";
     actions.innerHTML =
-      '<button type="button" data-close>Close</button><button type="button" data-resolve>Resolve</button>';
-    box.append(where, text, actions);
+      '<button type="button" data-close>Close</button><button type="button" data-resolve>Resolve</button><button type="submit">Reply</button>';
+    box.append(where, thread, field, actions);
     at(box, rect);
     document.body.append(box);
     popover = box;
+    const reply = async () => {
+      const text = field.value.trim();
+      if (!text) return;
+      await fetch(`${api}/reply`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ id: note.id, text, by: "you" }),
+      });
+      close();
+      await load();
+    };
+    box.addEventListener("submit", (event) => {
+      event.preventDefault();
+      void reply();
+    });
+    field.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && event.metaKey) void reply();
+      if (event.key === "Escape") close();
+    });
     box.querySelector("[data-close]")?.addEventListener("click", close);
     box.querySelector("[data-resolve]")?.addEventListener("click", async () => {
       await fetch(`${api}?id=${encodeURIComponent(note.id)}`, { method: "DELETE" });
@@ -239,4 +283,7 @@
   addEventListener("load", drawPins);
   document.fonts?.ready.then(drawPins);
   void load();
+  setInterval(() => {
+    if (document.visibilityState === "visible") void load();
+  }, 4000);
 </script>

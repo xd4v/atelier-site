@@ -83,6 +83,21 @@ Vercel builds `main` only, and `main` is production (`task/*` branches do not de
 `vercel.json`). Every build costs build minutes, so push a task's branch when it moves to review,
 not after each commit.
 
+## Comments on the page
+
+Under `pnpm dev`, David leaves notes on the page's elements (C, then a click: `Feedback.astro`).
+They are in `feedback/comments.json`, each with its section, a CSS path, the element's words and
+its thread. When he says he has commented: read the file, act on each note, then answer each on
+its thread, what changed or what you need from him:
+
+```sh
+curl -s -X POST localhost:<port>/__feedback/reply -H 'content-type: application/json' \
+  -d '{"id":"<note id>","by":"agent","text":"<answer>"}'
+```
+
+Never resolve a note: resolving is his, from the page. A proposal drawn for him to judge in place
+carries `class="draft" data-draft="<what it is>"` (red, from the Layout) until he keeps it.
+
 ## Hard rules
 
 - **No emoji**, anywhere: copy, code, comments, commits, docs. Reach for type, a glyph, a dot,
