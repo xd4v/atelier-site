@@ -69,10 +69,11 @@ section). Plain words at the top of the page; keys and how it works come further
 - **Visual:** a terminal window with nine tabs named only for what runs in them (`zsh`, `claude`,
   `node`, `cargo`), none saying which one waits; the tab in front shows an agent that finished a
   while ago. Restraint: this is the only "before" image.
-- **Under it:** You have nine tabs open. One of them has been asking for permission since lunch.
+- **Under it:** You have nine tabs open. One of them has been begging for permission since lunch.
 - **Then the answer**, the picture first: the same agents on a board, drawn at the terminal's
   size, each with its light (one working, lime; one waiting on you, blue; one finished, in
-  review), the status bar under it. Its caption: The same agents. The one waiting on you is blue.
+  review; its blue card says `done · 12m`, a finished turn not yet seen, §7), the status bar under it.
+  Its caption: A click in the status bar brings you where you're needed.
 - **Its heading:** Every agent. One glance.
 - **Its body:** Every task is a card, and every agent on it has a light: lime while it works, blue
   when it needs you, on the board and in the sidebar. **You see where you are needed at a
@@ -118,8 +119,6 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
   `Not moved to done: step failed · back in review · send to Claude Code ⌘L`;
   under it, one round later, `✓ cargo test · 41 passed  ✓ git push  ✓ gh pr create`.
   `atelier-review` (the diff) takes the lead once it is where David reviews.
-- **Under it:** GitHub stays where your team reviews. oyez is where you decide the work is
-  ready to go there.
 
 ### 6. Plain files (Foundation A)
 
@@ -133,9 +132,6 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
   committed by oyez, 17:52); the `board.yml` in the app's format, its hooks named (`hooks:`
   `on_status:` `done:` `pnpm test`, `git push -u origin HEAD`, `gh pr create --fill`; hooks ran
   on status change; every hook asks before it first runs).
-- **Under it:** Beside the board: `template.md`, what a new task looks like and what it asks of
-  its agent, and `repos.yml`, how a fresh worktree gets ready. If oyez disappeared tomorrow,
-  you would still have every task.
 
 ### 7. Your agents (Foundation B)
 
@@ -154,7 +150,7 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 - **Heading:** Native, and measured.
 - **Body:** Written in Rust and drawn on the GPU with GPUI, the framework behind Zed. Terminals run
   on `alacritty_terminal`. Three numbers, not adjectives.
-- **Visual:** three numbers, set large: `1 ms` a frame, scrolling a board of 1,000 tasks · `3 ms`
+- **Visual:** three numbers as a spec sheet beside the words, a row each: `1 ms` a frame, scrolling a board of 1,000 tasks · `3 ms`
   a keystroke, searching 10,000 task files · `2 ms` to open an 8 MB file. Under them: Measured on
   the release build, on [Mac model]. **confirm** each (L0 call 8).
 
@@ -208,6 +204,8 @@ How to say the name is not a question (David: "we're too cool"): the hero's sub 
 - **Visual:** the done timeline (`atelier-done-timeline`), a real week of it: `today · sun 6 dec`,
   the quiet dots down the day's rail, `+210 −34`, the avatars. Nothing on it moves or glows: the
   title is loud, and the work, finished, stays quiet under it.
+- **Beside the title:** the stickers (the box, `O.`, the pixel slab, `$ oyez --help`, the two
+  lines), as the brand board draws them: the one moment the brand speaks for you.
 - Not a pillar: it is not part of the loop, it is what the loop gives you. It sits last, just
   before the close, as the story's last feeling.
 
@@ -219,7 +217,7 @@ How to say the name is not a question (David: "we're too cool"): the hero's sub 
   blue).
 - **Footer:** the wordmark, `OYEZ.`, across the whole width; under a bone rule, the page's
   sections; GitHub, Changelog, @oyez (pending L0 calls 1 and 4, L9); oyez.sh (pending L0 call 1),
-  Made in Saint-Ouen, © 2026. No tagline.
+  Made in Saint-Ouen, bisous. © 2026. No tagline. The address reads `oyez.sh – Oh, Yeah.`
 
 ---
 

@@ -39,7 +39,9 @@ is the look it replaced; its drawings of the product still hold.
 
 - **Two faces.** Archivo at its blackest (900), in capitals, tracking -4.5%, for anything said
   out loud: a headline, a column's title, a number. JetBrains Mono for every other word, the body
-  included. Headlines end with a full stop. No other weight of Archivo, and never in lowercase.
+  included. Headlines end with a full stop. No other weight of Archivo. Its one exception, sparing
+  (David, 11 December 2026: "just one maybe two use, to make it pop"): a statement in sentence case
+  under a section's words (`.statement`), two on the page at most.
 - **The name** is `oyez`, lowercase, wherever it is a word, at the start of a sentence too.
   `OYEZ.` only as the box and the wordmark (`Mark.astro`), drawn from the masters' outlines,
   never typed.

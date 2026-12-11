@@ -1,0 +1,155 @@
+---
+// The stickers (atelier repo, brand/oyez/creative-work, B2-Applied, "Stickers: the thing
+// developers actually put on a laptop"): the brand's loud moments as people share them
+// (positioning.md §8, Volume), beside the pride's title (David, 11 December 2026), where the brand
+// comes back at full volume (positioning.md §9). The box, `O.` on a disc, the pixel slab, the
+// command, the two lines, each tilted (the box's one exception: stickers, brand/oyez/README.md)
+// and close enough to overlap, as on a sheet; the command on top, never covered. HTML and CSS, the
+// marks inline SVG, no image. Drawn at 820 by 440 and scaled to fit (`Drawn`); it does not move.
+import Drawn from "./Drawn.astro";
+import Mark from "./Mark.astro";
+import PixelSlab from "./PixelSlab.astro";
+---
+
+<Drawn
+  class="sheet"
+  label="Stickers: the oyez box, the O. on a disc, the box in terminal pixels, the command oyez --help, Never leave an agent waiting, and Your agents work. You decide."
+>
+  <div class="board">
+    <div class="st box">
+      <Mark kind="box" />
+    </div>
+    <div class="st disc">
+      <svg viewBox="0 0 132 100" aria-hidden="true">
+        <circle class="ring" cx="50" cy="50" r="37"></circle>
+        <circle class="stop" cx="115" cy="85" r="15"></circle>
+      </svg>
+    </div>
+    <div class="st pixels">
+      <PixelSlab />
+    </div>
+    <div class="st help">
+      <span>$</span> oyez --help
+    </div>
+    <div class="st line">Never leave an agent waiting.</div>
+    <div class="st close">
+      Your agents work.
+      <br />
+      You decide.
+    </div>
+  </div>
+</Drawn>
+
+<style>
+  :global(.sheet) {
+    --w: 820px;
+    --h: 440px;
+    --min: 0.4;
+  }
+
+  .board {
+    position: relative;
+    height: 100%;
+  }
+
+  /* A sticker: placed, tilted, lifted off the ground by a shadow, as the board draws them. */
+  .st {
+    position: absolute;
+    box-shadow: 0 6px 14px rgb(0 0 0 / 40%);
+    line-height: 0;
+  }
+
+  .box {
+    top: 44px;
+    left: 8px;
+    transform: rotate(-5deg);
+  }
+
+  .box :global(.mark) {
+    height: 84px;
+  }
+
+  .disc {
+    top: 12px;
+    left: 262px;
+    display: grid;
+    place-items: center;
+    width: 140px;
+    height: 140px;
+    border: 5px solid var(--bone);
+    border-radius: 50%;
+    background: var(--night);
+    transform: rotate(8deg);
+  }
+
+  .disc svg {
+    width: 68px;
+  }
+
+  .ring {
+    fill: none;
+    stroke: var(--bone);
+    stroke-width: 26;
+  }
+
+  .stop {
+    fill: var(--bone);
+  }
+
+  .pixels {
+    top: 22px;
+    left: 440px;
+    padding: 12px;
+    background: var(--night);
+    transform: rotate(4deg);
+  }
+
+  .pixels :global(.slab) {
+    width: 330px;
+  }
+
+  /* On top of the slab it touches, never covered. */
+  .help {
+    z-index: 1;
+    top: 168px;
+    left: 500px;
+    padding: 14px 20px;
+    border: 2px solid var(--bone);
+    background: var(--night);
+    color: var(--bone);
+    font: var(--weight-semibold) 22px/1 var(--font);
+    transform: rotate(-3deg);
+  }
+
+  .help span {
+    color: var(--bone-quiet);
+  }
+
+  .line,
+  .close {
+    white-space: nowrap;
+    font: 900 36px/0.9 var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+  }
+
+  .line {
+    top: 252px;
+    left: 14px;
+    padding: 12px 20px 8px;
+    background: var(--bone);
+    color: var(--night);
+    transform: rotate(2deg);
+  }
+
+  .close {
+    top: 330px;
+    left: 420px;
+    padding: 12px 18px 8px;
+    border: 2px solid var(--bone);
+    background: var(--night);
+    color: var(--bone);
+    font-size: 30px;
+    transform: rotate(-3deg);
+  }
+</style>

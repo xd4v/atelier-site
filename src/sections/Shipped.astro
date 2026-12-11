@@ -2,9 +2,11 @@
 // 12. What you shipped (`docs/positioning.md` §7): pride, the story's last act, its title in
 // display capitals and the product under it. The done timeline (`atelier-done-timeline`), a week
 // of work a day at a time, each task's quiet dot on the day's rail. Nothing in it moves or glows:
-// the title is loud, the work is finished, and the drawing stays quiet (positioning.md §9).
+// the title is loud, the work is finished, and the drawing stays quiet (positioning.md §9). Beside
+// the title, the stickers: the one moment the brand speaks for you (David, 11 December 2026).
 import Section from "../components/Section.astro";
 import Dot from "../components/Dot.astro";
+import Stickers from "../components/Stickers.astro";
 
 interface Done {
   at: string;
@@ -93,13 +95,18 @@ const days: { day: string; date?: string; tasks: Done[] }[] = [
 ---
 
 <Section>
-  <h2 class="h">Look at what you shipped.</h2>
-  <p class="lede">
-    Every task you finished, a day at a time: when it landed, what it changed, who did it.
-  </p>
-  <p class="statement draft" data-draft="Archivo, sentence case">
-    Not a report for anyone else. Yours.
-  </p>
+  <div class="two">
+    <div class="txt">
+      <h2 class="h">Look at what you shipped.</h2>
+      <p class="lede">
+        Every task you finished, a day at a time: when it landed, what it changed, who did it.{" "}
+        <b>Not a report for anyone else. Yours.</b>
+      </p>
+    </div>
+    <div class="stage">
+      <Stickers />
+    </div>
+  </div>
   <div
     class="timeline"
     role="img"

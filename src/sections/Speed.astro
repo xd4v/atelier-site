@@ -1,6 +1,8 @@
 ---
-// 8. Speed, Foundation C (`docs/positioning.md` §7): confidence. Three numbers, said out loud in
-// display type across the width, under a bone rule, and where they were measured. Pending until
+// 8. Speed, Foundation C (`docs/positioning.md` §7): confidence. The title and its words on the
+// left; on the right, the three numbers as a spec sheet (David, 11 December 2026: the giant digits
+// across the width were "bad"): a row each, the number said out loud, what it measures beside it,
+// and where they were measured under them. Pending until
 // each is measured on the release build, on a stated Mac (L0 call 8).
 import Section from "../components/Section.astro";
 import { measured } from "../site";
@@ -13,81 +15,63 @@ const numbers: { value: string; unit: string; what: string }[] = [
 ---
 
 <Section>
-  <h2 class="h">Native, and measured.</h2>
-  <p class="lede">
-    Written in Rust and drawn on the GPU with GPUI, the framework behind Zed. Terminals run on{" "}
-    <code>alacritty_terminal</code>. Three numbers, not adjectives.
-  </p>
-  <div class="nums" data-pending={measured.pending}>
-    {numbers.map(({ value, unit, what }) => (
-      <div>
-        <b>
-          {value}
-          <small>{unit}</small>
-        </b>
-        <span>{what}</span>
-      </div>
-    ))}
+  <div class="two">
+    <div class="txt">
+      <h2 class="h">Native, and measured.</h2>
+      <p class="lede">
+        Written in Rust and drawn on the GPU with GPUI, the framework behind Zed. Terminals run on{" "}
+        <code>alacritty_terminal</code>. Three numbers, not adjectives.
+      </p>
+    </div>
+    <div class="stage">
+      <dl data-pending={measured.pending}>
+        {numbers.map(({ value, unit, what }) => (
+          <div>
+            <dt>
+              {value}
+              <small>{unit}</small>
+            </dt>
+            <dd>{what}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="aside" data-pending={measured.pending}>
+        Measured on the release build, on {measured.on}.
+      </p>
+    </div>
   </div>
-  <p class="aside" data-pending={measured.pending}>
-    Measured on the release build, on {measured.on}.
-  </p>
 </Section>
 
 <style>
-  .nums {
+  dl {
+    margin: 0;
+    border-top: var(--hairline-width) solid var(--frame);
+  }
+
+  dl div {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: clamp(40px, 5vw, 72px);
-    border-top: var(--rule) solid var(--bone);
+    grid-template-columns: minmax(120px, 1fr) minmax(0, 3fr);
+    gap: var(--col-gap);
+    align-items: baseline;
+    padding: 20px 0 18px;
+    border-bottom: var(--hairline-width) solid var(--frame);
   }
 
-  .nums div {
-    padding: 28px clamp(16px, 2vw, 30px) 8px;
-    border-right: var(--rule) solid var(--bone);
-  }
-
-  .nums div:first-child {
-    padding-left: 0;
-  }
-
-  .nums div:last-child {
-    border-right: 0;
-  }
-
-  .nums b {
-    display: block;
+  dt {
     color: var(--bone);
-    font: 900 clamp(96px, 14vw, 216px) / 0.8 var(--font-display);
+    font: 900 var(--size-display-m) / 1 var(--font-display);
     letter-spacing: var(--tracking-display);
   }
 
-  .nums small {
-    margin-left: 0.1em;
-    color: var(--bone);
-    font: var(--weight-semibold) var(--size-display-s) var(--font);
+  small {
+    margin-left: 0.18em;
+    font: var(--size-lede) var(--font);
     letter-spacing: 0;
   }
 
-  .nums span {
-    display: block;
-    max-width: 30ch;
-    margin-top: 20px;
+  dd {
+    margin: 0;
     color: var(--bone-body);
-    font: var(--size-text) / var(--leading-text) var(--font);
-  }
-
-  @media (max-width: 760px) {
-    .nums {
-      grid-template-columns: 1fr;
-      border-top: 0;
-    }
-
-    .nums div,
-    .nums div:first-child {
-      padding: 24px 0 32px;
-      border-top: var(--rule) solid var(--bone);
-      border-right: 0;
-    }
+    font: var(--size-lede) / var(--leading-text) var(--font);
   }
 </style>
