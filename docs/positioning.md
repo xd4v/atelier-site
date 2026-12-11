@@ -46,7 +46,7 @@ keep the sections' old places.
 ### 1. Hero
 
 - **Headline:** **Never leave an agent waiting.**
-- **Sub:** oyez (oh-YAY) is a native Mac workspace for running coding agents in parallel. Every task gets
+- **Sub:** oyez is a native Mac workspace for running coding agents in parallel. Every task gets
   its own terminals, branch and markdown file, and **one dot, everywhere, tells you which agent is
   working and which is waiting on you.** (the last clause in the primary tone)
 - **Button (the one solid blue):** Download for Mac, in the nav, beside a text link (How it works)
@@ -197,8 +197,8 @@ cloud-agent questions are cut; how Connect handles an agent's config belongs to 
 - **Linux? Windows?** Mac first. Linux later.
 - **Is it open source?** Not on the page until L0 call 4 answers it.
 
-How to say the name is not a question (David: "we're too cool"): the hero's sub says it once,
-`oyez (oh-YAY)`.
+How to say the name is not a question (David: "we're too cool"): the foot's address says
+it, `oyez.sh – Oh, Yeah.`
 
 ### 12. What you shipped (pride)
 

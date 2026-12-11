@@ -64,7 +64,7 @@ const columns: { name: string; cards: Card[] }[] = [
       <p class="lede draft" data-draft="cheek, was: Working with tabs in a terminal is taxing...">
         You run three agents at once. Your terminal shows nine tabs, four of them called zsh.
         Nothing tells you which one needs you, so they sit there, waiting, burning your afternoon.{" "}
-        <code>:this-is-fine:</code>
+        <code class="said">:this-is-fine:</code>
       </p>
       <p class="statement">Terminals have no idea what they are for.</p>
     </div>
@@ -163,6 +163,11 @@ Done. Two files changed, nine tests pass.
 </Section>
 
 <style>
+  /* The Slack reaction, typed: mono, in the lede's own grey, not bone (David's note). */
+  code.said {
+    color: inherit;
+  }
+
   /* The board, drawn at the terminal's size: 760 by 356. */
   .stage :global(.board-shot) {
     --w: 760px;
