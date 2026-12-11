@@ -375,7 +375,7 @@ click · Settings › Agents`, and `any CLI agent`, `one line, below`; then the 
 - **Heading:** Free for individuals.
 - **Label:** pricing · no account
 - **Body:** Atelier is free for individuals: every feature, with your own git remote for sync.
-  **No account, no card.**
+  **No account, no credit card.**
 - **Visual:** one plan, individuals, Free: every feature in the app, sync through your own git
   remote, any number of boards and agents. Nothing about teams (David, 11 December 2026: nothing
   is said until there is something to say; a paid plan may come with a feature that needs one).
