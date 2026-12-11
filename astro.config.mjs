@@ -63,8 +63,8 @@ export default defineConfig({
     },
     {
       // The face that shouts (atelier repo, positioning.md §8, Type): Archivo from google/fonts at
-      // its blackest, 900, for headlines in capitals only; subset to capitals by
-      // scripts/subset-fonts.sh. Its fallback is the nearest black a Mac has.
+      // its blackest, 900, for headlines in capitals and a statement in sentence case; subset to
+      // Latin by scripts/subset-fonts.sh. Its fallback is the nearest black a Mac has.
       provider: fontProviders.local(),
       name: "Archivo",
       cssVariable: "--font-archivo",

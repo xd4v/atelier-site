@@ -79,6 +79,11 @@
   --leading-display-l: 0.88;
   --leading-display-m: 0.92;
   --leading-display-s: 0.9;
+  /*
+   * A statement: Archivo in sentence case, the one place it is not in capitals (David, 11 December
+   * 2026: "it works quite well to emphasize something"), as B2-Manifesto ends.
+   */
+  --size-statement: clamp(20px, 1.9vw, 28px);
   /* Mono, outside: brand-lede, brand-body, brand-label. */
   --size-lede: 16px; /* brand-lede: the words under a headline */
   --size-text: 15px; /* brand-body: a paragraph */
