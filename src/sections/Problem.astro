@@ -1,8 +1,8 @@
 ---
 // 2. The problem (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David, 10
 // December 2026): anxiety, the arc's first feeling. Beside the words, the page's only "before": a
-// terminal with nine tabs that say nothing of what they are for, one with a blue dot too small to
-// see, showing an agent that finished a while ago. Then the turn to relief, which was the dot's own
+// terminal with nine tabs that say nothing of what they are for, none saying which one waits,
+// showing an agent that finished a while ago. Then the turn to relief, which was the dot's own
 // section until David merged them (11 December 2026: "working in a terminal with tabs is a pain;
 // we built a board with lights"): the same three agents on a board, drawn at the same size, each
 // with its light, the one waiting on you blue.
@@ -12,7 +12,6 @@ import Dot from "../components/Dot.astro";
 
 const tabs = ["zsh", "claude", "zsh", "claude", "node", "zsh", "claude", "cargo", "zsh"];
 const current = 3;
-const waiting = 6;
 
 type Light = "idle" | "working" | "waiting";
 interface Card {
@@ -61,7 +60,7 @@ const columns: { name: string; cards: Card[] }[] = [
   <div class="split">
     <div class="txt">
       <h2 class="h rv draft" data-draft="your headline">
-        The old terminal wasn't built for AI.
+        Which tab was it?
       </h2>
       <p class="lede rv draft" data-draft="your point, in our words">
         Working with tabs in a terminal is taxing. You can run several agents in parallel, but
@@ -82,10 +81,7 @@ const columns: { name: string; cards: Card[] }[] = [
           </div>
           <div class="tabs" aria-hidden="true">
             {tabs.map((tab, i) => (
-              <span class:list={{ on: i === current }}>
-                {tab}
-                {i === waiting && <i class="tiny" />}
-              </span>
+              <span class:list={{ on: i === current }}>{tab}</span>
             ))}
           </div>
           <pre class="term"><span class="m">$</span> claude "Export a board as markdown"
@@ -154,7 +150,7 @@ Done. Two files changed, nine tests pass.
       <p class="joke">The same agents. The one waiting on you is blue.</p>
     </div>
     <div class="txt">
-      <h3 class="h rv">One board. A light on every agent.</h3>
+      <h3 class="h rv">Every agent. One glance.</h3>
       <p class="lede rv">
         Every task is a card, and every agent on it has a light: lime while it works, blue when it
         needs you, on the board and in the sidebar. <b>You see where you are needed at a glance.</b>
@@ -275,15 +271,6 @@ Done. Two files changed, nine tests pass.
   .tabs span.on {
     background: var(--ground);
     color: var(--text);
-  }
-
-  /* The one waiting: smaller than the app's dot, and dimmed, so nobody sees it. */
-  .tiny {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--you);
-    opacity: 0.75;
   }
 
   .term {
