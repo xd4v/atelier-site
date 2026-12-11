@@ -136,14 +136,20 @@ is kept.
         timer, and reads <code>quiet 1m</code> when it stops printing. Slow keeps printing. Stuck
         goes quiet.
       </div>
-      <div>
-        <b>A worktree per task.</b>Each repo a task touches gets <code>task/&lt;id&gt;</code>, set
-        up by your <code>repos.yml</code> before your shell starts: dependencies installed,{" "}
-        <code>.env</code> linked.
+      <div class="draft" data-draft="2 · several repos">
+        <b>One task, every repo it touches.</b>An endpoint in <code>api</code> and its use in{" "}
+        <code>web</code> are one change: the task gets a worktree in each, on{" "}
+        <code>task/&lt;id&gt;</code>, set up by your <code>repos.yml</code>, and its agent sees them
+        all.
       </div>
       <div>
         <b>Nothing is lost.</b>Layout, folders, each agent's session and what each shell showed come
         back. <code>⇧⌘F</code> searches what any task's terminals printed, closed ones included.
+      </div>
+      <div class="draft" data-draft="3 · ⌘-click">
+        <b>⌘-click what a pane prints.</b>Your agent prints <code>src/board/drag.rs:42</code>, and a
+        click opens it at that line, beside the agent. A URL opens in your browser, a folder in
+        Finder.
       </div>
     </div>
   </div>
@@ -181,7 +187,7 @@ is kept.
 
   .notes {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: clamp(20px, 3vw, 40px);
     margin-top: 44px;
   }
@@ -203,6 +209,12 @@ is kept.
   .notes code {
     color: var(--text);
     font-size: 0.86em;
+  }
+
+  @media (max-width: 1100px) {
+    .notes {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
   @media (max-width: 760px) {
