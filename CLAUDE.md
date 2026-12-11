@@ -49,7 +49,11 @@ is the look it replaced; its drawings of the product still hold.
   every section; no label over it (David, 11 December 2026: "Drop the section names"). The title
   and its words on the left, the product on the right from the top, where it fits; under them
   where it needs the width. Square corners outside.
-- **One filled shape** outside: the box and the one blue button. Nothing else is filled.
+- **One filled shape** outside: the box and the one blue button. Nothing else is filled, but
+  for the close's bone band (David, 12 December 2026), the page's one bright moment.
+- **Cheekier than the rules say** (David, 12 December 2026: "the street version of PostHog"):
+  the lines kept on the page go a step past `positioning.md` §7 rule 4 (one dry line a section,
+  never at the agents); the oyez repo's `positioning.md` follows (`oyez/voice-goes-street`).
 - **It cuts, it does not animate.** The page has no motion of its own; what moves is the product,
   in its drawings (a working dot breathing, the hero's board playing).
 - **The product is drawn as it is, silent:** in HTML at its own size, scaled to fit (`Drawn`), in

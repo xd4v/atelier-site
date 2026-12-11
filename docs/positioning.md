@@ -68,9 +68,10 @@ typical terminal with tabs is a pain; we built a board with lights"; it absorbed
 section). Plain words at the top of the page; keys and how it works come further down.
 
 - **Heading:** Which tab was it?
-- **Body:** Working with tabs in a terminal is taxing. You can run several agents in parallel, but
-  nothing tells you which one needs you, so they sit idle more than they should. **Terminals have
-  no idea what they are for.**
+- **Body** (David, 12 December 2026, cheekier): You run three agents at once. Your terminal shows
+  nine tabs, four of them called zsh. Nothing tells you which one needs you, so they sit there,
+  waiting, burning your afternoon. `:this-is-fine:` (the Slack reaction, in the paragraph's grey).
+  Then, in Archivo, sentence case: **Terminals have no idea what they are for.**
 - **Visual:** a terminal window with nine tabs named only for what runs in them (`zsh`, `claude`,
   `node`, `cargo`), none saying which one waits; the tab in front shows an agent that finished a
   while ago. Restraint: this is the only "before" image.
@@ -94,7 +95,8 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 - **Heading:** Every task gets its own desk.
 - **Body:** Open a task and its space opens: terminals in its own worktree, its markdown file
   beside them, the worktree set up as your repo needs. Type `claude`, `codex` or `pi` as you
-  always do. **Close the app and everything comes back, agents included.**
+  always do. **Quit it, reboot, come back Monday: everything is where you left it, agents
+  included.**
 - **Visual:** a task's space, drawn: an agent working and one asking permission to run
   `cargo test` at the left, the task file and a source file at the right, the status bar under
   them (`1 agent working · 1 waiting on you`).
@@ -124,6 +126,7 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
   `Not moved to done: step failed · back in review · send to Claude Code ⌘L`;
   under it, one round later, `✓ cargo test · 41 passed  ✓ git push  ✓ gh pr create`.
   `oyez-review` (the diff) takes the lead once it is where David reviews.
+- **Under it:** Your agent says it's done. Your tests get a vote.
 
 ### 6. Plain files (Foundation A)
 
@@ -141,9 +144,9 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 ### 7. Your agents (Foundation B)
 
 - **Heading:** Bring your own agent.
-- **Body:** Claude Code, Codex and pi connect in one click. Any other CLI agent reports with one
-  line. **Your agents, your subscriptions, your choice.** Switch tomorrow; the board does not
-  care.
+- **Body:** Claude Code, Codex and pi connect in one click. Any other reports with one line.
+  Switch tomorrow; the board does not care. Above it, the names as one piece of word art:
+  `CLAUDE CODE/CODEX/PI/ANY CLI AGENT`.
 - **Visual:** the agent names in display capitals across the width, no logos (**confirm** logo
   use, L0 call 6), each `one click · Settings › Agents`, and `any CLI agent`, `one line, below`;
   then the lines `oyez status working | waiting | done`, each beside what it lights (lime on every
@@ -152,8 +155,8 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 ### 8. Speed (Foundation C)
 
 - **Heading:** Native, and measured.
-- **Body:** Written in Rust and drawn on the GPU with GPUI, the framework behind Zed. Terminals run
-  on `alacritty_terminal`. Three numbers, not adjectives.
+- **Body:** Rust, drawn on the GPU with GPUI, the framework behind Zed. Terminals on
+  `alacritty_terminal`. Not a website in a trench coat.
 - **Visual:** three numbers as a spec sheet beside the words, a row each: `1 ms` a frame, scrolling a board of 1,000 tasks · `3 ms`
   a keystroke, searching 10,000 task files · `2 ms` to open an 8 MB file. Under them: Measured on
   the release build, on [Mac model]. **confirm** each (L0 call 8).
@@ -166,8 +169,7 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
   - It doesn't start or prompt your agents. You do.
   - It has no AI of its own. No model, no tokens, no bill from us.
   - It doesn't impose a process. Your columns, your hooks, your template.
-  - No plugins, no git panel, no browser. A column hook is one line of YAML, and it can run
-    anything.
+  - No plugins, no git panel, no browser. A column hook is one line of YAML.
   - It doesn't need an account. Open it and point it at a folder.
 
 ### 10. Pricing
@@ -175,7 +177,7 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 - **Heading:** Free for individuals.
 - **Beside it**, a line each (David, 11 December 2026: the price said once): Every feature in the
   app. Sync through your own git remote. Any number of boards and agents. No account, no credit
-  card. Nothing about teams (nothing is said until there is something to say; a paid plan may
+  card. We don't want your email either. Nothing about teams (nothing is said until there is something to say; a paid plan may
   come with a feature that needs one). **confirm** the exact words (L0 call 3).
 
 ### 11. FAQ
@@ -214,7 +216,8 @@ it, `oyez.sh – Oh, Yeah.`
 ### 13. Close
 
 - **Line:** Your agents work. You decide. (David, 11 December 2026; "You sign off" was the
-  first brief's Sign off button)
+  first brief's Sign off button), in night on a bone band across the whole width, the page's one
+  bright moment (David, 12 December 2026).
 - **Button:** Download for Mac, large, and the install command beside it (the page's only other
   blue).
 - **Footer:** the wordmark, `OYEZ.`, across the whole width; under a bone rule, the page's
