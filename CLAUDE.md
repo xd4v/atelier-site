@@ -18,7 +18,11 @@ David's calls (`landing-page` board, L0); until made, the page marks them pendin
 
 Rams with a pulse: concrete over clever, numbers over adjectives, short sentences. Humour is dry,
 aimed at the situation, one line per section at most. Say what it does not do. Possessive, not
-grand: "your board", "your agents". Sentence case for headings; `atelier` and `atl` lowercase
+grand: "your board", "your agents".
+
+**Plain at the top, technical as it goes** (David, 11 December 2026: "think like apple.com"): the
+first sections say what it does for you in words anyone gets; keys, commands, file names and
+how it works come further down, as the reader scrolls. No shortcut in a caption near the top. Sentence case for headings; `atelier` and `atl` lowercase
 where the product is.
 
 | Use                             | Never                                           |

@@ -18,10 +18,6 @@ const numbers: { value: string; unit: string; what: string }[] = [
     Written in Rust and drawn on the GPU with GPUI, the framework behind Zed. Terminals run on{" "}
     <code>alacritty_terminal</code>. Three numbers, not adjectives.
   </p>
-  <p class="lede rv draft" data-draft="4 · keyboard">
-    Every move has a key: <code>⌘P</code> to any task, <code>⇧⌘P</code> to any command,{" "}
-    <code>⇧⌘U</code> to the agent waiting on you, <code>⌘L</code> to send it a note.
-  </p>
   <div class="nums rv" data-pending={measured.pending}>
     {numbers.map(({ value, unit, what }) => (
       <div>

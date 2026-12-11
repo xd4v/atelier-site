@@ -271,7 +271,7 @@ Answer the one that needs you." / "Agents do the work. You sign off."
 - **Heading:** One dot. Everywhere.
 - **Label:** the dot · 6 px, five meanings
 - **Body:** Lime while an agent works. Blue when it is waiting on you. On the sidebar, the board,
-  the tab and the status bar, so you always know where you are needed. **⇧⌘U takes you there.**
+  the tab and the status bar, so **you always know where you are needed.**
 - **Visual:** the five states (`atelier-task-states`), each its dot drawn large and a line:
   idle (Nothing running. Waiting for you to start it.), working (An agent is on it. It breathes so
   you can leave it alone.), waiting on you (A permission, a question, a finished turn. The only
