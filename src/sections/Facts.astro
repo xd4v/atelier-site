@@ -36,6 +36,8 @@ const gives = [
   "Any number of boards and agents.",
   "No account, no credit card.",
 ];
+// A draft (David, 12 December 2026: "cheekier"): true, as there is no account to sign up for.
+const cheek = "We don't want your email either.";
 ---
 
 <Section id="pricing">
@@ -71,7 +73,10 @@ const gives = [
       <h2 class="t">Native, and measured.</h2>
       <p class="say">
         Rust, drawn on the GPU with GPUI, the framework behind Zed. Terminals on{" "}
-        <code>alacritty_terminal</code>.
+        <code>alacritty_terminal</code>.{" "}
+        <span class="draft" data-draft="cheek">
+          Not a website in a trench coat.
+        </span>
       </p>
       <dl data-pending={measured.pending}>
         {numbers.map(({ value, unit, what }) => (
@@ -106,6 +111,9 @@ const gives = [
         {gives.map((line) => (
           <li>{line}</li>
         ))}
+        <li class="draft" data-draft="cheek">
+          {cheek}
+        </li>
       </ul>
     </div>
   </div>
