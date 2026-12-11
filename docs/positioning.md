@@ -4,8 +4,8 @@ What the page says, section by section, and the calls it waits on before it ship
 
 What oyez is, who it is for and not, the positioning statement, the pillars, the voice and its
 words, the brand and the story's four feelings live in one place, read first: `positioning.md` at
-the root of the atelier repo (`github.com/xd4v/atelier`, on `main`; on this Mac,
-`~/atelier/positioning.md`). It cites `decisions.md`'s sections as `§` alone, as this file does.
+the root of the oyez repo (`github.com/xd4v/oyez`, on `main`; on this Mac,
+`~/oyez/positioning.md`). It cites `decisions.md`'s sections as `§` alone, as this file does.
 This file follows it: a line it retires (its §11) comes off the page, and nothing here outruns it.
 Items marked **confirm** need David's call before the page ships.
 
@@ -118,7 +118,7 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
   `cargo test` failed (`6.2s`), `git push` and `gh pr create` not run, the test's output, then
   `Not moved to done: step failed · back in review · send to Claude Code ⌘L`;
   under it, one round later, `✓ cargo test · 41 passed  ✓ git push  ✓ gh pr create`.
-  `atelier-review` (the diff) takes the lead once it is where David reviews.
+  `oyez-review` (the diff) takes the lead once it is where David reviews.
 
 ### 6. Plain files (Foundation A)
 
@@ -142,8 +142,7 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 - **Visual:** the agent names in display capitals across the width, no logos (**confirm** logo
   use, L0 call 6), each `one click · Settings › Agents`, and `any CLI agent`, `one line, below`;
   then the lines `oyez status working | waiting | done`, each beside what it lights (lime on every
-  surface; blue, a banner, the Dock badge; quiet). The app's command is `atl` until the rename
-  lands in its code (`docs/plans/rename-to-oyez.md` in the atelier repo): pending until then.
+  surface; blue, a banner, the Dock badge; quiet). The command is `oyez` (`decisions.md` §2).
 
 ### 8. Speed (Foundation C)
 
@@ -201,7 +200,7 @@ How to say the name is not a question (David: "we're too cool"): the hero's sub 
 - **Heading:** Look at what you shipped.
 - **Body:** Every task you finished, a day at a time: when it landed, what it changed, who did
   it. **Not a report for anyone else. Yours.**
-- **Visual:** the done timeline (`atelier-done-timeline`), a real week of it: `today · sun 6 dec`,
+- **Visual:** the done timeline (`oyez-done-timeline`), a real week of it: `today · sun 6 dec`,
   the quiet dots down the day's rail, `+210 −34`, the avatars. Nothing on it moves or glows: the
   title is loud, and the work, finished, stays quiet under it.
 - **Beside the title:** the stickers (the box, `O.`, the pixel slab, `$ oyez --help`, the two
@@ -247,7 +246,7 @@ How to say the name is not a question (David: "we're too cool"): the hero's sub 
 ## 9. Before it ships: confirm
 
 1. ~~The name and the domain~~ **Answered (David, 11 December 2026): the name is oyez**, written
-   `oyez` as a word and OYEZ at full volume (the atelier repo's `positioning.md` §7 rule 9 and §8).
+   `oyez` as a word and OYEZ at full volume (the oyez repo's `positioning.md` §7 rule 9 and §8).
    The domain is `oyez.sh`, free when checked on 11 December and **to buy** (David; about USD 31
    the first year at Porkbun, 47 after, if it is not premium-priced). The trademark search
    (classes 9 and 42) is a lawyer's, before the launch. Atelier was dropped for its namesakes in

@@ -1,4 +1,4 @@
-// The hero's board, live, as the mockup plays it (atelier-landing, David, 10 December 2026): three
+// The hero's board, live, as the mockup plays it (oyez-landing, David, 10 December 2026): three
 // agents work; one turns blue, asking permission, and a macOS banner comes in; ⇧⌘U is pressed and
 // it works again; a task lands in review on its own; then it starts over. The page draws its
 // first moment on the server and its script plays the rest from here, so both draw the same

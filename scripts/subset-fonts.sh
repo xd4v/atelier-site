@@ -1,13 +1,13 @@
 #!/bin/sh
-# Subsets the app's JetBrains Mono (atelier repo, crates/app/assets/fonts) to Latin plus the
+# Subsets the app's JetBrains Mono (oyez repo, crates/app/assets/fonts) to Latin plus the
 # glyphs the page draws (key hints, arrows, the check mark), as woff2, into src/assets/fonts.
-# Run again when the app's fonts change: scripts/subset-fonts.sh ~/atelier/crates/app/assets/fonts
+# Run again when the app's fonts change: scripts/subset-fonts.sh ~/oyez/crates/app/assets/fonts
 # With a second argument, the variable Archivo from google/fonts (ofl/archivo/Archivo[wdth,wght].ttf,
-# its OFL.txt beside it), the face that shouts (atelier repo, positioning.md §8, Type), is cut to
+# its OFL.txt beside it), the face that shouts (oyez repo, positioning.md §8, Type), is cut to
 # its blackest: width 100, weight 900; Latin, its lowercase too, for a statement in sentence case.
 set -eu
 
-src=${1:?usage: scripts/subset-fonts.sh <atelier repo>/crates/app/assets/fonts [<Archivo[wdth,wght].ttf>]}
+src=${1:?usage: scripts/subset-fonts.sh <oyez repo>/crates/app/assets/fonts [<Archivo[wdth,wght].ttf>]}
 archivo=${2:-}
 out=$(dirname "$0")/../src/assets/fonts
 

@@ -33,7 +33,7 @@ async function body(req) {
 /** @returns {import("vite").Plugin} */
 export function feedback() {
   return {
-    name: "atelier-feedback",
+    name: "oyez-feedback",
     apply: "serve",
     configureServer(server) {
       server.middlewares.use("/__feedback", async (req, res) => {

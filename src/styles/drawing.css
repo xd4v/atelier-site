@@ -1,5 +1,5 @@
 /*
- * The parts of a drawing of the app (atelier-landing mockup, David, 10 December 2026): a window,
+ * The parts of a drawing of the app (oyez-landing mockup, David, 10 December 2026): a window,
  * its title bar and traffic lights, a terminal's text, panes and their tab strips, the status bar,
  * a key chip. Global, so every section's drawing is built from the same parts; the app's own
  * values where it has them (theme.rs), the mockup's where it has not.

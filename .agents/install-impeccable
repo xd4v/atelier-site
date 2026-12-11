@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs the Impeccable design skill (https://github.com/pbakaus/impeccable, Apache 2.0)
 # into .agents/skills/impeccable, pinned to the release help-center uses, to review the page
-# (critique, audit, polish) against PRODUCT.md, which is drawn from the atelier repo's positioning.md.
+# (critique, audit, polish) against PRODUCT.md, which is drawn from the oyez repo's positioning.md.
 # Not committed (gitignored): about 2 MB of text, plus an engine binary its launcher
 # downloads on first run and checks against the release's checksums. Idempotent.
 set -euo pipefail

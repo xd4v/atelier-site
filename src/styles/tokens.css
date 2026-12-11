@@ -1,8 +1,8 @@
 /*
  * The page's tokens: every colour, size, space and duration a component uses, so the studio's
- * design system (atelier repo, brand/studio-brief.md, Part B) lands here as a token pass.
+ * design system (oyez repo, brand/studio-brief.md, Part B) lands here as a token pass.
  *
- * Two layers, as the brand has them (atelier repo, positioning.md §8, Volume): the brand's, loud,
+ * Two layers, as the brand has them (oyez repo, positioning.md §8, Volume): the brand's, loud,
  * for the page itself (brand/oyez/tokens.css, and the boards' HTML in brand/oyez/creative-work
  * where it has a value the tokens lack); and the product's, silent, for every drawing of the app,
  * each named after the theme constant it copies (crates/app/src/theme.rs, decisions.md §16), which
@@ -42,7 +42,7 @@
   --selected: #16171c; /* SELECTED: the sidebar's current board, a hover */
   --strip: #0b0c0f; /* STRIP: a pane's tab strip */
 
-  /* A drawing's own greys, where the app has no constant (the atelier-landing mockup). */
+  /* A drawing's own greys, where the app has no constant (the oyez-landing mockup). */
   --hairline-strong: #26272d; /* a drawn window's or a panel's frame */
   --text-fine: #6e707a; /* the finest print in a drawing */
   --light-off: #2a2b31; /* a drawn window's traffic lights, unlit */

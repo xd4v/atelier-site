@@ -38,7 +38,7 @@ export default defineConfig({
   },
   fonts: [
     {
-      // The face that types: the app's family (atelier repo, crates/app/src/theme.rs `FAMILY`),
+      // The face that types: the app's family (oyez repo, crates/app/src/theme.rs `FAMILY`),
       // and every word on the page that is not a headline. Subset by scripts/subset-fonts.sh. Astro
       // writes the @font-face rules, the preloads and a metric-matched fallback, so the swap does
       // not shift the layout.
@@ -62,7 +62,7 @@ export default defineConfig({
       },
     },
     {
-      // The face that shouts (atelier repo, positioning.md §8, Type): Archivo from google/fonts at
+      // The face that shouts (oyez repo, positioning.md §8, Type): Archivo from google/fonts at
       // its blackest, 900, for headlines in capitals and a statement in sentence case; subset to
       // Latin by scripts/subset-fonts.sh. Its fallback is the nearest black a Mac has.
       provider: fontProviders.local(),

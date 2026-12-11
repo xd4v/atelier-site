@@ -1,5 +1,5 @@
 /*
- * The app's dot (atelier repo, crates/app/src/dot.rs; decisions.md §7), as global classes
+ * The app's dot (oyez repo, crates/app/src/dot.rs; decisions.md §7), as global classes
  * (`dot working`): Dot.astro draws it, and so does a drawing that changes its dots as it plays (the
  * hero's board), so both draw the same dot.
  */
