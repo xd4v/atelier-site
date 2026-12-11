@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Installs the Impeccable design skill (https://github.com/pbakaus/impeccable, Apache 2.0)
+# into .agents/skills/impeccable, pinned to the release help-center uses, to review the page
+# (critique, audit, polish) against PRODUCT.md, which is drawn from the atelier repo's positioning.md.
+# Not committed (gitignored): about 2 MB of text, plus an engine binary its launcher
+# downloads on first run and checks against the release's checksums. Idempotent.
+set -euo pipefail
+
+commit="09aef2fd2e3a2c7138f3e1a6cbbbdcb3f4087c2d" # tag skill-v4.8.0, engine 0.1.18
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+dest="$repo_root/.agents/skills/impeccable"
+stamp="$dest/.installed-commit"
+
+if [[ -f "$stamp" && "$(cat "$stamp")" == "$commit" ]]; then
+  echo "Impeccable already installed"
+else
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+  curl -fsSL "https://codeload.github.com/pbakaus/impeccable/tar.gz/$commit" |
+    tar -xz -C "$tmp" --strip-components=4 "impeccable-$commit/.agents/skills/impeccable"
+  rm -rf "$dest"
+  mkdir -p "$(dirname "$dest")"
+  mv "$tmp" "$dest"
+  trap - EXIT
+  echo "$commit" > "$stamp"
+  echo "Installed Impeccable at ${commit:0:7}"
+fi
+
+# Fetch the engine binary now rather than mid-review
+"$dest/scripts/impeccable" engine-probe >/dev/null

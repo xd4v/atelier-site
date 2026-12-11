@@ -7,3 +7,6 @@ dist/
 
 # The comment tool's notes (scripts/feedback.mjs): read by the agent, never committed.
 feedback/
+
+# The Impeccable design skill, installed by .agents/install-impeccable (about 2 MB).
+.agents/skills/impeccable/
