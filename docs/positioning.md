@@ -256,31 +256,31 @@ Answer the one that needs you." / "Agents do the work. You sign off."
 
 ### 2. The problem
 
-- **Heading:** Agents got fast. Your attention didn't.
-- **Label:** the problem · 9 tabs
-- **Body:** You started three agents on three tasks. One is done. One has been asking permission
-  to run `cargo test` for twelve minutes. You will find out which when you click through every
-  tab. **Terminals have no idea what they are for.**
+Anxiety, then the turn to relief, in one section (David, 11 December 2026: "working in a
+typical terminal with tabs is a pain; we built a board with lights"; it absorbed the dot's own
+section). Plain words at the top of the page; keys and how it works come further down.
+
+- **Heading:** Which tab was it?
+- **Label:** the problem · 9 tabs, 1 board
+- **Body:** Working with tabs in a terminal is taxing. You can run several agents in parallel, but
+  nothing tells you which one needs you, so they sit idle more than they should. **Terminals have
+  no idea what they are for.**
 - **Visual:** a terminal window with nine tabs named only for what runs in them (`zsh`, `claude`,
-  `node`, `cargo`), one with a blue dot too small to see; the tab in front shows an agent that
-  finished a while ago. Restraint: this is the only "before" image.
+  `node`, `cargo`), none saying which one waits; the tab in front shows an agent that finished a
+  while ago. Restraint: this is the only "before" image.
 - **Under it:** You have nine tabs open. One of them has been asking for permission since lunch.
+- **Then the answer**, the picture first: the same agents on a board, drawn at the terminal's
+  size, each with its light (one working, lime; one waiting on you, blue; one finished, in
+  review), the status bar under it. Its caption: The same agents. The one waiting on you is blue.
+- **Its heading:** Every agent. One glance.
+- **Its body:** Every task is a card, and every agent on it has a light: lime while it works, blue
+  when it needs you, on the board and in the sidebar. **You see where you are needed at a
+  glance.**
 
 ### 3. The dot (Pillar 1)
 
-- **Heading:** One dot. Everywhere.
-- **Label:** the dot · 6 px, five meanings
-- **Body:** Lime while an agent works. Blue when it is waiting on you. On the sidebar, the board,
-  the tab and the status bar, so **you always know where you are needed.**
-- **Visual:** the five states (`atelier-task-states`), each its dot drawn large and a line:
-  idle (Nothing running. Waiting for you to start it.), working (An agent is on it. It breathes so
-  you can leave it alone.), waiting on you (A permission, a question, a finished turn. The only
-  one that asks for you.), check failed (Your board's check stopped the move. It shows you why.),
-  done (Signed off. It goes quiet.). Under them, the four places it shows, each drawn at the app's
-  size: the sidebar, the board (`drag-cards · needs permission`), a tab, even in the background,
-  and the status bar, on every screen (`2 working · 1 waiting on you`).
-- **Under it:** Away from the window, a macOS banner only when something waits on you. Never for
-  working. The Dock badge counts what waits.
+Merged into 2 (David, 11 December 2026): a section of the dot's five states read as a brief, not
+a page. Its point, where you are needed at a glance, is the problem's answer.
 
 ### 4. The space (Pillar 2)
 
@@ -295,14 +295,16 @@ Answer the one that needs you." / "Agents do the work. You sign off."
 - **Under it**, three notes:
   - **Long commands get their own pane.** A command that runs past 10 seconds pops out with a
     timer, and reads `quiet 1m` when it stops printing. Slow keeps printing. Stuck goes quiet.
-  - **A worktree per task.** Each repo a task touches gets `task/<id>`, set up by your
-    `repos.yml` before your shell starts: dependencies installed, `.env` linked.
+  - **Every task gets its own branch.** Technically, its own _worktree_: a copy of each repo it
+    touches, ready before your shell starts.
   - **Nothing is lost.** Layout, folders, each agent's session and what each shell showed come
     back. `⇧⌘F` searches what any task's terminals printed, closed ones included.
+  - **⌘-click everything.** A file path, a URL, a task's id: whatever a pane prints takes you
+    there in one click.
 
 ### 5. The sign-off (Pillar 3)
 
-- **Heading:** Be sure before the PR.
+- **Heading:** Push without the flinch.
 - **Label:** the sign-off · review → done
 - **Body:** Your agent moves its task to review on its own and writes what it did in the task
   file. When it is right, the task moves on, and **your board's checks run first**: tests, push,
@@ -313,8 +315,8 @@ Answer the one that needs you." / "Agents do the work. You sign off."
   moving on means.
 
 - **Visual:** the checks lead (Pillar 3's **confirm**), drawn: `on move to done · from board.yml`,
-  `cargo test` failed (`exit 101 · 6.2s`), `git push` and `gh pr create` not run, the test's
-  output, then `Not moved to done: cargo test failed · still in review · send to Claude Code ⌘L`;
+  `cargo test` failed (`6.2s`), `git push` and `gh pr create` not run, the test's output, then
+  `Not moved to done: step failed · send to Claude Code ⌘L`;
   under it, one round later, `✓ cargo test · 41 passed  ✓ git push  ✓ gh pr create`.
   `atelier-review` (the diff) takes the lead once it is where David reviews.
 - **Under it:** GitHub stays where your team reviews. Atelier is where you decide the work is
@@ -327,10 +329,12 @@ Answer the one that needs you." / "Agents do the work. You sign off."
 - **Body:** Every task is a markdown file in git. Atelier changes a status by rewriting one line,
   commits on its own and syncs in the background. Read your tasks on GitHub, edit them in vim.
   **Nothing lives in our database, because there isn't one.**
-- **Visual:** three files in the page's type: the task file `drag-cards.md`; the one-line
-  `git diff` (`-status: review` `+status: done`, committed by Atelier, 17:52); the `board.yml`
-  that ran on that move (`done:` `cargo test`, `git push -u origin HEAD`, `gh pr create --fill`;
-  every command asks before it first runs).
+- **Visual:** three files in the page's type: a payments task most developers have lived,
+  `stripe-retries.md` (retry a failed Stripe webhook three times; keyed on the event id, so a
+  payment is never charged twice); the one-line `git diff` (`-status: review` `+status: done`,
+  committed by Atelier, 17:52); the `board.yml` in the app's format, its hooks named (`hooks:`
+  `on_status:` `done:` `pnpm test`, `git push -u origin HEAD`, `gh pr create --fill`; hooks ran
+  on status change; every hook asks before it first runs).
 - **Under it:** Beside the board: `template.md`, what a new task looks like and what it asks of
   its agent, and `repos.yml`, how a fresh worktree gets ready. If Atelier disappeared tomorrow,
   you would still have every task.
@@ -418,7 +422,8 @@ cloud-agent questions are cut; how Connect handles an agent's config belongs to 
 
 ### 13. Close
 
-- **Line:** Your agents work. You sign off.
+- **Line:** Your agents work. You decide. (David, 11 December 2026; "You sign off" was the
+  first brief's Sign off button)
 - **Button:** Download for Mac, and the install command beside it, as in the hero (the page's only
   other blue).
 - **Footer, quiet:** the lockup and its tagline, your atelier; `a5r, as in atelier` in braille; the
