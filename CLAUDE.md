@@ -1,15 +1,16 @@
 # atelier-site: project rules
 
-The landing page for Atelier, a fast, native Mac workspace for developers running coding agents.
+The landing page for oyez, a fast, native Mac workspace for developers running coding agents.
 One static page, built with Astro.
 
 **Read first:** `positioning.md` at the root of the atelier repo (`github.com/xd4v/atelier`, on
-`main`; on this Mac, `~/atelier/positioning.md`). It is the one place for what Atelier is, who it
-is for, the pillars, the voice and its words, the brand, and the lines the product left behind
+`main`; on this Mac, `~/atelier/positioning.md`). It is the one place for what oyez is, who it is
+for, the pillars, the voice and its words, the brand, and the lines the product left behind
 (its Retired section). This repo's [`docs/positioning.md`](docs/positioning.md) is only the
 page's own copy, section by section, and follows it. The product's spec is the atelier repo's
-`decisions.md` (what `§` numbers in the docs refer to), and its `crates/app/src/theme.rs` is where
-every colour, size and spacing on this page comes from.
+`decisions.md` (what `§` numbers in the docs refer to); its `brand/oyez/` is the brand's design
+system, and its `crates/app/src/theme.rs` is where every colour and size in a drawing of the app
+comes from.
 
 ## The page tells the truth about the app
 
@@ -26,33 +27,52 @@ David's calls (`landing-page` board, L0); until made, the page marks them pendin
 The atelier repo's `positioning.md` §7 (the rules, the words to use and never, the lines we use)
 and §11 (the lines retired). Not copied here, so it cannot go stale: read it there.
 
-## Design: the page looks like the app
+## Design: a loud brand, a quiet tool
 
-Dark ground `#0E0F13`, hairlines, the product itself. The look is David's mockup,
-[`docs/mockups/atelier-landing.html`](docs/mockups/atelier-landing.html): build each section as it
-draws it. Archivo for the page's words, JetBrains Mono for the product's (the atelier repo's
-`brand/design-system/05-type.md`); the product drawn in HTML at its own size and scaled to fit
-(`Drawn`). Every colour, family and type size comes from the tokens (`src/styles/tokens.css`),
-each named after the app's theme constant it copies, or said to be the page's own. The page obeys
-the app's colour rules, and teaches them:
+The page is the brand at full volume around the product, silent (the atelier repo's
+`positioning.md` §8, Volume). The look is the brand's design system, `brand/oyez/` in the atelier
+repo: its `volume.md` ("Building the website (loud)"), its boards and the HTML they were made from
+(`creative-work/`, read for exact values, never run). Where they differ, `positioning.md` and
+`brand/oyez/boards/README.md` win. The studio's system (`brand/studio-brief.md`, Part B) refines it
+when it lands. David's mockup, [`docs/mockups/atelier-landing.html`](docs/mockups/atelier-landing.html),
+is the look it replaced; its drawings of the product still hold.
+
+- **Two faces.** Archivo at its blackest (900), in capitals, tracking -4.5%, for anything said
+  out loud: a headline, a column's title, a number. JetBrains Mono for every other word, the body
+  included. Headlines end with a full stop. No other weight of Archivo, and never in lowercase.
+- **The name** is `oyez`, lowercase, wherever it is a word, at the start of a sentence too.
+  `OYEZ.` only as the box and the wordmark (`Mark.astro`), drawn from the masters' outlines,
+  never typed.
+- **Night ground, bone type.** Each section opens with a 2 px bone rule and a short label in mono
+  capitals; a story's act with its own label (`1 / anxiety`) and its title a step louder. Square
+  corners outside.
+- **One filled shape** outside: the box and the one blue button. Nothing else is filled.
+- **It cuts, it does not animate.** The page has no motion of its own; what moves is the product,
+  in its drawings (a working dot breathing, the hero's board playing).
+- **The product is drawn as it is, silent:** in HTML at its own size, scaled to fit (`Drawn`), in
+  its own mono, hairlines, dots and radii, no capitals, no logo inside a drawing of the app.
+
+Every colour, family and type size comes from the tokens (`src/styles/tokens.css`): the brand's,
+named as `brand/oyez/tokens.css` names them, and the product's, each named after the app's theme
+constant it copies. The page obeys the app's colour rules, and teaches them:
 
 - **Lime** only on a working dot (an agent working).
-- **Blue** only on the download button: the one solid blue, used once in the hero and once at
-  the close. Inside a drawing of the app, blue is where the app draws it.
+- **Blue** only on the download button: the one solid blue, used once in the hero (its nav) and
+  once at the close. Inside a drawing of the app, blue is where the app draws it.
 - **Coral** only for failure.
 
 ## Weight and speed
 
 The site sells a fast native app; it must be fast itself.
 
-- **Client JavaScript only where the mockup moves** (the hero's board playing, a section rising
-  into view, the top bar's hairline, the copy button). A component that needs any says why in a
+- **Client JavaScript only where the product moves** (the hero's board playing) and for the copy
+  button. A component that needs any says why in a
   comment, and the commit says it too. The page reads complete without it, and it never shifts
   the layout: what scripts change is drawn first on the server, and moves are transforms.
 - **No UI framework, no CSS framework.** Astro components and plain CSS with custom properties.
 - **Fonts are self-hosted** (`src/assets/fonts`, subset by `scripts/subset-fonts.sh` from the
-  app's own files and google/fonts' Archivo), never from a font CDN. No third-party scripts. The one measure is Vercel
-  Web Analytics (David, 10 December 2026): cookieless, served from the site's own domain, on
+  app's own files and google/fonts' Archivo, its black weight only), never from a font CDN. No
+  third-party scripts. The one measure is Vercel Web Analytics (David, 10 December 2026): cookieless, served from the site's own domain, on
   production only. Nothing else counts visitors.
 - **The Content-Security-Policy stays self only.** Astro writes it into each page
   (`security.csp` in `astro.config.mjs`), hashing every inline style and script; the other

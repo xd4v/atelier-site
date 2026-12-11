@@ -1,22 +1,23 @@
 ---
-// 4. The space, Pillar 2 (`docs/positioning.md` §7), as the mockup draws it (atelier-landing,
-// David, 10 December 2026): relief. A task's space drawn at the app's 1280 px and scaled to fit
-// (`Drawn`): an agent working and one waiting on you at the left, the task file and a source file
-// at the right, the status bar under them. Then three notes on what the space keeps for you.
+// 4. The space, Pillar 2 (`docs/positioning.md` §7): relief, still. A task's space drawn at the
+// app's 1280 px and scaled to fit (`Drawn`): an agent working and one waiting on you at the left,
+// the task file and a source file at the right, the status bar under them. Then four notes on what
+// the space keeps for you, as the brand sets columns (atelier repo, creative-work, B2-Manifesto):
+// under a bone rule, each a title in display capitals and a paragraph in mono.
 import Section from "../components/Section.astro";
 import Drawn from "../components/Drawn.astro";
 import Dot from "../components/Dot.astro";
 ---
 
 <Section label="the space" aside="task/drag-cards">
-  <h2 class="h rv">Every task gets its own desk.</h2>
-  <p class="lede rv">
+  <h2 class="h">Every task gets its own desk.</h2>
+  <p class="lede">
     Open a task and its space opens: terminals in its own worktree, its markdown file beside them,
     the worktree set up as your repo needs. Type <code>claude</code>, <code>codex</code> or{" "}
     <code>pi</code> as you always do.{" "}
     <b>Close the app and everything comes back, agents included.</b>
   </p>
-  <div class="stage rv">
+  <div class="stage">
     <Drawn
       class="space-shot"
       label="A task space: one agent working in a terminal, a second agent asking permission to run cargo test, the task's markdown file and a source file, with the status bar underneath."
@@ -28,7 +29,7 @@ import Dot from "../components/Dot.astro";
             <i class="tl"></i>
             <i class="tl"></i>
           </span>
-          <span class="secondary">atelier</span>
+          <span class="secondary">app</span>
           <span class="quiet">/</span>
           <span>Drag tasks between columns</span>
         </div>
@@ -184,39 +185,64 @@ is kept.
 
   .notes {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: clamp(20px, 3vw, 40px);
-    margin-top: 44px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: clamp(40px, 5vw, 72px);
+    border-top: var(--rule) solid var(--bone);
   }
 
   .notes div {
-    padding-top: 16px;
-    border-top: var(--hairline-width) solid var(--hairline);
-    color: var(--text-secondary);
-    font-size: 15px;
+    padding: 24px clamp(16px, 2vw, 30px) 0;
+    border-right: var(--rule) solid var(--bone);
+    color: var(--bone-body);
+    font: var(--size-text) / var(--leading-text) var(--font);
+  }
+
+  .notes div:first-child {
+    padding-left: 0;
+  }
+
+  .notes div:last-child {
+    border-right: 0;
   }
 
   .notes b {
     display: block;
-    margin-bottom: 6px;
-    color: var(--text);
-    font-weight: 500;
+    margin-bottom: var(--stack);
+    color: var(--bone);
+    font: 900 var(--size-display-s) / var(--leading-display-s) var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
   }
 
   .notes code {
-    color: var(--text);
-    font-size: 0.86em;
+    font-size: 0.93em;
   }
 
   @media (max-width: 1100px) {
     .notes {
       grid-template-columns: 1fr 1fr;
+      border-top: 0;
+    }
+
+    .notes div,
+    .notes div:first-child {
+      padding: 24px 0 32px;
+      border-top: var(--rule) solid var(--bone);
+      border-right: 0;
+    }
+
+    .notes div:nth-child(odd) {
+      margin-right: clamp(16px, 2vw, 30px);
     }
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 640px) {
     .notes {
       grid-template-columns: 1fr;
+    }
+
+    .notes div:nth-child(odd) {
+      margin-right: 0;
     }
   }
 </style>

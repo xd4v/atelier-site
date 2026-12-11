@@ -1,12 +1,13 @@
 ---
-// A section of the page, as the mockup opens one (atelier-landing, David, 10 December 2026): like a
-// column header in the app, a quiet label over a hairline, what it is on the left and a count or
-// a fact on the right; then its headline (`.h`) and its first paragraph (`.lede`), set by the
-// section in its slot, so it can lay them out beside a picture.
+// A section of the page, as the brand opens one (atelier repo, brand/oyez/volume.md, "Building the
+// website (loud)"; the boards' HTML, creative-work): a 2 px bone rule, a short label in mono
+// capitals under it, what it is on the left and a fact on the right; then its title in display
+// capitals (`.h`; `.h.act` for the title of one of the story's four acts, a step louder) and its
+// line of mono (`.lede`), set by the section in its slot, and the product drawn under them.
 interface Props {
   /** What it is, in the label's left: `the problem`. */
   label: string;
-  /** A count or a fact, in the label's right: `9 tabs`. */
+  /** A fact, in the label's right: `9 tabs`. */
   aside?: string;
   /** The section's anchor, for a link to it. */
   id?: string;
@@ -17,7 +18,7 @@ const { label, aside, id } = Astro.props;
 
 <section class="s" id={id}>
   <div class="wrap">
-    <div class="lab rv">
+    <div class="lab">
       <span>{label}</span>
       {aside && <span class="r">{aside}</span>}
     </div>
@@ -32,12 +33,14 @@ const { label, aside, id } = Astro.props;
 
   .lab {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-bottom: 10px;
-    border-bottom: var(--hairline-width) solid var(--hairline);
-    color: var(--text-secondary);
-    font: 12px var(--font);
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    padding-top: 14px;
+    border-top: var(--rule) solid var(--bone);
+    color: var(--bone);
+    font: var(--size-label) / 1.4 var(--font);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
   }
 
   .r {
@@ -45,63 +48,69 @@ const { label, aside, id } = Astro.props;
   }
 
   .s :global(.h) {
-    max-width: 16ch;
-    margin: 44px 0 0;
+    max-width: 18ch;
+    margin: clamp(32px, 4vw, 56px) 0 0;
     color: var(--bone);
-    font: var(--weight-display) var(--size-section) / var(--leading-section) var(--font-text);
-    letter-spacing: var(--tracking-section);
+    font: 900 var(--size-display-m) / var(--leading-display-m) var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
     text-wrap: balance;
   }
 
+  .s :global(.h.act) {
+    max-width: 14ch;
+    font-size: var(--size-display-l);
+    line-height: var(--leading-display-l);
+  }
+
   .s :global(.lede) {
-    max-width: 58ch;
-    margin: 24px 0 0;
-    color: var(--text-secondary);
-    font-size: var(--size-lede);
+    max-width: 56ch;
+    margin: clamp(20px, 2.4vw, 32px) 0 0;
+    color: var(--bone-body);
+    font: var(--size-lede) / var(--leading-text) var(--font);
   }
 
   .s :global(.lede b) {
-    color: var(--text);
-    font-weight: 400;
+    color: var(--bone);
+    font-weight: var(--weight-regular);
   }
 
-  .s :global(.lede code) {
-    color: var(--text);
-    font-size: 0.86em;
-  }
-
-  /* Words on the left, the picture on the right; stacked on a narrow screen. */
-  .s :global(.split) {
+  /* The words on the left, the product on the right, both under the title; stacked when narrow. */
+  .s :global(.under) {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(32px, 5vw, 80px);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: var(--col-gap) clamp(32px, 5vw, 96px);
     align-items: start;
   }
 
-  .s :global(.split .txt .h) {
-    max-width: 12ch;
+  .s :global(.under > .lede) {
+    margin-top: clamp(32px, 4vw, 56px);
   }
 
-  @media (max-width: 900px) {
-    .s :global(.split) {
+  @media (max-width: 960px) {
+    .s :global(.under) {
       grid-template-columns: 1fr;
+    }
+
+    .s :global(.under > .lede) {
+      margin-top: clamp(20px, 2.4vw, 32px);
     }
   }
 
-  /* The picture under the words, or beside them. */
+  /* The product, under the words. */
   .s :global(.stage) {
-    margin-top: clamp(40px, 5vw, 64px);
-  }
-
-  .s :global(.split .stage) {
-    margin-top: 44px;
+    margin-top: clamp(32px, 4vw, 56px);
   }
 
   /* A quiet line under a picture. */
   .s :global(.aside) {
     max-width: 72ch;
-    margin-top: 20px;
-    color: var(--text-fine);
-    font: 13px/1.6 var(--font);
+    margin: 20px 0 0;
+    color: var(--bone-quiet);
+    font: var(--size-label) / var(--leading-text) var(--font);
+  }
+
+  .s :global(code) {
+    color: var(--bone);
   }
 </style>

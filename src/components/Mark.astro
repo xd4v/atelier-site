@@ -1,0 +1,63 @@
+---
+// The brand's marks (atelier repo, positioning.md §8, Identity: the box), drawn inline from the
+// working masters' outlines (brand/oyez/assets/Logos), never retyped: the box, the wordmark knocked
+// out of a bone slab, padded half the letter height at the sides and a third above and below; or
+// the wordmark alone, for where the box would not sit (the foot of the page, set across its whole
+// width). Its size is the class's: a height, or a width.
+interface Props {
+  kind: "box" | "wordmark";
+  class?: string;
+  /** What a screen reader hears; none when a link around it says it. */
+  label?: string;
+}
+
+const { kind, class: className, label } = Astro.props;
+const box = kind === "box";
+---
+
+<svg
+  class:list={["mark", kind, className]}
+  viewBox={box ? "-34 -36 522 172" : "16 -2 424 104"}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+>
+  {box && <rect x="-34" y="-36" width="522" height="172" class="slab" />}
+  <g class="letters">
+    <circle class="ring" cx="66" cy="50" r="37" stroke-width="26" />
+    <polygon points="112,0 143,0 160,30 177,0 208,0 173,58 173,100 147,100 147,58" />
+    <polygon points="220,0 300,0 300,26 246,26 246,37 292,37 292,63 246,63 246,74 300,74 300,100 220,100" />
+    <polygon points="312,0 396,0 396,26 350,74 396,74 396,100 312,100 312,74 358,26 312,26" />
+    <circle cx="423" cy="85" r="15" />
+  </g>
+</svg>
+
+<style>
+  .mark {
+    display: block;
+    width: auto;
+  }
+
+  /* Bone on night: the slab bone, the letters the ground's night, so they read as cut out. */
+  .slab {
+    fill: var(--bone);
+  }
+
+  .letters {
+    fill: var(--bone);
+  }
+
+  .box .letters {
+    fill: var(--night);
+  }
+
+  /* The O is a ring: stroked, not filled (CSS would override a `fill` attribute). */
+  .ring {
+    fill: none;
+    stroke: var(--bone);
+  }
+
+  .box .ring {
+    stroke: var(--night);
+  }
+</style>

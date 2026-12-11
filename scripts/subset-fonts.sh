@@ -3,8 +3,9 @@
 # glyphs the page draws (key hints, arrows, the check mark), as woff2, into src/assets/fonts.
 # Run again when the app's fonts change: scripts/subset-fonts.sh ~/atelier/crates/app/assets/fonts
 # With a second argument, the variable Archivo from google/fonts (ofl/archivo/Archivo[wdth,wght].ttf,
-# its OFL.txt beside it), the brand's face for the site's words (brand/design-system/05-type.md), is
-# cut the same way, its width fixed at 100 and its weights kept, 400 to 700.
+# its OFL.txt beside it), the face that shouts (atelier repo, positioning.md §8, Type), is cut to
+# its blackest: width 100, weight 900, and only what a headline in capitals draws (no lowercase:
+# CSS's `uppercase` maps it before the font is asked).
 set -eu
 
 src=${1:?usage: scripts/subset-fonts.sh <atelier repo>/crates/app/assets/fonts [<Archivo[wdth,wght].ttf>]}
@@ -31,14 +32,15 @@ cp "$src/OFL.txt" "$out/OFL.txt"
 
 if [ -n "$archivo" ]; then
   tmp=$(mktemp -d)
-  uvx --from fonttools fonttools varLib.instancer "$archivo" wdth=100 wght=400:700 \
+  uvx --from fonttools fonttools varLib.instancer "$archivo" wdth=100 wght=900 \
     --output "$tmp/Archivo.ttf"
+  # Basic Latin without its lowercase, Latin-1's capitals and signs, then quotes and dashes.
   uvx --from 'fonttools[woff]' pyftsubset "$tmp/Archivo.ttf" \
-    --unicodes="$unicodes" \
-    --layout-features='*' \
+    --unicodes="U+0020-0060,U+007B-007E,U+00A0-00BF,U+00C0-00DE,U+2010-2027,U+20AC,U+2212" \
+    --layout-features='kern' \
     --no-hinting \
     --flavor=woff2 \
-    --output-file="$out/Archivo.woff2"
+    --output-file="$out/Archivo-Black.woff2"
   cp "$(dirname "$archivo")/OFL.txt" "$out/OFL-Archivo.txt"
   rm -r "$tmp"
 fi

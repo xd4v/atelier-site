@@ -1,106 +1,61 @@
 ---
-// The top bar, as the mockup draws it (atelier-landing, David, 10 December 2026): the lockup, the
-// page's sections, and a quiet way to the download. It stays on top as the page scrolls, over a
-// blur of the ground, and grows a hairline once the page has moved. On a phone, the sections go.
-// The lockup is the brand's (atelier repo, brand/design-system/assets/Logos), never retyped.
-import Lockup from "../assets/brand/atelier-lockup-horizontal-bone.svg";
+// The top of the page, as the brand draws it (atelier repo, brand/oyez/volume.md, "Building the
+// website (loud)"; creative-work, B2-Applied): the box, small, on the left; on the right a text
+// link, then the one solid blue, Download for Mac. It belongs to the hero and scrolls away with
+// it: the button is the hero's one blue, and the close has the other.
+import Mark from "./Mark.astro";
+import Download from "./Download.astro";
 ---
 
-<header class="top" id="top">
+<header class="top">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="Atelier, home">
-      <Lockup role="img" aria-label="atelier" />
+    <a class="home" href="#" aria-label="oyez, home">
+      <Mark kind="box" />
     </a>
-    <nav aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#files">Plain files</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="get" href="#download">
-      Download
+    <a class="link" href="#how">
+      How it works
     </a>
+    <Download />
   </div>
 </header>
 
-<script>
-  // Client JavaScript, the mockup's: the bar's hairline shows once the page has scrolled.
-  const top = document.getElementById("top");
-  if (top) {
-    const mark = () => top.classList.toggle("scrolled", scrollY > 8);
-    addEventListener("scroll", mark, { passive: true });
-    mark();
-  }
-</script>
-
 <style>
-  .top {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: var(--top-ground);
-    backdrop-filter: saturate(1.4) blur(14px);
-    -webkit-backdrop-filter: saturate(1.4) blur(14px);
-    border-bottom: var(--hairline-width) solid transparent;
-    transition: border-color 0.2s;
-  }
-
-  .top.scrolled {
-    border-bottom-color: var(--hairline);
-  }
-
   .wrap {
     display: flex;
     align-items: center;
-    gap: 32px;
-    height: var(--top-height);
+    gap: clamp(16px, 2vw, 32px);
+    height: 96px;
   }
 
-  .logo {
-    display: flex;
+  .home {
+    margin-right: auto;
   }
 
-  .logo svg {
-    width: auto;
-    height: 22px;
+  .home :global(.mark) {
+    height: 34px;
   }
 
-  nav {
-    display: flex;
-    gap: 28px;
-    margin-left: auto;
-    font-size: 15px;
-  }
-
-  nav a {
-    color: var(--text-secondary);
+  .link {
+    color: var(--bone-body);
+    font: var(--size-label) var(--font);
     text-decoration: none;
   }
 
-  nav a:hover {
-    color: var(--text);
+  .link:hover {
+    color: var(--bone);
   }
 
-  .get {
-    padding: 7px 12px;
-    border: var(--hairline-width) solid var(--hairline-strong);
-    border-radius: 6px;
-    color: var(--text);
-    font: 13px var(--font);
-    text-decoration: none;
-  }
-
-  .get:hover {
-    background: var(--selected);
-  }
-
-  @media (max-width: 760px) {
-    nav {
-      display: none;
+  @media (max-width: 480px) {
+    .wrap {
+      height: 72px;
     }
 
-    .get {
-      margin-left: auto;
+    .home :global(.mark) {
+      height: 26px;
+    }
+
+    .link {
+      display: none;
     }
   }
 </style>

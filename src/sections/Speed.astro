@@ -1,7 +1,7 @@
 ---
-// 8. Speed, Foundation C (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David,
-// 10 December 2026): confidence. Three numbers, set large, and where they were measured. Pending
-// until each is measured on the release build, on a stated Mac (L0 call 8).
+// 8. Speed, Foundation C (`docs/positioning.md` §7): confidence. Three numbers, said out loud in
+// display type across the width, under a bone rule, and where they were measured. Pending until
+// each is measured on the release build, on a stated Mac (L0 call 8).
 import Section from "../components/Section.astro";
 import { measured } from "../site";
 
@@ -13,12 +13,12 @@ const numbers: { value: string; unit: string; what: string }[] = [
 ---
 
 <Section label="speed" aside="rust · gpui · alacritty_terminal">
-  <h2 class="h rv">Native, and measured.</h2>
-  <p class="lede rv">
+  <h2 class="h">Native, and measured.</h2>
+  <p class="lede">
     Written in Rust and drawn on the GPU with GPUI, the framework behind Zed. Terminals run on{" "}
     <code>alacritty_terminal</code>. Three numbers, not adjectives.
   </p>
-  <div class="nums rv" data-pending={measured.pending}>
+  <div class="nums" data-pending={measured.pending}>
     {numbers.map(({ value, unit, what }) => (
       <div>
         <b>
@@ -37,18 +37,18 @@ const numbers: { value: string; unit: string; what: string }[] = [
 <style>
   .nums {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin-top: clamp(40px, 5vw, 64px);
-    border-top: var(--hairline-width) solid var(--hairline);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(40px, 5vw, 72px);
+    border-top: var(--rule) solid var(--bone);
   }
 
   .nums div {
-    padding: 34px 24px 30px 0;
-    border-right: var(--hairline-width) solid var(--hairline);
+    padding: 28px clamp(16px, 2vw, 30px) 8px;
+    border-right: var(--rule) solid var(--bone);
   }
 
-  .nums div + div {
-    padding-left: 28px;
+  .nums div:first-child {
+    padding-left: 0;
   }
 
   .nums div:last-child {
@@ -58,36 +58,36 @@ const numbers: { value: string; unit: string; what: string }[] = [
   .nums b {
     display: block;
     color: var(--bone);
-    font: 500 clamp(64px, 9vw, 132px) / 0.9 var(--font-text);
-    letter-spacing: -0.05em;
+    font: 900 clamp(96px, 14vw, 216px) / 0.8 var(--font-display);
+    letter-spacing: var(--tracking-display);
   }
 
   .nums small {
-    margin-left: 0.12em;
-    color: var(--text-secondary);
-    font-size: 0.36em;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    margin-left: 0.1em;
+    color: var(--bone);
+    font: var(--weight-semibold) var(--size-display-s) var(--font);
+    letter-spacing: 0;
   }
 
   .nums span {
     display: block;
-    max-width: 28ch;
-    margin-top: 18px;
-    color: var(--text-secondary);
-    font: 13px/1.6 var(--font);
+    max-width: 30ch;
+    margin-top: 20px;
+    color: var(--bone-body);
+    font: var(--size-text) / var(--leading-text) var(--font);
   }
 
   @media (max-width: 760px) {
     .nums {
       grid-template-columns: 1fr;
+      border-top: 0;
     }
 
     .nums div,
-    .nums div + div {
-      padding: 28px 0;
+    .nums div:first-child {
+      padding: 24px 0 32px;
+      border-top: var(--rule) solid var(--bone);
       border-right: 0;
-      border-bottom: var(--hairline-width) solid var(--hairline);
     }
   }
 </style>

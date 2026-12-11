@@ -1,13 +1,13 @@
 ---
-// The way to get the app, as the mockup draws it twice (atelier-landing, David, 10 December 2026):
-// the download button, and the install command beside it, wrapping under it on a phone. In the
-// hero and at the close, nowhere else.
+// The way to get the app at the close: the download button, large, and the install command beside
+// it, wrapping under it on a phone. The hero's button is in its nav (Top.astro), its command
+// beside its words.
 import Download from "./Download.astro";
 import Install from "./Install.astro";
 ---
 
-<div class="cta rv">
-  <Download />
+<div class="cta">
+  <Download large />
   <Install />
 </div>
 
@@ -16,7 +16,7 @@ import Install from "./Install.astro";
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 26px;
-    margin-top: 38px;
+    gap: 16px 32px;
+    margin-top: clamp(32px, 4vw, 56px);
   }
 </style>

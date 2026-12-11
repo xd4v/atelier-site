@@ -1,7 +1,7 @@
 ---
-// 9. What Atelier is not (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David,
-// 10 December 2026): short, as written. Each line says what it doesn't do, then, quieter, why
-// that is on purpose.
+// 9. What oyez is not (`docs/positioning.md` §7): short, as written, set as the brand sets what it
+// never does (atelier repo, creative-work, B2-Volume, "Never inside."): plain lines in a row under
+// a bone rule. Each says what it doesn't do, then, quieter, why that is on purpose.
 import Section from "../components/Section.astro";
 
 const nots: [string, string][] = [
@@ -18,8 +18,8 @@ const nots: [string, string][] = [
 ---
 
 <Section label="on purpose" aside={String(nots.length)}>
-  <h2 class="h rv">What it doesn't do.</h2>
-  <ul class="rv">
+  <h2 class="h">What it doesn't do.</h2>
+  <ul>
     {nots.map(([not, why]) => (
       <li>
         <div>
@@ -33,37 +33,33 @@ const nots: [string, string][] = [
 <style>
   ul {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: clamp(24px, 4vw, 64px);
-    margin: clamp(40px, 5vw, 56px) 0 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 var(--col-gap);
+    margin: clamp(40px, 5vw, 72px) 0 0;
     padding: 0;
-    border-top: var(--hairline-width) solid var(--hairline);
+    border-top: var(--rule) solid var(--bone);
     list-style: none;
   }
 
   li {
-    display: grid;
-    grid-template-columns: 28px 1fr;
-    padding: 20px 0;
-    border-bottom: var(--hairline-width) solid var(--hairline);
-    color: var(--text);
-    font-size: 17px;
-  }
-
-  /* A short dash, as a list in the app's preview draws one. */
-  li::before {
-    width: 9px;
-    height: 1px;
-    margin-top: 0.8em;
-    background: var(--quiet);
-    content: "";
+    padding: 20px 0 24px;
+    border-bottom: var(--hairline-width) solid var(--frame);
+    color: var(--bone);
+    font: var(--size-text) / var(--leading-text) var(--font);
   }
 
   span {
-    color: var(--text-secondary);
+    display: block;
+    color: var(--bone-quiet);
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 960px) {
+    ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
     ul {
       grid-template-columns: 1fr;
     }

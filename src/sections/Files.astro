@@ -1,21 +1,20 @@
 ---
-// 6. Plain files, Foundation A (`docs/positioning.md` §7), as the mockup draws it (atelier-landing,
-// David, 10 December 2026): confidence. Three files in the page's type, not screenshots: a task
-// file (a payments task, which most developers have lived), the one-line `git diff` Atelier
-// committed when it moved, and the `board.yml` whose hooks ran on that move, in the app's own
-// format (decisions.md §11).
+// 6. Plain files, Foundation A (`docs/positioning.md` §7): confidence. Three files in the
+// product's type, not screenshots: a task file (a payments task, which most developers have
+// lived), the one-line `git diff` oyez committed when it moved, and the `board.yml` whose hooks
+// ran on that move, in the app's own format (decisions.md §11).
 import Section from "../components/Section.astro";
 import Dot from "../components/Dot.astro";
 ---
 
-<Section label="plain files" aside="~/vault/atelier" id="files">
-  <h2 class="h rv">Your board is a folder. Your workflow is a file.</h2>
-  <p class="lede rv">
-    Every task is a markdown file in git. Atelier changes a status by rewriting one line, commits on
+<Section label="plain files" aside="~/vault" id="files">
+  <h2 class="h">Your board is a folder. Your workflow is a file.</h2>
+  <p class="lede">
+    Every task is a markdown file in git. oyez changes a status by rewriting one line, commits on
     its own and syncs in the background. Read your tasks on GitHub, edit them in vim.{" "}
     <b>Nothing lives in our database, because there isn't one.</b>
   </p>
-  <div class="files rv">
+  <div class="files">
     <div class="file">
       <div class="fh">
         <b>stripe-retries.md</b>
@@ -45,7 +44,7 @@ is never charged twice. 9 tests.</pre>
 <span class="d">@@ -2,3 +2,3 @@</span>
  id: stripe-retries
 <span class="del">-status: review</span><span class="add">+status: done</span> branch: task/stripe-retries</pre>
-      <div class="cap">committed by Atelier, 17:52</div>
+      <div class="cap">committed by oyez, 17:52</div>
     </div>
     <div class="file">
       <div class="fh">
@@ -71,7 +70,7 @@ is never charged twice. 9 tests.</pre>
   </div>
   <p class="aside">
     Beside the board: <code>template.md</code>, what a new task looks like and what it asks of its
-    agent, and <code>repos.yml</code>, how a fresh worktree gets ready. If Atelier disappeared
+    agent, and <code>repos.yml</code>, how a fresh worktree gets ready. If oyez disappeared
     tomorrow, you would still have every task.
   </p>
 </Section>

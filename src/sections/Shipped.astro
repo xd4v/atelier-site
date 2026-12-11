@@ -1,8 +1,8 @@
 ---
-// 12. What you shipped (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David,
-// 10 December 2026): pride, the arc's last feeling. The done timeline (`atelier-done-timeline`), a
-// week of work a day at a time, each task's quiet dot on the day's rail. Nothing in it moves or
-// glows: the work is finished, and the page goes quiet with it.
+// 12. What you shipped (`docs/positioning.md` §7): pride, the story's last act, its title in
+// display capitals and the product under it. The done timeline (`atelier-done-timeline`), a week
+// of work a day at a time, each task's quiet dot on the day's rail. Nothing in it moves or glows:
+// the title is loud, the work is finished, and the drawing stays quiet (positioning.md §9).
 import Section from "../components/Section.astro";
 import Dot from "../components/Dot.astro";
 
@@ -11,7 +11,7 @@ interface Done {
   title: string;
   id: string;
   change: string;
-  /** Who signed it off: an initial, `other` when it is not you. */
+  /** Who did it: an initial, `other` when it is not you. */
   by: string;
   other?: boolean;
 }
@@ -94,16 +94,16 @@ const days: { day: string; date?: string; tasks: Done[] }[] = [
 const count = days.reduce((sum, { tasks }) => sum + tasks.length, 0);
 ---
 
-<Section label="done" aside={`last 7 days · ${count} tasks`}>
-  <h2 class="h rv">Look what you shipped.</h2>
-  <p class="lede rv">
-    Every task you signed off, a day at a time: when it landed, what it changed, who did it.{" "}
+<Section label="4 / pride" aside={`done · last 7 days · ${count} tasks`}>
+  <h2 class="h act">Look at what you shipped.</h2>
+  <p class="lede">
+    Every task you finished, a day at a time: when it landed, what it changed, who did it.{" "}
     <b>Not a report for anyone else. Yours.</b>
   </p>
   <div
-    class="timeline rv"
+    class="timeline"
     role="img"
-    aria-label="The done timeline: tasks signed off today, yesterday and on Friday, each with a time, its change size and who did it."
+    aria-label="The done timeline: tasks done today, yesterday and on Friday, each with a time, its change size and who did it."
   >
     {days.map(({ day, date, tasks }) => (
       <>

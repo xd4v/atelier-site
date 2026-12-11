@@ -1,23 +1,37 @@
 ---
-// Every token and part of the page on one sheet, to judge by screenshot against the app (L3). Not
-// linked from the page and kept out of search engines. Each colour's hex is read from tokens.css
-// itself, so the sheet cannot drift from it.
+// Every token and part of the page on one sheet, to judge by screenshot against the brand's boards
+// and the app (L3). Not linked from the page and kept out of search engines. Each colour's hex is
+// read from tokens.css itself, so the sheet cannot drift from it.
 import Layout from "../layouts/Layout.astro";
 import Section from "../components/Section.astro";
 import Dot from "../components/Dot.astro";
 import Keys from "../components/Keys.astro";
 import Download from "../components/Download.astro";
+import Mark from "../components/Mark.astro";
 import Shot from "../components/Shot.astro";
 import tokens from "../styles/tokens.css?raw";
 // stand-in: the board mockup until the real app's (L7).
 import boardCalm from "../assets/shots/atelier-board-calm.png";
 
-const hex = (token: string) =>
-  tokens.match(new RegExp(`--${token}: (#[0-9a-f]{6});`))?.[1]?.toUpperCase() ?? "";
+// A hex, or the token it is (`--ground` is night's).
+const hex = (token: string) => {
+  const value = tokens.match(new RegExp(`--${token}: ([^;]+);`))?.[1] ?? "";
+  return value.startsWith("#") ? value.toUpperCase() : value.replace(/var\((--[a-z-]+)\)/, "= $1");
+};
+
+// [token, the brand's name (brand/oyez/tokens.css) or the boards', what it is for]
+const brand = [
+  ["night", "night", "the ground, the box's letters"],
+  ["bone", "bone", "type, the box, a rule"],
+  ["bone-lede", "boards", "a lede"],
+  ["bone-body", "boards", "a paragraph"],
+  ["bone-quiet", "boards", "a caption"],
+  ["frame", "boards", "a row's hairline"],
+] as const;
 
 // [token, the app's constant (theme.rs `colour`), what it is for]
 const colours = [
-  ["ground", "GROUND", "the page"],
+  ["ground", "GROUND", "a drawing's ground"],
   ["hairline", "HAIRLINE", "a frame, a rule"],
   ["text", "TEXT", "primary"],
   ["text-secondary", "TEXT_SECONDARY", "secondary"],
@@ -31,18 +45,32 @@ const colours = [
   ["automation", "AUTOMATION", "automation"],
 ] as const;
 
-// [token, the app's constant (theme.rs `text`) or `page`, weight, what it is for, a sample]
-const sizes = [
-  ["headline", "page", 600, "the hero's headline only", "Never leave an agent waiting."],
-  ["title", "PREVIEW_TITLE", 600, "a section's title", "One dot. Everywhere."],
+// [token, its step, what it is for, a sample]: the brand's two faces.
+const display = [
+  ["display-xl", "the hero's headline, the close", "Never leave an agent waiting."],
+  ["display-l", "an act's title", "Which tab was it?"],
+  ["display-m", "a section's title", "Bring your own agent."],
+  ["display-s", "a column's title", "Nothing is lost."],
+] as const;
+
+const mono = [
   [
-    "reading",
-    "page",
-    400,
-    "paragraphs",
-    "Lime while an agent works. Blue when it is waiting on you. On the sidebar, the board, the tab and the status bar, so you always know where you are needed.",
+    "lede",
+    "brand-lede: the words under a headline",
+    "Every task is a card, and every agent on it has a light.",
   ],
-  ["body", "BODY", 400, "the app's UI on the page", "brew install --cask atelier"],
+  [
+    "text",
+    "brand-body: a paragraph",
+    "Layout, folders, each agent's session and what each shell showed come back.",
+  ],
+  ["label", "brand-label: a section's label, in capitals", "3 / confidence"],
+] as const;
+
+// [token, the app's constant (theme.rs `text`), weight, what it is for, a sample]: in a drawing.
+const sizes = [
+  ["title", "PREVIEW_TITLE", 600, "a document's title", "Drag tasks between columns"],
+  ["body", "BODY", 400, "the app's UI", "brew install --cask oyez"],
   ["meta", "META", 600, "task titles on cards", "Drag tasks between columns"],
   ["meta", "META", 400, "labels, captions, meta", "drag-cards · 12m"],
 ] as const;
@@ -62,20 +90,48 @@ const dots = [
 
 <Layout
   title="Frame: the page's tokens and parts"
-  description="Every token and part of the Atelier landing page, for review."
+  description="Every token and part of the oyez landing page, for review."
   noindex
 >
   <main>
     <Section label="/frame · not linked · noindex">
       <h2 class="h">The page's frame</h2>
-      <p>
-        Every token and part the page is built from, to judge against the app. Values from the
-        atelier repo's <code>crates/app/src/theme.rs</code>, in <code>src/styles/tokens.css</code>.
+      <p class="lede">
+        Every token and part the page is built from, to judge against the brand's boards (atelier
+        repo, <code>brand/oyez</code>) and the app (<code>crates/app/src/theme.rs</code>). Values in{" "}
+        <code>src/styles/tokens.css</code>.
       </p>
     </Section>
 
-    <Section label="tokens.css · theme.rs colour">
+    <Section label="Mark.astro · brand/oyez/assets/Logos">
+      <h2 class="h">The box</h2>
+      <div class="marks">
+        <Mark kind="box" class="m-box" />
+        <Mark kind="box" class="m-small" />
+        <Mark kind="wordmark" class="m-word" />
+      </div>
+    </Section>
+
+    <Section label="tokens.css · the brand's two colours, and the boards' greys">
       <h2 class="h">Colour</h2>
+      <ul class="swatches">
+        {brand.map(([token, name, use]) => (
+          <li>
+            <span class:list={["swatch", token]} />
+            <span class="meta">
+              {name}
+              <br />
+              {hex(token)}
+              <br />
+              {use}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section label="tokens.css · theme.rs colour · in a drawing, and with its meaning">
+      <h2 class="h">The product's colour</h2>
       <ul class="swatches">
         {colours.map(([token, constant, use]) => (
           <li>
@@ -92,9 +148,33 @@ const dots = [
       </ul>
     </Section>
 
-    <Section label="tokens.css · theme.rs text · one family, two weights">
+    <Section label="tokens.css · one face shouts, one types">
       <h2 class="h">Type</h2>
       <ul class="rows">
+        {display.map(([token, use, sample]) => (
+          <li>
+            <span class="meta">
+              {`--size-${token}`}
+              <br />
+              Archivo 900 · capitals
+              <br />
+              {use}
+            </span>
+            <span class:list={["sample", "shout", token]}>{sample}</span>
+          </li>
+        ))}
+        {mono.map(([token, use, sample]) => (
+          <li>
+            <span class="meta">
+              {`--size-${token}`}
+              <br />
+              JetBrains Mono 400
+              <br />
+              {use}
+            </span>
+            <span class:list={["sample", `mono-${token}`]}>{sample}</span>
+          </li>
+        ))}
         {sizes.map(([token, constant, weight, use, sample]) => (
           <li>
             <span class="meta">
@@ -104,17 +184,11 @@ const dots = [
               <br />
               {use}
             </span>
-            <span class:list={["sample", token, { semibold: weight === 600 }]}>{sample}</span>
+            <span class:list={["sample", "app", token, { semibold: weight === 600 }]}>
+              {sample}
+            </span>
           </li>
         ))}
-        <li>
-          <span class="meta">
-            secondary tone
-            <br />
-            any size
-          </span>
-          <span class="sample body secondary">Resize the PTY</span>
-        </li>
       </ul>
     </Section>
 
@@ -196,8 +270,8 @@ const dots = [
       <div class="download">
         <Download />
         <p class="meta">
-          The page's one solid blue: in the hero and at the close, nowhere else. Its words and
-          target wait on L0 call 2; until then it says "Get early access" and leads nowhere.
+          The page's one solid blue: in the hero's nav and at the close, nowhere else. Its target
+          waits on L0 call 2; until then it leads nowhere.
         </p>
       </div>
     </Section>
@@ -206,8 +280,8 @@ const dots = [
       <h2 class="h">Shot</h2>
       <Shot
         src={boardCalm}
-        alt="The Atelier board: four columns of tasks (todo, in-progress, review, done), two tasks in progress with lime dots, and the status bar reading 2 agents working."
-        caption="stand-in: atelier-board-calm, the mockup, until the app's own screenshot (L7)"
+        alt="The board: four columns of tasks (todo, in-progress, review, done), two tasks in progress with lime dots, and the status bar reading 2 agents working."
+        caption="stand-in: the board mockup, until the app's own screenshot (L7)"
       />
     </Section>
   </main>
@@ -253,6 +327,25 @@ const dots = [
     height: var(--space-48);
   }
 
+  .night {
+    background: var(--night);
+    box-shadow: inset 0 0 0 var(--hairline-width) var(--frame);
+  }
+  .bone {
+    background: var(--bone);
+  }
+  .bone-lede {
+    background: var(--bone-lede);
+  }
+  .bone-body {
+    background: var(--bone-body);
+  }
+  .bone-quiet {
+    background: var(--bone-quiet);
+  }
+  .frame {
+    background: var(--frame);
+  }
   .ground {
     background: var(--ground);
     box-shadow: inset 0 0 0 var(--hairline-width) var(--border);
@@ -310,32 +403,80 @@ const dots = [
 
   .sample {
     overflow-wrap: anywhere;
+    color: var(--bone);
   }
-  .sample.headline {
-    font-size: var(--size-headline);
-    line-height: var(--leading-title);
+  .sample.shout {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+  }
+  .sample.display-xl {
+    font-size: var(--size-display-xl);
+    line-height: var(--leading-display-xl);
+  }
+  .sample.display-l {
+    font-size: var(--size-display-l);
+    line-height: var(--leading-display-l);
+  }
+  .sample.display-m {
+    font-size: var(--size-display-m);
+    line-height: var(--leading-display-m);
+  }
+  .sample.display-s {
+    font-size: var(--size-display-s);
+    line-height: var(--leading-display-s);
+  }
+  .sample.mono-lede {
+    font-size: var(--size-lede);
+    line-height: var(--leading-text);
+  }
+  .sample.mono-text {
+    max-width: var(--measure);
+    font-size: var(--size-text);
+    line-height: var(--leading-text);
+  }
+  .sample.mono-label {
+    font-size: var(--size-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .sample.app {
+    color: var(--text);
   }
   .sample.title {
     font-size: var(--size-title);
     line-height: var(--leading-title);
-  }
-  .sample.reading {
-    max-width: var(--measure);
-    font-size: var(--size-reading);
-    line-height: var(--leading-reading);
   }
   .sample.body {
     font-size: var(--size-body);
     line-height: var(--leading);
   }
   .sample.meta {
-    color: var(--text);
+    font-size: var(--size-meta);
+    line-height: var(--leading);
   }
   .semibold {
     font-weight: var(--weight-semibold);
   }
-  .secondary {
-    color: var(--text-secondary);
+
+  /* Marks: the box at the nav's size and at its smallest (64 px wide), the wordmark. */
+
+  .marks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-48);
+  }
+  .marks :global(.m-box) {
+    height: 96px;
+  }
+  .marks :global(.m-small) {
+    width: 64px;
+    height: auto;
+  }
+  .marks :global(.m-word) {
+    height: 72px;
   }
 
   /* Space */
@@ -374,7 +515,7 @@ const dots = [
   }
 
   .sentence {
-    font-size: var(--size-reading);
+    font-size: var(--size-text);
   }
 
   .separator {

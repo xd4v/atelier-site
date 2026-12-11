@@ -38,9 +38,10 @@ export default defineConfig({
   },
   fonts: [
     {
-      // The app's family (atelier repo, crates/app/src/theme.rs `FAMILY`), subset by
-      // scripts/subset-fonts.sh. Astro writes the @font-face rules, the preloads and a
-      // metric-matched fallback, so the swap does not shift the layout.
+      // The face that types: the app's family (atelier repo, crates/app/src/theme.rs `FAMILY`),
+      // and every word on the page that is not a headline. Subset by scripts/subset-fonts.sh. Astro
+      // writes the @font-face rules, the preloads and a metric-matched fallback, so the swap does
+      // not shift the layout.
       provider: fontProviders.local(),
       name: "JetBrains Mono",
       cssVariable: "--font-mono",
@@ -61,18 +62,18 @@ export default defineConfig({
       },
     },
     {
-      // The brand's face for the site's words (atelier repo, brand/design-system/05-type.md):
-      // Archivo from google/fonts, variable, its width fixed and its weights 400 to 700 kept, subset
-      // by scripts/subset-fonts.sh.
+      // The face that shouts (atelier repo, positioning.md §8, Type): Archivo from google/fonts at
+      // its blackest, 900, for headlines in capitals only; subset to capitals by
+      // scripts/subset-fonts.sh. Its fallback is the nearest black a Mac has.
       provider: fontProviders.local(),
       name: "Archivo",
-      cssVariable: "--font-sans",
-      fallbacks: ["Helvetica Neue", "Arial", "sans-serif"],
+      cssVariable: "--font-archivo",
+      fallbacks: ["Arial Black", "sans-serif"],
       options: {
         variants: [
           {
-            src: ["./src/assets/fonts/Archivo.woff2"],
-            weight: "400 700",
+            src: ["./src/assets/fonts/Archivo-Black.woff2"],
+            weight: 900,
             style: "normal",
           },
         ],

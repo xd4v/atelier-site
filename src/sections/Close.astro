@@ -1,12 +1,12 @@
 ---
-// 13. Close (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David, 10 December
-// 2026): the line, and the download button again, the page's only other solid blue.
+// 13. Close (`docs/positioning.md` §7): the release after the story, said at the hero's volume,
+// and the download button again, large, the page's only other solid blue.
 import Cta from "../components/Cta.astro";
 ---
 
 <section class="close">
   <div class="wrap">
-    <h2 class="rv">
+    <h2>
       Your agents work.
       <br />
       You decide.
@@ -17,13 +17,15 @@ import Cta from "../components/Cta.astro";
 
 <style>
   .close {
-    padding: clamp(120px, 15vw, 220px) 0 clamp(80px, 10vw, 140px);
+    padding: calc(var(--section-top) * 1.25) 0 var(--section-top);
   }
 
+  /* A step under the hero's, so "Your agents work." holds one line from a laptop up. */
   h2 {
     margin: 0;
     color: var(--bone);
-    font: var(--weight-display) clamp(44px, 8vw, 112px) / var(--leading-display) var(--font-text);
-    letter-spacing: -0.045em;
+    font: 900 clamp(40px, 8.2vw, 128px) / var(--leading-display-xl) var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
   }
 </style>

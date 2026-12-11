@@ -1,11 +1,11 @@
 ---
-// 2. The problem (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David, 10
-// December 2026): anxiety, the arc's first feeling. Beside the words, the page's only "before": a
-// terminal with nine tabs that say nothing of what they are for, none saying which one waits,
-// showing an agent that finished a while ago. Then the turn to relief, which was the dot's own
-// section until David merged them (11 December 2026: "working in a terminal with tabs is a pain;
-// we built a board with lights"): the same three agents on a board, drawn at the same size, each
-// with its light, the one waiting on you blue.
+// 2. The problem (`docs/positioning.md` §7): the story's first two acts, each opened as the brand
+// opens one (atelier repo, positioning.md §9: each title in display capitals, the product drawn
+// under it). Anxiety: the page's only "before", a terminal with nine tabs that say nothing of what
+// they are for, none saying which one waits, showing an agent that finished a while ago. Then
+// relief, which was the dot's own section until David merged them (11 December 2026: "working in
+// a terminal with tabs is a pain; we built a board with lights"): the same three agents on a
+// board, drawn at the same size, each with its light, the one waiting on you blue.
 import Section from "../components/Section.astro";
 import Drawn from "../components/Drawn.astro";
 import Dot from "../components/Dot.astro";
@@ -56,17 +56,15 @@ const columns: { name: string; cards: Card[] }[] = [
 ];
 ---
 
-<Section label="the problem" aside="9 tabs, 1 board" id="how">
-  <div class="split">
-    <div class="txt">
-      <h2 class="h rv">Which tab was it?</h2>
-      <p class="lede rv">
-        Working with tabs in a terminal is taxing. You can run several agents in parallel, but
-        nothing tells you which one needs you, so they sit idle more than they should.{" "}
-        <b>Terminals have no idea what they are for.</b>
-      </p>
-    </div>
-    <div class="stage rv">
+<Section label="1 / anxiety" aside="the problem · 9 tabs" id="how">
+  <h2 class="h act">Which tab was it?</h2>
+  <div class="under">
+    <p class="lede">
+      Working with tabs in a terminal is taxing. You can run several agents in parallel, but nothing
+      tells you which one needs you, so they sit idle more than they should.{" "}
+      <b>Terminals have no idea what they are for.</b>
+    </p>
+    <div class="stage">
       <Drawn class="problem-shot">
         <div class="win">
           <div class="tbar">
@@ -93,13 +91,21 @@ Done. Two files changed, nine tests pass.
 <span class="m">&gt;</span> <span class="d">_</span></pre>
         </div>
       </Drawn>
-      <p class="joke">
+      <p class="aside">
         You have nine tabs open. One of them has been asking for permission since lunch.
       </p>
     </div>
   </div>
-  <div class="split after">
-    <div class="stage rv">
+</Section>
+
+<Section label="2 / relief" aside="the dot · 1 board">
+  <h2 class="h act">Every agent. One glance.</h2>
+  <div class="under">
+    <p class="lede">
+      Every task is a card, and every agent on it has a light: lime while it works, blue when it
+      needs you, on the board and in the sidebar. <b>You see where you are needed at a glance.</b>
+    </p>
+    <div class="stage">
       <Drawn
         class="board-shot"
         label="The same agents on a board: one working, its light lime; one waiting on you, its light blue; one finished, in review."
@@ -111,7 +117,7 @@ Done. Two files changed, nine tests pass.
               <i class="tl"></i>
               <i class="tl"></i>
             </span>
-            <span>atelier</span>
+            <span>app</span>
             <span class="secondary">5 tasks</span>
           </div>
           <div class="cols">
@@ -145,36 +151,12 @@ Done. Two files changed, nine tests pass.
           </div>
         </div>
       </Drawn>
-      <p class="joke">The same agents. The one waiting on you is blue.</p>
-    </div>
-    <div class="txt">
-      <h3 class="h rv">Every agent. One glance.</h3>
-      <p class="lede rv">
-        Every task is a card, and every agent on it has a light: lime while it works, blue when it
-        needs you, on the board and in the sidebar. <b>You see where you are needed at a glance.</b>
-      </p>
+      <p class="aside">The same agents. The one waiting on you is blue.</p>
     </div>
   </div>
 </Section>
 
 <style>
-  /* The turn: the picture first, the words beside it, the opposite of the problem's. */
-  .after {
-    margin-top: clamp(64px, 8vw, 120px);
-  }
-
-  @media (min-width: 901px) {
-    .split.after {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    }
-  }
-
-  @media (max-width: 900px) {
-    .after .stage {
-      margin-top: 0;
-    }
-  }
-
   /* The board, drawn at the terminal's size: 760 by 356. */
   .stage :global(.board-shot) {
     --w: 760px;
@@ -236,7 +218,7 @@ Done. Two files changed, nine tests pass.
     color: var(--you);
   }
 
-  .after .sbar {
+  .cols + .sbar {
     padding: 8px 24px;
   }
 
@@ -273,11 +255,5 @@ Done. Two files changed, nine tests pass.
 
   .term {
     height: 276px;
-  }
-
-  .joke {
-    margin-top: 22px;
-    color: var(--text-secondary);
-    font: 14px var(--font);
   }
 </style>

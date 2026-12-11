@@ -1,19 +1,19 @@
 ---
-// 11. FAQ (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David, 10 December
-// 2026): the questions people ask, a plain list, each a <details>, so it opens without a script.
-// The answers that hang on the name (L0 call 1) are marked pending.
+// 11. FAQ (`docs/positioning.md` §7): the questions people ask, a plain list under a bone rule,
+// each a <details>, so it opens without a script, and cuts open: nothing slides. The answer that
+// hangs on the domain (L0 call 1) is marked pending.
 import Section from "../components/Section.astro";
 import { cli, install } from "../site";
 ---
 
 <Section label="faq" aside="6" id="faq">
-  <h2 class="h rv">Questions people ask.</h2>
-  <div class="faq rv">
+  <h2 class="h">Questions people ask.</h2>
+  <div class="faq">
     <details>
       <summary>How is this different from tmux or a terminal with tabs?</summary>
       <div class="a">
-        A tab doesn't know what it's for. In Atelier every terminal belongs to a task, and every
-        task knows whether its agent needs you.
+        A tab doesn't know what it's for. In oyez every terminal belongs to a task, and every task
+        knows whether its agent needs you.
       </div>
     </details>
     <details>
@@ -26,27 +26,26 @@ import { cli, install } from "../site";
     <details>
       <summary>Do I have to change how my team reviews?</summary>
       <div class="a">
-        No. Pull requests stay where your team reads them; a column's hook opens them. Atelier is
-        where you are sure of the work before the PR exists.
+        No. Pull requests stay where your team reads them; a column's hook opens them. oyez is where
+        you are sure of the work before the PR exists.
       </div>
     </details>
     <details>
       <summary>Where is my data?</summary>
       <div class="a">
         In markdown files on your disk, synced through your own git remote. No tracking, no
-        telemetry: Atelier sends nothing anywhere else.
+        telemetry: oyez sends nothing anywhere else.
       </div>
     </details>
     <details>
       <summary>Linux? Windows?</summary>
       <div class="a">Mac first. Linux later.</div>
     </details>
-    <details data-pending={cli.pending}>
-      <summary>Why a5r?</summary>
+    <details class="draft" data-draft="replaces Why a5r?" data-pending={install.pending}>
+      <summary>How do you say oyez?</summary>
       <div class="a">
-        The app is Atelier. a5r is how you type it: an a, five letters, an r. It's the address, the
-        command and the cask: <code>a5r.sh</code>, <code>{cli.name} status</code>,{" "}
-        <code>{install.command}</code>. Say it however you like; we say atelier.
+        Oh-YAY. It's the app, the command and the cask: <code>{cli.name} status</code>,{" "}
+        <code>{install.command}</code>.
       </div>
     </details>
   </div>
@@ -54,12 +53,12 @@ import { cli, install } from "../site";
 
 <style>
   .faq {
-    margin-top: clamp(40px, 5vw, 56px);
-    border-top: var(--hairline-width) solid var(--hairline);
+    margin-top: clamp(40px, 5vw, 72px);
+    border-top: var(--rule) solid var(--bone);
   }
 
   details {
-    border-bottom: var(--hairline-width) solid var(--hairline);
+    border-bottom: var(--hairline-width) solid var(--frame);
   }
 
   summary {
@@ -67,8 +66,8 @@ import { cli, install } from "../site";
     align-items: center;
     gap: 20px;
     padding: 22px 0;
-    color: var(--text);
-    font-size: 19px;
+    color: var(--bone);
+    font: var(--size-lede) / var(--leading-text) var(--font);
     list-style: none;
     cursor: pointer;
   }
@@ -77,35 +76,26 @@ import { cli, install } from "../site";
     display: none;
   }
 
-  /* A plus, drawn with two hairlines, that turns into a cross when open. */
+  /* A plus, two strokes of bone; open, the upright goes and it is a minus. */
   summary::after {
     flex: none;
-    width: 11px;
-    height: 11px;
+    width: 13px;
+    height: 13px;
     margin-left: auto;
     background:
-      linear-gradient(var(--text-secondary), var(--text-secondary)) center / 11px 1px no-repeat,
-      linear-gradient(var(--text-secondary), var(--text-secondary)) center / 1px 11px no-repeat;
+      linear-gradient(var(--bone), var(--bone)) center / 13px 2px no-repeat,
+      linear-gradient(var(--bone), var(--bone)) center / 2px 13px no-repeat;
     content: "";
-    transition: transform 0.2s;
   }
 
   details[open] summary::after {
-    transform: rotate(45deg);
-  }
-
-  summary:hover {
-    color: var(--bone);
+    background: linear-gradient(var(--bone), var(--bone)) center / 13px 2px no-repeat;
   }
 
   .a {
     max-width: 64ch;
     padding: 0 0 24px;
-    color: var(--text-secondary);
-  }
-
-  .a code {
-    color: var(--text);
-    font-size: 0.86em;
+    color: var(--bone-body);
+    font: var(--size-text) / var(--leading-text) var(--font);
   }
 </style>

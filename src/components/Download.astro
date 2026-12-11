@@ -1,20 +1,25 @@
 ---
-// The download button: the page's one solid blue (decisions.md §16, crates/app/src/form.rs
-// `solid_button`), drawn as the mockup draws it (atelier-landing, David, 10 December 2026). Used
-// twice, in the hero and at the close, nowhere else; no other part of the page fills anything
-// blue. Its words and target are in src/site.ts.
+// The download button: the page's one solid blue, the only filled shape outside besides the box
+// (atelier repo, positioning.md §8, Volume: one filled shape), and the same button the app draws
+// (decisions.md §16, crates/app/src/form.rs `solid_button`): night type on blue, square, as the
+// boards draw it (brand/oyez/creative-work, B2-Applied). Used twice, in the hero's nav and at the
+// close, nowhere else. Its words and target are in src/site.ts.
 import { download } from "../site";
+
+interface Props {
+  /** The close's: larger, where it is the last thing on the page to do. */
+  large?: boolean;
+}
+
+const { large = false } = Astro.props;
 ---
 
 <a
-  class="download"
+  class:list={["download", { large }]}
   href={download.href}
   aria-disabled={download.href ? undefined : "true"}
   data-pending={download.pending}
 >
-  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-    <path d="M11.2 8.5c0-1.6 1.3-2.3 1.3-2.4-.7-1-1.8-1.2-2.2-1.2-.9-.1-1.8.6-2.3.6-.5 0-1.2-.5-2-.5-1 0-2 .6-2.5 1.5-1.1 1.9-.3 4.6.8 6.1.5.7 1.1 1.6 1.9 1.5.8 0 1-.5 2-.5s1.2.5 2 .5c.8 0 1.3-.8 1.8-1.5.6-.8.8-1.6.8-1.7 0 0-1.6-.6-1.6-2.4zM9.8 3.8c.4-.5.7-1.2.6-1.9-.6 0-1.3.4-1.8.9-.4.4-.7 1.1-.6 1.8.7.1 1.4-.3 1.8-.8z"></path>
-  </svg>
   {download.label}
 </a>
 
@@ -22,23 +27,22 @@ import { download } from "../site";
   .download {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    min-height: 48px;
-    padding: 0 22px;
-    border-radius: 999px;
+    min-height: 40px;
+    padding: 0 18px;
     background: var(--you);
     color: var(--on-you);
-    font: 600 16px var(--font-text);
+    font: var(--weight-semibold) var(--size-label) var(--font);
     text-decoration: none;
-    transition: filter 0.15s;
+    white-space: nowrap;
+  }
+
+  .download.large {
+    min-height: 56px;
+    padding: 0 28px;
+    font-size: var(--size-lede);
   }
 
   .download[href]:hover {
-    filter: brightness(1.08);
-  }
-
-  svg {
-    width: 15px;
-    height: 15px;
+    background: var(--you-hover);
   }
 </style>

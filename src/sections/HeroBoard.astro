@@ -11,8 +11,8 @@ const state = first();
 ---
 
 <Drawn
-  class="hero-shot rv"
-  label="The Atelier board. Three agents work, their dots breathing lime. One turns blue: it needs permission. A macOS banner appears, the status bar reads 2 agents working, 1 waiting on you, and one key takes you there."
+  class="hero-shot"
+  label="A board in oyez. Three agents work, their dots breathing lime. One turns blue: it needs permission. A macOS banner appears, the status bar reads 2 agents working, 1 waiting on you, and one key takes you there."
 >
   <div class="win hero-board">
     <div class="tbar">
@@ -42,7 +42,7 @@ const state = first();
       >
         <path d="M8 3v10M3 8h10"></path>
       </svg>
-      <span>atelier</span>
+      <span>app</span>
       <span class="count">47 tasks</span>
     </div>
     <div class="body">
@@ -63,7 +63,7 @@ const state = first();
         </div>
         <nav>
           <span class="b on">
-            atelier
+            app
             <span class="ds" id="sdots" set:html={sidebar(state)} />
           </span>
           <span class="b">website</span>
@@ -82,23 +82,16 @@ const state = first();
       </div>
     </div>
     <div class="banner" id="banner" aria-hidden="true">
-      <svg class="ai" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#141518"></rect>
-        <rect x=".5" y=".5" width="63" height="63" rx="13.5" fill="none" stroke="#2C2D33"></rect>
-        <g fill="#2C2D33">
-          <circle cx="40" cy="17" r="6.5"></circle>
-          <circle cx="24" cy="32" r="6.5"></circle>
-          <circle cx="40" cy="32" r="6.5"></circle>
-          <circle cx="24" cy="47" r="6.5"></circle>
-          <circle cx="40" cy="47" r="6.5"></circle>
-        </g>
-        <circle cx="24" cy="17" r="6.5" fill="#ECE8DF"></circle>
+      <svg class="ai" viewBox="100 100 824 824" aria-hidden="true">
+        <rect x="100" y="100" width="824" height="824" rx="185" fill="#ECE8DF"></rect>
+        <circle cx="440" cy="512" r="195" fill="none" stroke="#0E0F13" stroke-width="110"></circle>
+        <circle cx="788" cy="700" r="62" fill="#0E0F13"></circle>
       </svg>
       <div class="h">
         <b>Claude Code needs permission</b>
         <span>now</span>
       </div>
-      <div class="s">atelier · drag-cards</div>
+      <div class="s">app · drag-cards</div>
       <div class="x">Allow Bash: cargo test board::drag?</div>
     </div>
   </div>

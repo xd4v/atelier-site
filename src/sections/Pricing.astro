@@ -1,8 +1,8 @@
 ---
-// 10. Pricing (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David, 10
-// December 2026): free for individuals, and no other plan (David, 11 December 2026: nothing is
+// 10. Pricing (`docs/positioning.md` §7): free for individuals, and no other plan (David, 11 December 2026: nothing is
 // said of teams until there is something to say). decisions.md §15 is a direction, not a promise,
-// so the words are pending until L0 call 3 makes them one.
+// so the words are pending until L0 call 3 makes them one. The one plan is set as a price tag: no
+// card, nothing filled, the price said out loud and what it gives beside it.
 import Section from "../components/Section.astro";
 import { pricing } from "../site";
 
@@ -14,15 +14,17 @@ const gives = [
 ---
 
 <Section label="pricing" aside="no account" id="pricing">
-  <h2 class="h rv">Free for individuals.</h2>
-  <p class="lede rv" data-pending={pricing.pending}>
-    Atelier is free for individuals: every feature, with your own git remote for sync.{" "}
+  <h2 class="h">Free for individuals.</h2>
+  <p class="lede" data-pending={pricing.pending}>
+    oyez is free for individuals: every feature, with your own git remote for sync.{" "}
     <b>No account, no credit card.</b>
   </p>
-  <div class="price rv" data-pending={pricing.pending}>
+  <div class="price" data-pending={pricing.pending}>
     <div>
       <h3>individuals</h3>
-      <div class="p">Free</div>
+      <div class="p">Free.</div>
+    </div>
+    <div>
       <ul>
         {gives.map((line) => (
           <li>{line}</li>
@@ -35,39 +37,44 @@ const gives = [
 <style>
   .price {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: clamp(40px, 5vw, 56px);
-  }
-
-  .price > div {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-height: 240px;
-    padding: 28px;
-    border: var(--hairline-width) solid var(--hairline-strong);
-    border-radius: 12px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: var(--col-gap) clamp(32px, 5vw, 96px);
+    margin-top: clamp(40px, 5vw, 72px);
+    padding-top: 20px;
+    border-top: var(--rule) solid var(--bone);
   }
 
   h3 {
     margin: 0;
-    color: var(--text);
-    font: 500 14px var(--font);
+    color: var(--bone);
+    font: var(--size-label) var(--font);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
   }
 
   .p {
+    margin-top: var(--stack);
     color: var(--bone);
-    font: 500 52px/1 var(--font-text);
-    letter-spacing: -0.04em;
+    font: 900 var(--size-display-xl) / var(--leading-display-xl) var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
   }
 
   ul {
-    margin: auto 0 0;
+    margin: 0;
     padding: 0;
-    color: var(--text-secondary);
-    font: 13px/1.9 var(--font);
     list-style: none;
+  }
+
+  li {
+    padding: 14px 0;
+    border-bottom: var(--hairline-width) solid var(--frame);
+    color: var(--bone);
+    font: var(--size-lede) / var(--leading-text) var(--font);
+  }
+
+  li:first-child {
+    padding-top: 0;
   }
 
   @media (max-width: 760px) {

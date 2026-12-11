@@ -1,6 +1,6 @@
 # atelier-site
 
-The landing page for Atelier: one static page, Astro and plain CSS, a few small scripts where the
+The landing page for oyez: one static page, Astro and plain CSS, a few small scripts where the
 page moves, and Vercel Web Analytics on production.
 
 ```sh

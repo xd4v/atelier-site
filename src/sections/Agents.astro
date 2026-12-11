@@ -1,7 +1,7 @@
 ---
-// 7. Your agents, Foundation B (`docs/positioning.md` §7), as the mockup draws it (atelier-landing,
-// David, 10 December 2026): confidence. The agents that connect in one click, named in type, no
-// logos (L0 call 6); then the one line any other agent reports with, each beside what it lights.
+// 7. Your agents, Foundation B (`docs/positioning.md` §7): confidence. The agents that connect in
+// one click, named in display capitals across the width, no logos (L0 call 6); then the one line
+// any other agent reports with, each beside what it lights, in the product's type.
 import Section from "../components/Section.astro";
 import Dot from "../components/Dot.astro";
 import { cli } from "../site";
@@ -15,12 +15,12 @@ const reports: { state: "working" | "waiting" | "done"; lights: string }[] = [
 ---
 
 <Section label="your agents" aside="no model of its own">
-  <h2 class="h rv">Bring your own agent.</h2>
-  <p class="lede rv">
+  <h2 class="h">Bring your own agent.</h2>
+  <p class="lede">
     Claude Code, Codex and pi connect in one click. Any other CLI agent reports with one line.{" "}
     <b>Your agents, your subscriptions, your choice.</b> Switch tomorrow; the board does not care.
   </p>
-  <div class="agents rv">
+  <div class="agents">
     {connected.map((name) => (
       <div>
         <b>{name}</b>
@@ -32,7 +32,7 @@ const reports: { state: "working" | "waiting" | "done"; lights: string }[] = [
       <span>one line, below</span>
     </div>
   </div>
-  <div class="hook rv" data-pending={cli.pending}>
+  <div class="hook" data-pending={cli.pending}>
     <span class="m"># in your agent's hooks</span>
     <span class="say" aria-hidden="true"></span>
     {reports.map(({ state, lights }) => (
@@ -52,32 +52,32 @@ const reports: { state: "working" | "waiting" | "done"; lights: string }[] = [
 <style>
   .agents {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    margin-top: clamp(40px, 5vw, 64px);
-    border-top: var(--hairline-width) solid var(--hairline);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: clamp(40px, 5vw, 72px);
+    border-top: var(--rule) solid var(--bone);
   }
 
   .agents div {
-    padding: 26px 20px 26px 0;
-    border-bottom: var(--hairline-width) solid var(--hairline);
+    padding: 24px 20px 28px 0;
   }
 
   .agents b {
     display: block;
     color: var(--bone);
-    font: 500 clamp(24px, 2.6vw, 34px) / 1.1 var(--font-text);
-    letter-spacing: -0.02em;
+    font: 900 var(--size-display-m) / var(--leading-display-m) var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
   }
 
   .agents b.any {
-    color: var(--text-secondary);
+    color: var(--bone-quiet);
   }
 
   .agents span {
     display: block;
-    margin-top: 10px;
-    color: var(--text-secondary);
-    font: 12px var(--font);
+    margin-top: var(--stack);
+    color: var(--bone-quiet);
+    font: var(--size-label) var(--font);
   }
 
   @media (max-width: 760px) {
@@ -94,7 +94,7 @@ const reports: { state: "working" | "waiting" | "done"; lights: string }[] = [
     margin-top: 16px;
     padding: 18px 20px;
     border: var(--hairline-width) solid var(--hairline-strong);
-    border-radius: 12px;
+    border-radius: var(--radius);
     color: var(--text);
     font: 13px/1.8 var(--font);
   }

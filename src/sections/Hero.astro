@@ -1,59 +1,106 @@
 ---
-// 1. Hero (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David, 10 December
-// 2026): the headline, the sub, the one blue button and the install command beside it, the fine
-// line under them, then the board, live. The arc's first feeling, anxiety, is the reader's own;
-// the hero promises the relief.
-import Cta from "../components/Cta.astro";
+// 1. Hero (`docs/positioning.md` §7), as the brand draws it (atelier repo, creative-work,
+// B2-Applied): the headline, the loudest thing on the page, across the whole width; under it the
+// sub, with the install command and a quiet line beside it; then the product, right under the
+// headline, live. The one solid blue is the nav's button (Top.astro), which is part of the hero.
+// The arc's first feeling, anxiety, is the reader's own; the hero promises the relief.
+import Top from "../components/Top.astro";
+import Install from "../components/Install.astro";
 import HeroBoard from "./HeroBoard.astro";
 import { fine } from "../site";
 ---
 
 <section class="hero" id="download">
+  <Top />
   <div class="wrap">
-    <h1 class="rv">Never leave an agent waiting.</h1>
-    <p class="sub rv">
-      Atelier is a native Mac workspace for running coding agents in parallel. Every task gets its
-      own terminals, branch and markdown file, and{" "}
-      <b>one dot, everywhere, tells you which agent is working and which is waiting on you.</b>
-    </p>
-    <Cta />
-    <p class="fine rv">
-      <span data-pending={fine.pending}>{fine.price}</span> · {fine.agents}
-    </p>
-    <HeroBoard />
+    <h1>
+      Never leave
+      <br />
+      an agent
+      <br />
+      waiting.
+    </h1>
+    <div class="row">
+      <p class="sub">
+        oyez is a native Mac workspace for running coding agents in parallel. Every task gets its
+        own terminals, branch and markdown file, and{" "}
+        <b>one dot, everywhere, tells you which agent is working and which is waiting on you.</b>
+      </p>
+      <div class="get">
+        <Install />
+        <p class="fine">
+          macOS · <span data-pending={fine.pending}>{fine.price}</span>
+        </p>
+        <p class="fine agents">{fine.agents}</p>
+      </div>
+    </div>
+    <div class="stage">
+      <HeroBoard />
+    </div>
   </div>
 </section>
 
 <style>
   .hero {
-    padding: clamp(56px, 9vw, 124px) 0 clamp(40px, 5vw, 64px);
+    padding-bottom: clamp(16px, 2vw, 32px);
   }
 
   h1 {
-    max-width: 11ch;
-    margin: 0;
+    margin: clamp(24px, 4vw, 56px) 0 0;
     color: var(--bone);
-    font: var(--weight-display) var(--size-display) / var(--leading-display) var(--font-text);
+    font: 900 var(--size-display-xl) / var(--leading-display-xl) var(--font-display);
     letter-spacing: var(--tracking-display);
-    text-wrap: balance;
+    text-transform: uppercase;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 64px;
+    margin-top: clamp(28px, 3.4vw, 48px);
   }
 
   .sub {
-    max-width: 54ch;
-    margin: 30px 0 0;
-    color: var(--text-secondary);
-    font-size: var(--size-sub);
-    line-height: 1.55;
+    max-width: 58ch;
+    margin: 0;
+    color: var(--bone-body);
+    font: clamp(15px, 1.25vw, 18px) / var(--leading-text) var(--font);
   }
 
   .sub b {
-    color: var(--text);
-    font-weight: 400;
+    color: var(--bone);
+    font-weight: var(--weight-regular);
+  }
+
+  .get {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
   }
 
   .fine {
-    margin: 14px 0 0;
-    color: var(--text-fine);
-    font: 12px var(--font);
+    margin: 0;
+    color: var(--bone-quiet);
+    font: var(--size-meta) / 1.5 var(--font);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .fine.agents {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  @media (max-width: 960px) {
+    .get {
+      align-items: flex-start;
+    }
+  }
+
+  .stage {
+    margin-top: clamp(28px, 3.4vw, 48px);
   }
 </style>
