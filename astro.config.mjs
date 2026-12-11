@@ -62,8 +62,27 @@ export default defineConfig({
       },
     },
     {
-      // The face that shouts (oyez repo, positioning.md §8, Type): Archivo from google/fonts at
-      // its blackest, 900, for headlines in capitals and a statement in sentence case; subset to
+      // The face that shouts: Oyez Display, the brand's own (oyez repo, brand/oyez/font: Archivo
+      // made monoline with the wordmark's O Y E Z and round dots, under the OFL), for every
+      // headline, column title and number. Capitals, digits and punctuation only: copied as built
+      // there, OyezDisplay.woff2, its OFL beside it. Its fallback is the nearest black a Mac has.
+      provider: fontProviders.local(),
+      name: "Oyez Display",
+      cssVariable: "--font-oyez",
+      fallbacks: ["Arial Black", "sans-serif"],
+      options: {
+        variants: [
+          {
+            src: ["./src/assets/fonts/OyezDisplay.woff2"],
+            weight: 900,
+            style: "normal",
+          },
+        ],
+      },
+    },
+    {
+      // A statement in sentence case (`.statement`), the one place the page shouts in lowercase,
+      // which Oyez Display does not draw: Archivo from google/fonts at its blackest, 900, subset to
       // Latin by scripts/subset-fonts.sh. Its fallback is the nearest black a Mac has.
       provider: fontProviders.local(),
       name: "Archivo",

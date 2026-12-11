@@ -37,11 +37,13 @@ repo: its `volume.md` ("Building the website (loud)"), its boards and the HTML t
 when it lands. David's mockup, [`docs/mockups/oyez-landing.html`](docs/mockups/oyez-landing.html),
 is the look it replaced; its drawings of the product still hold.
 
-- **Two faces.** Archivo at its blackest (900), in capitals, tracking -4.5%, for anything said
-  out loud: a headline, a column's title, a number. JetBrains Mono for every other word, the body
-  included. Headlines end with a full stop. No other weight of Archivo. Its one exception, sparing
-  (David, 11 December 2026: "just one maybe two use, to make it pop"): a statement in sentence case
-  under a section's words (`.statement`), two on the page at most.
+- **Two faces.** Oyez Display (`--font-display`: the brand's own, Archivo made monoline with the
+  wordmark's O Y E Z and round dots, built in the oyez repo's `brand/oyez/font`), in capitals,
+  tracking -4.5%, for anything said out loud: a headline, a column's title, a number. JetBrains Mono
+  for every other word, the body included. Headlines end with a full stop. Its one exception,
+  sparing (David, 11 December 2026: "just one maybe two use, to make it pop"): a statement in
+  sentence case under a section's words (`.statement`), two on the page at most, in Archivo 900
+  (`--font-statement`), since Oyez Display has no lowercase.
 - **The name** is `oyez`, lowercase, wherever it is a word, at the start of a sentence too.
   `OYEZ.` only as the box and the wordmark (`Mark.astro`), drawn from the masters' outlines,
   never typed.
@@ -77,8 +79,9 @@ The site sells a fast native app; it must be fast itself.
   comment, and the commit says it too. The page reads complete without it, and it never shifts
   the layout: what scripts change is drawn first on the server, and moves are transforms.
 - **No UI framework, no CSS framework.** Astro components and plain CSS with custom properties.
-- **Fonts are self-hosted** (`src/assets/fonts`, subset by `scripts/subset-fonts.sh` from the
-  app's own files and google/fonts' Archivo, its black weight only), never from a font CDN. No
+- **Fonts are self-hosted** (`src/assets/fonts`: Oyez Display copied as the oyez repo builds it,
+  and the rest subset by `scripts/subset-fonts.sh` from the app's own files and google/fonts'
+  Archivo, its black weight only), never from a font CDN. No
   third-party scripts. The one measure is Vercel Web Analytics (David, 10 December 2026): cookieless, served from the site's own domain, on
   production only. Nothing else counts visitors.
 - **The Content-Security-Policy stays self only.** Astro writes it into each page
