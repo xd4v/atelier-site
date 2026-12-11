@@ -60,11 +60,13 @@ const columns: { name: string; cards: Card[] }[] = [
 <Section label="the problem" aside="9 tabs, 1 board" id="how">
   <div class="split">
     <div class="txt">
-      <h2 class="h rv">Agents got fast. Your attention didn't.</h2>
-      <p class="lede rv">
-        You started three agents on three tasks. One is done. One has been asking permission to run{" "}
-        <code>cargo test</code> for twelve minutes. You will find out which when you click through
-        every tab. <b>Terminals have no idea what they are for.</b>
+      <h2 class="h rv draft" data-draft="your headline">
+        The old terminal wasn't built for AI.
+      </h2>
+      <p class="lede rv draft" data-draft="your point, in our words">
+        Working with tabs in a terminal is taxing. You can run several agents in parallel, but
+        nothing tells you which one needs you, so they sit idle more than they should.{" "}
+        <b>Terminals have no idea what they are for.</b>
       </p>
     </div>
     <div class="stage rv">
@@ -106,7 +108,7 @@ Done. Two files changed, nine tests pass.
     <div class="stage rv">
       <Drawn
         class="board-shot"
-        label="The same three agents on a board: one working, its light lime; one waiting on you, its light blue; one finished, in review."
+        label="The same agents on a board: one working, its light lime; one waiting on you, its light blue; one finished, in review."
       >
         <div class="win">
           <div class="tbar">
@@ -149,14 +151,13 @@ Done. Two files changed, nine tests pass.
           </div>
         </div>
       </Drawn>
-      <p class="joke">The same three agents. The one waiting on you is blue.</p>
+      <p class="joke">The same agents. The one waiting on you is blue.</p>
     </div>
     <div class="txt">
       <h3 class="h rv">One board. A light on every agent.</h3>
       <p class="lede rv">
         Every task is a card, and every agent on it has a light: lime while it works, blue when it
-        needs you. The same light on the sidebar, its tab and the status bar, and a banner when you
-        are away. <b>You see where you are needed at a glance.</b>
+        needs you, on the board and in the sidebar. <b>You see where you are needed at a glance.</b>
       </p>
     </div>
   </div>
