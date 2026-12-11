@@ -15,7 +15,7 @@ Hosted on Vercel, from `main` only: `main` is production, task branches do not d
 `vercel.json`; the Content-Security-Policy is a `<meta>` Astro writes into each page
 (`security.csp` in `astro.config.mjs`).
 
-What the page says is [`docs/positioning.md`](docs/positioning.md); how to work here is
-[`CLAUDE.md`](CLAUDE.md). The fonts are JetBrains Mono (SIL Open Font License,
+What the page says is [`docs/positioning.md`](docs/positioning.md), under the atelier repo's
+`positioning.md`; how to work here is [`CLAUDE.md`](CLAUDE.md). The fonts are JetBrains Mono (SIL Open Font License,
 `src/assets/fonts/OFL.txt`), subset from the app's own files, and Archivo (SIL Open Font License,
 `src/assets/fonts/OFL-Archivo.txt`), from google/fonts, both by `scripts/subset-fonts.sh`.

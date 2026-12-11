@@ -1,33 +1,30 @@
 # atelier-site: project rules
 
 The landing page for Atelier, a fast, native Mac workspace for developers running coding agents.
-One static page, built with Astro. The page's spec is [`docs/positioning.md`](docs/positioning.md)
-(what it says, in what order, in what voice) and [`docs/brand-brief.md`](docs/brand-brief.md).
-The product's spec lives in the atelier repo (`github.com/xd4v/atelier`): its `decisions.md` is
-what `§` numbers in the docs refer to, and its `crates/app/src/theme.rs` is where every colour,
-size and spacing on this page comes from.
+One static page, built with Astro.
+
+**Read first:** `positioning.md` at the root of the atelier repo (`github.com/xd4v/atelier`, on
+`main`; on this Mac, `~/atelier/positioning.md`). It is the one place for what Atelier is, who it
+is for, the pillars, the voice and its words, the brand, and the lines the product left behind
+(its Retired section). This repo's [`docs/positioning.md`](docs/positioning.md) is only the
+page's own copy, section by section, and follows it. The product's spec is the atelier repo's
+`decisions.md` (what `§` numbers in the docs refer to), and its `crates/app/src/theme.rs` is where
+every colour, size and spacing on this page comes from.
 
 ## The page tells the truth about the app
 
-Every claim on the page is true of the app as `decisions.md` on the atelier repo's `main` says.
-Check a claim there before writing it; when a line is no longer true, change
-`docs/positioning.md` and the page in the same commit. Items marked **confirm** in the doc are
+Every claim on the page is true of the app as `decisions.md` on the atelier repo's `main` says,
+and said as its `positioning.md` says it. Check a claim there before writing it; never write a
+line its Retired section lists. When a line is no longer true, change `docs/positioning.md` and
+the page in the same commit. What the product says changes in the atelier repo's
+`positioning.md` first (a decision there changes it in the same commit); then a task on the
+`landing-page` board brings the page along. Items marked **confirm** in the doc are
 David's calls (`landing-page` board, L0); until made, the page marks them pending.
 
-## Voice and words (`docs/positioning.md` §6)
+## Voice and words
 
-Rams with a pulse: concrete over clever, numbers over adjectives, short sentences. Humour is dry,
-aimed at the situation, one line per section at most. Say what it does not do. Possessive, not
-grand: "your board", "your agents". Sentence case for headings; `atelier` and `atl` lowercase
-where the product is.
-
-| Use                             | Never                                           |
-| ------------------------------- | ----------------------------------------------- |
-| task, board, space, pane, agent | workflow, swarm, fleet, teammate, copilot       |
-| working, waiting on you, done   | autonomous, agentic, orchestrate                |
-| sign off, move it on            | ship 10x faster, supercharge, unleash, seamless |
-| plain files, your git           | AI-powered, next-generation, revolutionary      |
-| native, fast, measured numbers  | blazing, lightning, magical                     |
+The atelier repo's `positioning.md` §7 (the rules, the words to use and never, the lines we use)
+and §11 (the lines retired). Not copied here, so it cannot go stale: read it there.
 
 ## Design: the page looks like the app
 
