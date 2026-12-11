@@ -1,10 +1,24 @@
 ---
 // The page, top to bottom (`docs/positioning.md` §7; the atelier-landing mockup, David, 10 December
-// 2026): each section is its own file in src/sections.
+// 2026): each section is its own file in src/sections, in the arc's order: anxiety (the problem),
+// relief (the dot, the space), confidence (the sign-off, plain files, your agents, speed), pride
+// (what you shipped).
 import Layout from "../layouts/Layout.astro";
 import Top from "../components/Top.astro";
+import Footer from "../components/Footer.astro";
 import Hero from "../sections/Hero.astro";
 import Problem from "../sections/Problem.astro";
+import TheDot from "../sections/TheDot.astro";
+import Space from "../sections/Space.astro";
+import SignOff from "../sections/SignOff.astro";
+import Files from "../sections/Files.astro";
+import Agents from "../sections/Agents.astro";
+import Speed from "../sections/Speed.astro";
+import Not from "../sections/Not.astro";
+import Pricing from "../sections/Pricing.astro";
+import Faq from "../sections/Faq.astro";
+import Shipped from "../sections/Shipped.astro";
+import Close from "../sections/Close.astro";
 ---
 
 <Layout
@@ -15,5 +29,17 @@ import Problem from "../sections/Problem.astro";
   <main>
     <Hero />
     <Problem />
+    <TheDot />
+    <Space />
+    <SignOff />
+    <Files />
+    <Agents />
+    <Speed />
+    <Not />
+    <Pricing />
+    <Faq />
+    <Shipped />
+    <Close />
   </main>
+  <Footer />
 </Layout>

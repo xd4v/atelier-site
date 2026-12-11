@@ -11,13 +11,15 @@ interface Props {
   state: State;
   /** What the dot says, for a screen reader; none when words beside it already say it. */
   label?: string;
+  /** A class of the page's for this one: `big`, drawn larger to be read on its own. */
+  class?: string;
 }
 
-const { state, label } = Astro.props;
+const { state, label, class: className } = Astro.props;
 ---
 
 <span
-  class:list={["dot", state]}
+  class:list={["dot", state, className]}
   role={label ? "img" : undefined}
   aria-label={label}
   aria-hidden={label ? undefined : "true"}

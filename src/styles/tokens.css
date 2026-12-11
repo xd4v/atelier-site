@@ -37,6 +37,10 @@
   --flash: #1a1c26; /* a card that just changed, a moment */
   --key-pressed: #22242c; /* a key chip as it is pressed */
   --key-pressed-border: #3a3d48;
+  --pit: #2c2d33; /* the Cell's unraised dots (brand/logo): the braille in the footer */
+  --diff-added: #17181e; /* a line added, in a diff drawn in the page's type */
+  --avatar: #23252c; /* who signed a task off, on the done timeline: you */
+  --avatar-other: #2b2730; /* and someone else */
   --top-ground: rgb(14 15 19 / 82%); /* the sticky top bar: the ground, under a blur */
   --banner-ground: rgb(40 41 48 / 86%); /* a macOS banner, as macOS draws it */
   --banner-border: rgb(255 255 255 / 8%);

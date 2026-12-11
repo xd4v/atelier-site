@@ -1,0 +1,29 @@
+---
+// 13. Close (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David, 10 December
+// 2026): the line, and the download button again, the page's only other solid blue.
+import Cta from "../components/Cta.astro";
+---
+
+<section class="close">
+  <div class="wrap">
+    <h2 class="rv">
+      Your agents work.
+      <br />
+      You sign off.
+    </h2>
+    <Cta />
+  </div>
+</section>
+
+<style>
+  .close {
+    padding: clamp(120px, 15vw, 220px) 0 clamp(80px, 10vw, 140px);
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--bone);
+    font: var(--weight-display) clamp(44px, 8vw, 112px) / var(--leading-display) var(--font-text);
+    letter-spacing: -0.045em;
+  }
+</style>

@@ -269,79 +269,122 @@ Answer the one that needs you." / "Agents do the work. You sign off."
 ### 3. The dot (Pillar 1)
 
 - **Heading:** One dot. Everywhere.
+- **Label:** the dot · 6 px, five meanings
 - **Body:** Lime while an agent works. Blue when it is waiting on you. On the sidebar, the board,
-  the tab and the status bar, so you always know where you are needed. ⇧⌘U takes you there.
-- **Visual:** the five states (`atelier-task-states`), then a macOS banner: `Claude Code needs
-permission · Allow cargo test board::drag?`.
+  the tab and the status bar, so you always know where you are needed. **⇧⌘U takes you there.**
+- **Visual:** the five states (`atelier-task-states`), each its dot drawn large and a line:
+  idle (Nothing running. Waiting for you to start it.), working (An agent is on it. It breathes so
+  you can leave it alone.), waiting on you (A permission, a question, a finished turn. The only
+  one that asks for you.), check failed (Your board's check stopped the move. It shows you why.),
+  done (Signed off. It goes quiet.). Under them, the four places it shows, each drawn at the app's
+  size: the sidebar, the board (`drag-cards · needs permission`), a tab, even in the background,
+  and the status bar, on every screen (`2 working · 1 waiting on you`).
+- **Under it:** Away from the window, a macOS banner only when something waits on you. Never for
+  working. The Dock badge counts what waits.
 
 ### 4. The space (Pillar 2)
 
 - **Heading:** Every task gets its own desk.
+- **Label:** the space · task/drag-cards
 - **Body:** Open a task and its space opens: terminals in its own worktree, its markdown file
   beside them, the worktree set up as your repo needs. Type `claude`, `codex` or `pi` as you
-  always do. Close the app and everything comes back, agents included.
-- **Visual:** `atelier-space`: two agents, a shell, the task file.
+  always do. **Close the app and everything comes back, agents included.**
+- **Visual:** a task's space, drawn: an agent working and one asking permission to run
+  `cargo test` at the left, the task file and a source file at the right, the status bar under
+  them (`1 agent working · 1 waiting on you`).
+- **Under it**, three notes:
+  - **Long commands get their own pane.** A command that runs past 10 seconds pops out with a
+    timer, and reads `quiet 1m` when it stops printing. Slow keeps printing. Stuck goes quiet.
+  - **A worktree per task.** Each repo a task touches gets `task/<id>`, set up by your
+    `repos.yml` before your shell starts: dependencies installed, `.env` linked.
+  - **Nothing is lost.** Layout, folders, each agent's session and what each shell showed come
+    back. `⇧⌘F` searches what any task's terminals printed, closed ones included.
 
 ### 5. The sign-off (Pillar 3)
 
 - **Heading:** Be sure before the PR.
+- **Label:** the sign-off · review → done
 - **Body:** Your agent moves its task to review on its own and writes what it did in the task
-  file. The diff shows what changed since you last looked, so each round reads on its own; select
-  lines, press ⌘L, and your note goes to the agent. When it is right, the task moves on, and your
-  board's checks run first: tests, push, the pull request. A failing check stops the move and
-  shows you why. No ritual to learn: your board says what moving on means.
-- **Visual:** `atelier-check-failed` cropped to the moment of trust (`Not moved to done: cargo
-test failed · still in review`, `send to Claude Code ⌘L`), then the checks line passing
-  `✓ cargo test · 41 passed  ✓ git push  ✓ gh pr create`. `atelier-review` (the diff) takes
-  the lead once it is where David reviews (Pillar 3's **confirm**); it also shows a layout a
-  board chose in `board.yml`, not the default.
+  file. When it is right, the task moves on, and **your board's checks run first**: tests, push,
+  the pull request. A failing check stops the move and shows you why.
+
+  The diff shows what changed since you last looked, so each round reads on its own. Select
+  lines, press `⌘L`, and your note goes to the agent. No ritual to learn: your board says what
+  moving on means.
+
+- **Visual:** the checks lead (Pillar 3's **confirm**), drawn: `on move to done · from board.yml`,
+  `cargo test` failed (`exit 101 · 6.2s`), `git push` and `gh pr create` not run, the test's
+  output, then `Not moved to done: cargo test failed · still in review · send to Claude Code ⌘L`;
+  under it, one round later, `✓ cargo test · 41 passed  ✓ git push  ✓ gh pr create`.
+  `atelier-review` (the diff) takes the lead once it is where David reviews.
+- **Under it:** GitHub stays where your team reviews. Atelier is where you decide the work is
+  ready to go there.
 
 ### 6. Plain files (Foundation A)
 
 - **Heading:** Your board is a folder. Your workflow is a file.
+- **Label:** plain files · ~/vault/atelier
 - **Body:** Every task is a markdown file in git. Atelier changes a status by rewriting one line,
   commits on its own and syncs in the background. Read your tasks on GitHub, edit them in vim.
-  Nothing lives in our database, because there isn't one. What happens when a task moves is one
-  line of YAML: run the tests, push, open the PR, deploy, tell your chat. What a task asks of its
-  agent is your template. Every command asks before it first runs.
-- **Visual:** a task file next to its card, and a one-line `git diff`: `-status: review`
-  `+status: done`. Beside it, the `board.yml` that ran on that move:
-  `done: ["cargo test", "git push -u origin HEAD", "gh pr create --fill"]`.
+  **Nothing lives in our database, because there isn't one.**
+- **Visual:** three files in the page's type: the task file `drag-cards.md`; the one-line
+  `git diff` (`-status: review` `+status: done`, committed by Atelier, 17:52); the `board.yml`
+  that ran on that move (`done:` `cargo test`, `git push -u origin HEAD`, `gh pr create --fill`;
+  every command asks before it first runs).
+- **Under it:** Beside the board: `template.md`, what a new task looks like and what it asks of
+  its agent, and `repos.yml`, how a fresh worktree gets ready. If Atelier disappeared tomorrow,
+  you would still have every task.
 
 ### 7. Your agents (Foundation B)
 
 - **Heading:** Bring your own agent.
+- **Label:** your agents · no model of its own
 - **Body:** Claude Code, Codex and pi connect in one click. Any other CLI agent reports with one
-  line. Atelier has no model and no AI of its own: your agents, your subscriptions, your choice.
-- **Visual:** the agent names in type, no logos (**confirm** logo use), and the line
-  `atl status waiting`.
+  line. **Your agents, your subscriptions, your choice.** Switch tomorrow; the board does not
+  care.
+- **Visual:** the agent names in type, no logos (**confirm** logo use, L0 call 6), each `one
+click · Settings › Agents`, and `any CLI agent`, `one line, below`; then the lines
+  `a5r status working | waiting | done`, each beside what it lights (lime on every surface; blue,
+  a banner, the Dock badge; quiet). **confirm** the command's name: the app's is `atl` (L0 call 1).
 
 ### 8. Speed (Foundation C)
 
 - **Heading:** Native, and measured.
-- **Body:** Written in Rust, drawn on the GPU. Three numbers, set large: `1 ms` a frame on a
-  1,000-task board · `3 ms` to search 10,000 tasks as you type · `2 ms` to open an 8 MB file.
+- **Label:** speed · rust · gpui · alacritty_terminal
+- **Body:** Written in Rust and drawn on the GPU with GPUI, the framework behind Zed. Terminals run
+  on `alacritty_terminal`. Three numbers, not adjectives.
+- **Visual:** three numbers, set large: `1 ms` a frame, scrolling a board of 1,000 tasks · `3 ms`
+  a keystroke, searching 10,000 task files · `2 ms` to open an 8 MB file. Under them: Measured on
+  the release build, on [Mac model]. **confirm** each (L0 call 8).
 
 ### 9. What Atelier is not
 
 - **Heading:** What it doesn't do.
-- **Body**, a plain list:
+- **Label:** on purpose · 6
+- **Body**, a plain list, each line then, quieter, why:
   - It doesn't run agents in the cloud. They run on your Mac, where you can see them.
   - It doesn't start or prompt your agents. You do.
-  - It has no AI of its own.
+  - It has no AI of its own. No model, no tokens, no bill from us.
   - It doesn't impose a process. Your columns, your hooks, your template.
-  - It has no plugin system, no git panel and no embedded browser. Your column hooks are one line
-    of YAML, and they can run anything.
-  - It doesn't need an account.
+  - No plugins, no git panel, no browser. A column hook is one line of YAML, and it can run
+    anything.
+  - It doesn't need an account. Open it and point it at a folder.
 
 ### 10. Pricing
 
 - **Heading:** Free for one person.
+- **Label:** pricing · no account
 - **Body:** Atelier is free for solo use, with your own git remote for sync. Teams will pay for a
-  hosted relay later; we will tell you before it exists, not after (§15). **confirm**: the
-  direction in §15 is not yet a promise; agree the exact words.
+  hosted relay later. **We will tell you before it exists, not after.** (§15)
+- **Visual:** two plans. solo, Free: every feature in the app, sync through your own git remote,
+  any number of boards and agents. teams, Later (a dashed frame): a hosted relay for shared
+  boards, announced here first, solo stays free. **confirm**: the direction in §15 is not yet a
+  promise; agree the exact words (L0 call 3).
 
 ### 11. FAQ
+
+- **Heading:** Questions people ask.
+- **Label:** faq · 8
 
 Short answers, the questions people will actually ask:
 
@@ -349,9 +392,9 @@ Short answers, the questions people will actually ask:
   In Atelier every terminal belongs to a task, and every task knows whether its agent needs you.
 - **How is it different from background or cloud agents?** Those hand you a result. Atelier
   keeps the work in front of you, so you can steer it mid-run.
-- **Which agents work?** Claude Code, Codex and pi connect in one click; any CLI agent with
-  hooks reports with `atl status`.
-- **Does it touch my agent's config?** Only when you click Connect. It backs the file up first and
+- **Which agents work?** Claude Code, Codex and pi connect in one click. Any CLI agent with hooks
+  reports with `a5r status`.
+- **Does it touch my agent's config?** Only when you click Connect. It backs the file up first, and
   Disconnect gives it back exactly as it was, unless something else changed it since; then only
   Atelier's hooks come out.
 - **Do I have to change how my team reviews?** No. Pull requests stay where your team reads
@@ -360,13 +403,17 @@ Short answers, the questions people will actually ask:
 - **Where is my data?** In a folder of markdown files on your disk, in your git.
 - **Linux? Windows?** Mac first. Linux later, from the same code. **confirm** whether to say
   anything about Windows.
-- **Is it open source?** **confirm**.
+- **Why a5r?** The app is Atelier. a5r is how you type it: an a, five letters, an r. It's the
+  address, the command and the cask: `a5r.sh`, `a5r status`, `brew install --cask a5r`. Say it
+  however you like; we say atelier. **confirm** with the name (L0 call 1).
+- **Is it open source?** Not on the page until L0 call 4 answers it.
 
 ### 12. What you shipped (pride)
 
 - **Heading:** Look what you shipped.
-- **Body:** Every task you signed off, a day at a time: when it landed, what it changed, who
-  did it. Not a report for anyone else. Yours, to feel good about.
+- **Label:** done · last 7 days · 11 tasks
+- **Body:** Every task you signed off, a day at a time: when it landed, what it changed, who did
+  it. **Not a report for anyone else. Yours.**
 - **Visual:** the done timeline (`atelier-done-timeline`), a real week of it: `today · sun 6 dec`,
   the quiet dots down the day's rail, `+210 −34`, the avatars. Nothing on it moves or glows: the
   work is finished, and the page goes quiet with it.
@@ -376,8 +423,11 @@ Short answers, the questions people will actually ask:
 ### 13. Close
 
 - **Line:** Your agents work. You sign off.
-- **Button:** Download for Mac (the page's only other blue).
-- **Footer tagline, quiet:** your atelier.
+- **Button:** Download for Mac, and the install command beside it, as in the hero (the page's only
+  other blue).
+- **Footer, quiet:** the lockup and its tagline, your atelier; `a5r, as in atelier` in braille; the
+  page's sections; GitHub, Changelog, @a5r (pending L0 calls 1 and 4, L9); a5r.sh, Made in
+  Saint-Ouen, © 2026.
 
 ---
 

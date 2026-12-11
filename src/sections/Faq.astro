@@ -1,0 +1,123 @@
+---
+// 11. FAQ (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David, 10 December
+// 2026): the questions people ask, a plain list, each a <details>, so it opens without a script.
+// The answers that hang on the name (L0 call 1) are marked pending.
+import Section from "../components/Section.astro";
+import { cli, install } from "../site";
+---
+
+<Section label="faq" aside="8" id="faq">
+  <h2 class="h rv">Questions people ask.</h2>
+  <div class="faq rv">
+    <details>
+      <summary>How is this different from tmux or a terminal with tabs?</summary>
+      <div class="a">
+        A tab doesn't know what it's for. In Atelier every terminal belongs to a task, and every
+        task knows whether its agent needs you.
+      </div>
+    </details>
+    <details>
+      <summary>How is it different from background or cloud agents?</summary>
+      <div class="a">
+        Those hand you a result. Atelier keeps the work in front of you, so you can steer it
+        mid-run.
+      </div>
+    </details>
+    <details>
+      <summary>Which agents work?</summary>
+      <div class="a">
+        Claude Code, Codex and pi connect in one click. Any CLI agent with hooks reports with{" "}
+        <code data-pending={cli.pending}>{cli.name} status</code>.
+      </div>
+    </details>
+    <details>
+      <summary>Does it touch my agent's config?</summary>
+      <div class="a">
+        Only when you click Connect. It backs the file up first, and Disconnect gives it back
+        exactly as it was, unless something else changed it since; then only Atelier's hooks come
+        out.
+      </div>
+    </details>
+    <details>
+      <summary>Do I have to change how my team reviews?</summary>
+      <div class="a">
+        No. Pull requests stay where your team reads them; a column's hook opens them. Atelier is
+        where you are sure of the work before the PR exists.
+      </div>
+    </details>
+    <details>
+      <summary>Where is my data?</summary>
+      <div class="a">In a folder of markdown files on your disk, in your git.</div>
+    </details>
+    <details>
+      <summary>Linux? Windows?</summary>
+      <div class="a">Mac first. Linux later, from the same code.</div>
+    </details>
+    <details data-pending={cli.pending}>
+      <summary>Why a5r?</summary>
+      <div class="a">
+        The app is Atelier. a5r is how you type it: an a, five letters, an r. It's the address, the
+        command and the cask: <code>a5r.sh</code>, <code>{cli.name} status</code>,{" "}
+        <code>{install.command}</code>. Say it however you like; we say atelier.
+      </div>
+    </details>
+  </div>
+</Section>
+
+<style>
+  .faq {
+    margin-top: clamp(40px, 5vw, 56px);
+    border-top: var(--hairline-width) solid var(--hairline);
+  }
+
+  details {
+    border-bottom: var(--hairline-width) solid var(--hairline);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+    color: var(--text);
+    font-size: 19px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* A plus, drawn with two hairlines, that turns into a cross when open. */
+  summary::after {
+    flex: none;
+    width: 11px;
+    height: 11px;
+    margin-left: auto;
+    background:
+      linear-gradient(var(--text-secondary), var(--text-secondary)) center / 11px 1px no-repeat,
+      linear-gradient(var(--text-secondary), var(--text-secondary)) center / 1px 11px no-repeat;
+    content: "";
+    transition: transform 0.2s;
+  }
+
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  summary:hover {
+    color: var(--bone);
+  }
+
+  .a {
+    max-width: 64ch;
+    padding: 0 0 24px;
+    color: var(--text-secondary);
+  }
+
+  .a code {
+    color: var(--text);
+    font-size: 0.86em;
+  }
+</style>

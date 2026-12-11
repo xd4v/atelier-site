@@ -1,0 +1,255 @@
+---
+// 3. The dot, Pillar 1 (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David,
+// 10 December 2026): relief, the arc's second feeling. The states, each its dot drawn large and
+// what it means, then the four places the app draws it, each with the dot at its own size. The
+// working dots breathe, as the app's do; nothing else in the section moves.
+import Section from "../components/Section.astro";
+import Dot from "../components/Dot.astro";
+
+type State = "idle" | "working" | "waiting" | "failed" | "done";
+
+const states: { state: State; name: string; says: string }[] = [
+  { state: "idle", name: "idle", says: "Nothing running. Waiting for you to start it." },
+  {
+    state: "working",
+    name: "working",
+    says: "An agent is on it. It breathes so you can leave it alone.",
+  },
+  {
+    state: "waiting",
+    name: "waiting on you",
+    says: "A permission, a question, a finished turn. The only one that asks for you.",
+  },
+  {
+    state: "failed",
+    name: "check failed",
+    says: "Your board's check stopped the move. It shows you why.",
+  },
+  { state: "done", name: "done", says: "Signed off. It goes quiet." },
+];
+---
+
+<Section label="the dot" aside="6 px, five meanings">
+  <h2 class="h rv">One dot. Everywhere.</h2>
+  <p class="lede rv">
+    Lime while an agent works. Blue when it is waiting on you. On the sidebar, the board, the tab
+    and the status bar, so you always know where you are needed.{" "}
+    <b>
+      <kbd class="key">⇧⌘U</kbd> takes you there.
+    </b>
+  </p>
+  <div class="stage rv">
+    <div class="states">
+      {states.map(({ state, name, says }) => (
+        <div class="st">
+          <Dot state={state} class="big" />
+          <div>
+            <b>{name}</b>
+            <p>{says}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="where">
+      <div>
+        <div class="demo">
+          atelier
+          <span class="ds">
+            <Dot state="working" />
+            <Dot state="working" />
+            <Dot state="waiting" />
+          </span>
+        </div>
+        <span class="cap">the sidebar</span>
+      </div>
+      <div>
+        <div class="demo card">
+          <Dot state="waiting" />
+          <span>
+            <b>Drag tasks between columns</b>
+            <br />
+            <span class="m">
+              drag-cards · <span class="you">needs permission</span>
+            </span>
+          </span>
+        </div>
+        <span class="cap">the board</span>
+      </div>
+      <div>
+        <div class="demo">
+          <span class="tab">
+            <Dot state="waiting" />
+            Claude Haiku 5.5
+          </span>
+        </div>
+        <span class="cap">a tab, even in the background</span>
+      </div>
+      <div>
+        <div class="demo">
+          <Dot state="working" />2 working <span class="sep">·</span>
+          <span class="you">1 waiting on you</span>
+        </div>
+        <span class="cap">the status bar, on every screen</span>
+      </div>
+    </div>
+    <p class="aside">
+      Away from the window, a macOS banner only when something waits on you. Never for working. The
+      Dock badge counts what waits.
+    </p>
+  </div>
+</Section>
+
+<style>
+  .lede .key {
+    font-size: 13px;
+  }
+
+  .states {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: var(--hairline-width) solid var(--hairline);
+    border-bottom: var(--hairline-width) solid var(--hairline);
+  }
+
+  .st {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-height: 190px;
+    padding: 28px 22px 26px;
+    border-right: var(--hairline-width) solid var(--hairline);
+  }
+
+  .st:last-child {
+    border-right: 0;
+  }
+
+  .st :global(.big) {
+    width: 14px;
+    height: 14px;
+  }
+
+  .st b {
+    display: block;
+    color: var(--text);
+    font: 500 15px var(--font);
+  }
+
+  .st p {
+    margin: 0;
+    color: var(--text-secondary);
+    font: 13px/1.55 var(--font);
+  }
+
+  @media (max-width: 900px) {
+    .states {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .st {
+      border-bottom: var(--hairline-width) solid var(--hairline);
+    }
+
+    .st:nth-child(2n) {
+      border-right: 0;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .states {
+      grid-template-columns: 1fr;
+    }
+
+    .st {
+      min-height: 0;
+      border-right: 0;
+    }
+  }
+
+  .where {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .where > div {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 118px;
+    padding: 16px;
+    border: var(--hairline-width) solid var(--hairline);
+    border-radius: 10px;
+    color: var(--text-secondary);
+    font: 12px var(--font);
+  }
+
+  @media (max-width: 900px) {
+    .where {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .where {
+      grid-template-columns: 1fr;
+    }
+
+    .where > div {
+      min-height: 0;
+    }
+  }
+
+  .demo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+  }
+
+  .ds {
+    display: flex;
+    gap: var(--dot-gap);
+    margin-left: auto;
+  }
+
+  .demo.card {
+    align-items: flex-start;
+  }
+
+  .demo.card :global(.dot) {
+    margin-top: 6px;
+  }
+
+  .demo.card b {
+    font-weight: 600;
+  }
+
+  .m {
+    color: var(--text-secondary);
+  }
+
+  .you {
+    color: var(--you);
+  }
+
+  .sep {
+    color: var(--quiet);
+  }
+
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: var(--hairline-width) solid var(--hairline);
+    border-bottom-color: var(--ground);
+    border-radius: 6px 6px 0 0;
+  }
+
+  .cap {
+    margin-top: auto;
+    color: var(--text-fine);
+  }
+</style>

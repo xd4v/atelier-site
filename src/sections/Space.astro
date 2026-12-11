@@ -1,0 +1,213 @@
+---
+// 4. The space, Pillar 2 (`docs/positioning.md` §7), as the mockup draws it (atelier-landing,
+// David, 10 December 2026): relief. A task's space drawn at the app's 1280 px and scaled to fit
+// (`Drawn`): an agent working and one waiting on you at the left, the task file and a source file
+// at the right, the status bar under them. Then three notes on what the space keeps for you.
+import Section from "../components/Section.astro";
+import Drawn from "../components/Drawn.astro";
+import Dot from "../components/Dot.astro";
+---
+
+<Section label="the space" aside="task/drag-cards">
+  <h2 class="h rv">Every task gets its own desk.</h2>
+  <p class="lede rv">
+    Open a task and its space opens: terminals in its own worktree, its markdown file beside them,
+    the worktree set up as your repo needs. Type <code>claude</code>, <code>codex</code> or{" "}
+    <code>pi</code> as you always do.{" "}
+    <b>Close the app and everything comes back, agents included.</b>
+  </p>
+  <div class="stage rv">
+    <Drawn
+      class="space-shot"
+      label="A task space: one agent working in a terminal, a second agent asking permission to run cargo test, the task's markdown file and a source file, with the status bar underneath."
+    >
+      <div class="win">
+        <div class="tbar">
+          <span class="lights" aria-hidden="true">
+            <i class="tl"></i>
+            <i class="tl"></i>
+            <i class="tl"></i>
+          </span>
+          <span class="secondary">atelier</span>
+          <span class="quiet">/</span>
+          <span>Drag tasks between columns</span>
+        </div>
+        <div class="panes">
+          <div class="column agents">
+            <div class="pane">
+              <div class="ptabs">
+                <span class="on">
+                  <Dot state="working" />
+                  Claude Opus 5.5 high
+                </span>
+                <span>zsh</span>
+                <span class="r">thinking</span>
+              </div>
+              <pre class="term"><span class="m">$</span> claude "Drag tasks between columns"
+
+<span class="m">read</span>   src/board/mod.rs
+<span class="m">read</span>   src/board/column.rs
+
+<span class="m">edit</span>   src/board/drag.rs  <span class="m">+38 −2</span>
+       pub struct DragState &#123;
+           task: TaskId,
+           origin: ColumnId,
+           hover: Option&lt;ColumnId&gt;,
+       &#125;
+
+<span class="m">run</span>    cargo check  <span class="m">ok · 3.4s</span>
+
+<span class="agent">thinking</span> <span class="m">· drop-target highlight</span> <i class="caret"></i></pre>
+            </div>
+            <div class="pane">
+              <div class="ptabs">
+                <span class="on">
+                  <Dot state="waiting" />
+                  Claude Haiku 5.5
+                </span>
+                <span class="r">needs permission</span>
+              </div>
+              <pre class="term"><span class="m">$</span> claude --model haiku "Write tests for DragState"
+
+<span class="m">write</span>  tests/board/drag_test.rs  <span class="m">+64</span>
+
+Allow Bash: cargo test board::drag ?
+<span class="you">›</span> 1. Yes
+  2. Yes, and don't ask again for cargo test
+  3. No, tell Claude what to do differently</pre>
+            </div>
+          </div>
+          <div class="column files">
+            <div class="pane">
+              <div class="ptabs">
+                <span class="on">drag-cards.md</span>
+                <span>README.md</span>
+              </div>
+              <pre class="term"><span class="m">---
+id: drag-cards
+status: ongoing
+branch: task/drag-cards
+---</span>
+
+## Spec
+Drag a task to another column to change its
+status. Escape cancels. Order within a column
+is kept.
+
+## Decisions
+<span class="m">- 12-01: commit on drop, not on hover</span></pre>
+            </div>
+            <div class="pane">
+              <div class="ptabs">
+                <span>zsh</span>
+                <span>cargo test</span>
+                <span class="on">drag.rs</span>
+                <span class="r">src/board · modified</span>
+              </div>
+              <pre class="term"><span class="ln">1</span><span class="m">use</span> gpui::&#123;Pixels, Point&#125;;
+<span class="ln">2</span>
+<span class="ln">3</span><span class="m">/// A task being dragged between columns.</span>
+<span class="ln">4</span><span class="m">pub struct</span> DragState &#123;
+<span class="ln">5</span>    task: TaskId,
+<span class="ln">6</span>    origin: ColumnId,
+<span class="ln">7</span>    hover: Option&lt;ColumnId&gt;,
+<span class="ln">8</span>&#125;
+<span class="ln">9</span>
+<span class="ln">10</span><span class="m">impl</span> DragState &#123;
+<span class="ln">11</span>    <span class="m">fn</span> hit_test(&amp;self, pos: Point&lt;Pixels&gt;) -&gt; Option&lt;ColumnId&gt; &#123;</pre>
+            </div>
+          </div>
+        </div>
+        <div class="sbar">
+          <span class="it">
+            <Dot state="working" />1 agent working
+          </span>
+          <span class="sep">·</span>
+          <span class="it lk">
+            <Dot state="waiting" />1 waiting on you
+          </span>
+          <span class="r">task/drag-cards · 12m</span>
+        </div>
+      </div>
+    </Drawn>
+    <div class="notes">
+      <div>
+        <b>Long commands get their own pane.</b>A command that runs past 10 seconds pops out with a
+        timer, and reads <code>quiet 1m</code> when it stops printing. Slow keeps printing. Stuck
+        goes quiet.
+      </div>
+      <div>
+        <b>A worktree per task.</b>Each repo a task touches gets <code>task/&lt;id&gt;</code>, set
+        up by your <code>repos.yml</code> before your shell starts: dependencies installed,{" "}
+        <code>.env</code> linked.
+      </div>
+      <div>
+        <b>Nothing is lost.</b>Layout, folders, each agent's session and what each shell showed come
+        back. <code>⇧⌘F</code> searches what any task's terminals printed, closed ones included.
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  /* The drawing's own measures: the app's window at 1280 by 697, as the mockup draws it. */
+  .stage :global(.space-shot) {
+    --w: 1280px;
+    --h: 697px;
+    --min: 0.5;
+  }
+
+  .panes {
+    height: 620px;
+  }
+
+  .column {
+    display: grid;
+    gap: 1px;
+    min-height: 0;
+  }
+
+  .agents {
+    grid-template-rows: 3fr 2fr;
+  }
+
+  .files {
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .sbar {
+    padding: 8px 16px;
+  }
+
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 3vw, 40px);
+    margin-top: 44px;
+  }
+
+  .notes div {
+    padding-top: 16px;
+    border-top: var(--hairline-width) solid var(--hairline);
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+
+  .notes b {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .notes code {
+    color: var(--text);
+    font-size: 0.86em;
+  }
+
+  @media (max-width: 760px) {
+    .notes {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

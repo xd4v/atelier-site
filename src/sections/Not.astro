@@ -1,0 +1,71 @@
+---
+// 9. What Atelier is not (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David,
+// 10 December 2026): short, as written. Each line says what it doesn't do, then, quieter, why
+// that is on purpose.
+import Section from "../components/Section.astro";
+
+const nots: [string, string][] = [
+  ["It doesn't run agents in the cloud.", "They run on your Mac, where you can see them."],
+  ["It doesn't start or prompt your agents.", "You do."],
+  ["It has no AI of its own.", "No model, no tokens, no bill from us."],
+  ["It doesn't impose a process.", "Your columns, your hooks, your template."],
+  [
+    "No plugins, no git panel, no browser.",
+    "A column hook is one line of YAML, and it can run anything.",
+  ],
+  ["It doesn't need an account.", "Open it and point it at a folder."],
+];
+---
+
+<Section label="on purpose" aside={String(nots.length)}>
+  <h2 class="h rv">What it doesn't do.</h2>
+  <ul class="rv">
+    {nots.map(([not, why]) => (
+      <li>
+        <div>
+          {not} <span>{why}</span>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(24px, 4vw, 64px);
+    margin: clamp(40px, 5vw, 56px) 0 0;
+    padding: 0;
+    border-top: var(--hairline-width) solid var(--hairline);
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    padding: 20px 0;
+    border-bottom: var(--hairline-width) solid var(--hairline);
+    color: var(--text);
+    font-size: 17px;
+  }
+
+  /* A short dash, as a list in the app's preview draws one. */
+  li::before {
+    width: 9px;
+    height: 1px;
+    margin-top: 0.8em;
+    background: var(--quiet);
+    content: "";
+  }
+
+  span {
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 760px) {
+    ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

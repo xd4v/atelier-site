@@ -1,0 +1,93 @@
+---
+// 8. Speed, Foundation C (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David,
+// 10 December 2026): confidence. Three numbers, set large, and where they were measured. Pending
+// until each is measured on the release build, on a stated Mac (L0 call 8).
+import Section from "../components/Section.astro";
+import { measured } from "../site";
+
+const numbers: { value: string; unit: string; what: string }[] = [
+  { value: "1", unit: "ms", what: "a frame, scrolling a board of 1,000 tasks" },
+  { value: "3", unit: "ms", what: "a keystroke, searching 10,000 task files" },
+  { value: "2", unit: "ms", what: "to open an 8 MB file" },
+];
+---
+
+<Section label="speed" aside="rust · gpui · alacritty_terminal">
+  <h2 class="h rv">Native, and measured.</h2>
+  <p class="lede rv">
+    Written in Rust and drawn on the GPU with GPUI, the framework behind Zed. Terminals run on{" "}
+    <code>alacritty_terminal</code>. Three numbers, not adjectives.
+  </p>
+  <div class="nums rv" data-pending={measured.pending}>
+    {numbers.map(({ value, unit, what }) => (
+      <div>
+        <b>
+          {value}
+          <small>{unit}</small>
+        </b>
+        <span>{what}</span>
+      </div>
+    ))}
+  </div>
+  <p class="aside" data-pending={measured.pending}>
+    Measured on the release build, on {measured.on}.
+  </p>
+</Section>
+
+<style>
+  .nums {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: clamp(40px, 5vw, 64px);
+    border-top: var(--hairline-width) solid var(--hairline);
+  }
+
+  .nums div {
+    padding: 34px 24px 30px 0;
+    border-right: var(--hairline-width) solid var(--hairline);
+  }
+
+  .nums div + div {
+    padding-left: 28px;
+  }
+
+  .nums div:last-child {
+    border-right: 0;
+  }
+
+  .nums b {
+    display: block;
+    color: var(--bone);
+    font: 500 clamp(64px, 9vw, 132px) / 0.9 var(--font-text);
+    letter-spacing: -0.05em;
+  }
+
+  .nums small {
+    margin-left: 0.12em;
+    color: var(--text-secondary);
+    font-size: 0.36em;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .nums span {
+    display: block;
+    max-width: 28ch;
+    margin-top: 18px;
+    color: var(--text-secondary);
+    font: 13px/1.6 var(--font);
+  }
+
+  @media (max-width: 760px) {
+    .nums {
+      grid-template-columns: 1fr;
+    }
+
+    .nums div,
+    .nums div + div {
+      padding: 28px 0;
+      border-right: 0;
+      border-bottom: var(--hairline-width) solid var(--hairline);
+    }
+  }
+</style>

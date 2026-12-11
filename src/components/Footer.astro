@@ -1,0 +1,156 @@
+---
+// The page's foot, as the mockup draws it (atelier-landing, David, 10 December 2026): the lockup
+// and the tagline, quiet (`docs/positioning.md` §7, Close), `a5r` in braille, then the page's
+// sections, the links elsewhere and where it is made. The lockup is the brand's (atelier repo,
+// brand/design-system/assets/Logos), never retyped; the braille `a5r` is the mockup's, pending
+// the name (L0 call 1).
+import Lockup from "../assets/brand/atelier-lockup-horizontal-bone.svg";
+import { cli, elsewhere } from "../site";
+
+const product: [string, string][] = [
+  ["Download", "#download"],
+  ["How it works", "#how"],
+  ["Pricing", "#pricing"],
+  ["FAQ", "#faq"],
+];
+---
+
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo">
+        <Lockup role="img" aria-label="atelier" />
+      </span>
+      <div class="tag">your atelier</div>
+      <div class="br" data-pending={cli.pending}>
+        <svg viewBox="0 0 180 50" aria-hidden="true">
+          <g class="raised">
+            <circle cx="5" cy="5" r="5"></circle>
+            <circle cx="55" cy="45" r="5"></circle>
+            <circle cx="75" cy="5" r="5"></circle>
+            <circle cx="75" cy="25" r="5"></circle>
+            <circle cx="75" cy="45" r="5"></circle>
+            <circle cx="105" cy="5" r="5"></circle>
+            <circle cx="125" cy="25" r="5"></circle>
+            <circle cx="155" cy="5" r="5"></circle>
+            <circle cx="155" cy="25" r="5"></circle>
+            <circle cx="155" cy="45" r="5"></circle>
+            <circle cx="175" cy="25" r="5"></circle>
+          </g>
+          <g class="pit">
+            <circle cx="5" cy="25" r="5"></circle>
+            <circle cx="5" cy="45" r="5"></circle>
+            <circle cx="25" cy="5" r="5"></circle>
+            <circle cx="25" cy="25" r="5"></circle>
+            <circle cx="25" cy="45" r="5"></circle>
+            <circle cx="55" cy="5" r="5"></circle>
+            <circle cx="55" cy="25" r="5"></circle>
+            <circle cx="105" cy="25" r="5"></circle>
+            <circle cx="105" cy="45" r="5"></circle>
+            <circle cx="125" cy="5" r="5"></circle>
+            <circle cx="125" cy="45" r="5"></circle>
+            <circle cx="175" cy="5" r="5"></circle>
+            <circle cx="175" cy="45" r="5"></circle>
+          </g>
+        </svg>
+        <span>a5r, as in atelier</span>
+      </div>
+    </div>
+    <div>
+      <h2>product</h2>
+      {product.map(([label, href]) => (
+        <a href={href}>{label}</a>
+      ))}
+    </div>
+    <div>
+      <h2>elsewhere</h2>
+      {elsewhere.map(({ label, href, pending }) => (
+        <a href={href} data-pending={pending}>
+          {label}
+        </a>
+      ))}
+    </div>
+    <div>
+      <h2>a5r.sh</h2>
+      <span>Made in Saint-Ouen.</span>
+      <span>© 2026</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding: 48px 0 64px;
+    border-top: var(--hairline-width) solid var(--hairline);
+    color: var(--text-secondary);
+    font: 13px/1.7 var(--font);
+  }
+
+  .wrap {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 32px;
+  }
+
+  .wrap > div:not(.brand) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logo svg {
+    width: auto;
+    height: 20px;
+  }
+
+  .tag {
+    margin-top: 18px;
+    color: var(--text-fine);
+  }
+
+  .br {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 22px;
+    color: var(--text-fine);
+  }
+
+  .br svg {
+    width: auto;
+    height: 22px;
+  }
+
+  .raised {
+    fill: var(--bone);
+  }
+
+  .pit {
+    fill: var(--pit);
+  }
+
+  h2 {
+    margin: 0 0 10px;
+    color: var(--quiet);
+    font: 400 12px var(--font);
+  }
+
+  a {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  a[href]:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 760px) {
+    .wrap {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .brand {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

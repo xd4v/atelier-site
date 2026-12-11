@@ -1,0 +1,100 @@
+---
+// 10. Pricing (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David, 10
+// December 2026): what solo use costs, and what teams will. decisions.md §15 is a direction, not
+// a promise, so the words are pending until L0 call 3 makes them one.
+import Section from "../components/Section.astro";
+import { pricing } from "../site";
+
+const plans: { name: string; price: string; gives: string[]; later?: boolean }[] = [
+  {
+    name: "solo",
+    price: "Free",
+    gives: [
+      "every feature in the app",
+      "sync through your own git remote",
+      "any number of boards and agents",
+    ],
+  },
+  {
+    name: "teams",
+    price: "Later",
+    gives: ["a hosted relay for shared boards", "announced here first", "solo stays free"],
+    later: true,
+  },
+];
+---
+
+<Section label="pricing" aside="no account" id="pricing">
+  <h2 class="h rv">Free for one person.</h2>
+  <p class="lede rv" data-pending={pricing.pending}>
+    Atelier is free for solo use, with your own git remote for sync. Teams will pay for a hosted
+    relay later. <b>We will tell you before it exists, not after.</b>
+  </p>
+  <div class="price rv" data-pending={pricing.pending}>
+    {plans.map(({ name, price, gives, later }) => (
+      <div class:list={{ later }}>
+        <h3>{name}</h3>
+        <div class="p">{price}</div>
+        <ul>
+          {gives.map((line) => (
+            <li>{line}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .price {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: clamp(40px, 5vw, 56px);
+  }
+
+  .price > div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 240px;
+    padding: 28px;
+    border: var(--hairline-width) solid var(--hairline-strong);
+    border-radius: 12px;
+  }
+
+  /* Not there yet: a dashed frame, the price in grey. */
+  .price > .later {
+    border-style: dashed;
+  }
+
+  h3 {
+    margin: 0;
+    color: var(--text);
+    font: 500 14px var(--font);
+  }
+
+  .p {
+    color: var(--bone);
+    font: 500 52px/1 var(--font-text);
+    letter-spacing: -0.04em;
+  }
+
+  .later .p {
+    color: var(--text-secondary);
+  }
+
+  ul {
+    margin: auto 0 0;
+    padding: 0;
+    color: var(--text-secondary);
+    font: 13px/1.9 var(--font);
+    list-style: none;
+  }
+
+  @media (max-width: 760px) {
+    .price {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

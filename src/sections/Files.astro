@@ -1,0 +1,173 @@
+---
+// 6. Plain files, Foundation A (`docs/positioning.md` §7), as the mockup draws it (atelier-landing,
+// David, 10 December 2026): confidence. Three files in the page's type, not screenshots: a task
+// file, the one-line `git diff` Atelier committed when it moved, and the `board.yml` whose hooks
+// ran on that move.
+import Section from "../components/Section.astro";
+import Dot from "../components/Dot.astro";
+---
+
+<Section label="plain files" aside="~/vault/atelier" id="files">
+  <h2 class="h rv">Your board is a folder. Your workflow is a file.</h2>
+  <p class="lede rv">
+    Every task is a markdown file in git. Atelier changes a status by rewriting one line, commits on
+    its own and syncs in the background. Read your tasks on GitHub, edit them in vim.{" "}
+    <b>Nothing lives in our database, because there isn't one.</b>
+  </p>
+  <div class="files rv">
+    <div class="file">
+      <div class="fh">
+        <b>drag-cards.md</b>
+        <span class="r">task</span>
+      </div>
+      <pre><span class="m">---
+id: drag-cards
+status: done
+branch: task/drag-cards
+---</span>
+
+## Spec
+Drag a task to another column to
+change its status. Escape cancels.
+
+## Implementation
+DragState tracks the task, its origin
+and the hovered column. Commits on
+drop. 12 tests.</pre>
+    </div>
+    <div class="file">
+      <div class="fh">
+        <b>git diff</b>
+        <span class="r">one line</span>
+      </div>
+      <pre><span class="m">tasks/drag-cards.md</span>
+<span class="d">@@ -2,3 +2,3 @@</span>
+ id: drag-cards
+<span class="del">-status: review</span><span class="add">+status: done</span> branch: task/drag-cards</pre>
+      <div class="cap">committed by Atelier, 17:52</div>
+    </div>
+    <div class="file">
+      <div class="fh">
+        <b>board.yml</b>
+        <span class="r">
+          <Dot state="automating" />
+          ran on that move
+        </span>
+      </div>
+      <pre><span class="m">columns:</span>
+  todo:
+  ongoing:
+  review:
+  done:
+    - cargo test
+    - git push -u origin HEAD
+    - gh pr create --fill
+
+<span class="m"># one line each. anything that runs
+# in a shell: a deploy, a message
+# to your chat.</span></pre>
+      <div class="cap">every command asks before it first runs</div>
+    </div>
+  </div>
+  <p class="aside">
+    Beside the board: <code>template.md</code>, what a new task looks like and what it asks of its
+    agent, and <code>repos.yml</code>, how a fresh worktree gets ready. If Atelier disappeared
+    tomorrow, you would still have every task.
+  </p>
+</Section>
+
+<style>
+  .files {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1.2fr;
+    gap: 12px;
+    margin-top: clamp(40px, 5vw, 64px);
+  }
+
+  @media (max-width: 900px) {
+    .files {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .file {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: var(--hairline-width) solid var(--hairline-strong);
+    border-radius: 12px;
+    font: 12px/1.75 var(--font);
+  }
+
+  .fh {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 16px;
+    border-bottom: var(--hairline-width) solid var(--hairline);
+    background: var(--strip);
+    color: var(--text-secondary);
+  }
+
+  .fh b {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .r {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  /* The hooks of that move ran and ended: the violet holds still. */
+  .r :global(.dot.automating) {
+    animation: none;
+  }
+
+  pre {
+    flex: 1;
+    margin: 0;
+    padding: 16px;
+    overflow: hidden;
+    color: var(--text);
+    font: inherit;
+    white-space: pre;
+  }
+
+  .m {
+    color: var(--text-secondary);
+  }
+
+  .d {
+    color: var(--quiet);
+  }
+
+  .del {
+    display: block;
+    margin: 0 -16px;
+    padding: 0 16px;
+    background: var(--sheet);
+    color: var(--text-secondary);
+  }
+
+  .add {
+    display: block;
+    margin: 0 -16px;
+    padding: 0 16px;
+    background: var(--diff-added);
+    color: var(--bone);
+  }
+
+  .cap {
+    padding: 12px 16px;
+    border-top: var(--hairline-width) solid var(--hairline);
+    color: var(--text-fine);
+  }
+
+  .aside code {
+    color: var(--text);
+  }
+</style>

@@ -1,0 +1,233 @@
+---
+// 12. What you shipped (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David,
+// 10 December 2026): pride, the arc's last feeling. The done timeline (`atelier-done-timeline`), a
+// week of work a day at a time, each task's quiet dot on the day's rail. Nothing in it moves or
+// glows: the work is finished, and the page goes quiet with it.
+import Section from "../components/Section.astro";
+import Dot from "../components/Dot.astro";
+
+interface Done {
+  at: string;
+  title: string;
+  id: string;
+  change: string;
+  /** Who signed it off: an initial, `other` when it is not you. */
+  by: string;
+  other?: boolean;
+}
+
+const days: { day: string; date?: string; tasks: Done[] }[] = [
+  {
+    day: "today",
+    date: "sun 6 dec",
+    tasks: [
+      {
+        at: "17:52",
+        title: "M4.2 Pull, push, sync states",
+        id: "m4-2",
+        change: "+210 −34",
+        by: "D",
+      },
+      { at: "17:31", title: "M4.4 Code state, read only", id: "m4-4", change: "+96 −12", by: "D" },
+      {
+        at: "16:08",
+        title: "M5.1 Go to (⌘P) and commands (⇧⌘P)",
+        id: "m5-1",
+        change: "+388 −41",
+        by: "D",
+      },
+      {
+        at: "15:40",
+        title: "M1.7 Reopen a closed pane",
+        id: "m1-7",
+        change: "+54 −3",
+        by: "M",
+        other: true,
+      },
+      { at: "14:55", title: "M1.8 Tabs in panes", id: "m1-8", change: "+172 −20", by: "D" },
+    ],
+  },
+  {
+    day: "yesterday",
+    date: "sat 5 dec",
+    tasks: [
+      {
+        at: "19:12",
+        title: "M1.9 The app's icon in the Dock",
+        id: "m1-9",
+        change: "+31 −2",
+        by: "D",
+      },
+      {
+        at: "18:47",
+        title: "M2.7 The task menu",
+        id: "m2-7",
+        change: "+140 −18",
+        by: "M",
+        other: true,
+      },
+      { at: "11:20", title: "M4.5 Several vaults", id: "m4-5", change: "+265 −77", by: "D" },
+      {
+        at: "10:03",
+        title: "M4.3 A clash keeps yours, and says so",
+        id: "m4-3",
+        change: "+88 −9",
+        by: "D",
+      },
+    ],
+  },
+  {
+    day: "fri 4 dec",
+    tasks: [
+      {
+        at: "22:41",
+        title: "M5.3 Search the vault (⇧⌘F)",
+        id: "m5-3",
+        change: "+204 −11",
+        by: "D",
+      },
+      { at: "09:15", title: "M4.1 Vault auto-commit", id: "m4-1", change: "+119 −6", by: "D" },
+    ],
+  },
+];
+
+const count = days.reduce((sum, { tasks }) => sum + tasks.length, 0);
+---
+
+<Section label="done" aside={`last 7 days · ${count} tasks`}>
+  <h2 class="h rv">Look what you shipped.</h2>
+  <p class="lede rv">
+    Every task you signed off, a day at a time: when it landed, what it changed, who did it.{" "}
+    <b>Not a report for anyone else. Yours.</b>
+  </p>
+  <div
+    class="timeline rv"
+    role="img"
+    aria-label="The done timeline: tasks signed off today, yesterday and on Friday, each with a time, its change size and who did it."
+  >
+    {days.map(({ day, date, tasks }) => (
+      <>
+        <div class="day">
+          <b>{day}</b>
+          {date && <span>· {date}</span>}
+          <span class="n">{tasks.length}</span>
+        </div>
+        {tasks.map(({ at, title, id, change, by, other }) => (
+          <div class="ev">
+            <span class="tm">{at}</span>
+            <Dot state="done" />
+            <span class="ti">{title}</span>
+            <span class="id">{id}</span>
+            <span>{change}</span>
+            <span class:list={["av", { other }]}>{by}</span>
+          </div>
+        ))}
+      </>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .timeline {
+    overflow: hidden;
+    margin-top: clamp(40px, 5vw, 64px);
+    border: var(--hairline-width) solid var(--hairline-strong);
+    border-radius: 12px;
+    font: 12px/1.5 var(--font);
+  }
+
+  .day {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 24px 8px;
+    color: var(--text-secondary);
+  }
+
+  .day b {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .n {
+    color: var(--quiet);
+  }
+
+  .ev {
+    position: relative;
+    display: grid;
+    grid-template-columns: 52px 6px minmax(0, 1fr) auto auto 18px;
+    gap: 14px;
+    align-items: center;
+    padding: 9px 24px;
+    color: var(--text-secondary);
+  }
+
+  .ev:last-child {
+    padding-bottom: 22px;
+  }
+
+  /* The day's rail, through the middle of its dots. */
+  .ev::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 93px;
+    width: 1px;
+    background: var(--hairline);
+    content: "";
+  }
+
+  .ev :global(.dot) {
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 0 4px var(--ground);
+  }
+
+  .tm,
+  .id {
+    color: var(--quiet);
+  }
+
+  .ti {
+    overflow: hidden;
+    color: var(--text);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .av {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--avatar);
+    color: var(--text);
+    font-size: 9px;
+  }
+
+  .av.other {
+    background: var(--avatar-other);
+  }
+
+  @media (max-width: 620px) {
+    .day {
+      padding: 16px 16px 8px;
+    }
+
+    .ev {
+      grid-template-columns: 40px 6px minmax(0, 1fr) auto;
+      padding: 9px 16px;
+    }
+
+    .ev::before {
+      left: 73px;
+    }
+
+    .id,
+    .av {
+      display: none;
+    }
+  }
+</style>

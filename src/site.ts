@@ -30,3 +30,38 @@ export const fine: { price: string; pending: string | undefined; agents: string 
   pending: "L0 call 3",
   agents: "Claude Code, Codex, pi and any CLI agent",
 };
+
+/**
+ * The command agents report through, as the mockup names it (`a5r status`). The app's is `atl`
+ * today (decisions.md §2, §7); `a5r` is L0 call 1's (the name), so the page marks it pending.
+ */
+export const cli: { name: string; pending: string | undefined } = {
+  name: "a5r",
+  pending: "L0 call 1",
+};
+
+/**
+ * The speed section's three numbers and the Mac they were measured on. L0 call 8 (David's): each
+ * measured on the release build, on a stated Mac, or left out; until then the page marks them
+ * pending, and `on` is the mockup's placeholder.
+ */
+export const measured: { on: string; pending: string | undefined } = {
+  on: "[Mac model]",
+  pending: "L0 call 8",
+};
+
+/** The pricing section's words (decisions.md §15 is a direction, not a promise): L0 call 3's. */
+export const pricing: { pending: string | undefined } = {
+  pending: "L0 call 3",
+};
+
+/**
+ * The footer's links elsewhere, as the mockup lists them. None exists yet (the repo is L0 call 4's,
+ * the changelog L9's, the handle L0 call 1's): each leads nowhere until its `href` is set.
+ */
+export const elsewhere: { label: string; href: string | undefined; pending: string | undefined }[] =
+  [
+    { label: "GitHub", href: undefined, pending: "L0 call 4" },
+    { label: "Changelog", href: undefined, pending: "L9" },
+    { label: "@a5r", href: undefined, pending: "L0 call 1" },
+  ];
