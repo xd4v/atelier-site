@@ -159,11 +159,11 @@ const cheek = "We don't want your email either.";
     color: var(--bone);
   }
 
-  /* The agents' names, said out loud in a row; the open door quieter. */
+  /* The agents' names as one piece of word art, run together, no space at the slashes (David's
+   * note); the open door quieter. */
   .names {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 0.5em;
     margin: 20px 0 0;
     color: var(--bone);
     font: 900 var(--size-display-s) / 1.1 var(--font-display);
@@ -172,7 +172,7 @@ const cheek = "We don't want your email either.";
   }
 
   .names span:not(:last-child)::after {
-    content: " /";
+    content: "/";
     color: var(--bone-quiet);
   }
 

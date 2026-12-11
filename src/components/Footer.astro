@@ -1,11 +1,9 @@
 ---
 // The page's foot, as the brand ends a board (oyez repo, creative-work, B2-Manifesto): the
 // wordmark across the whole width, then, under a bone rule, the page's sections, the links
-// elsewhere and where it is made, in mono, and beside them the stickers, the brand's sign-off
-// (David, 11 December 2026). No tagline (positioning.md §11: "your atelier" is
+// elsewhere and where it is made, in mono. No tagline (positioning.md §11: "your atelier" is
 // retired). The address waits on the domain (L0 call 1).
 import Mark from "./Mark.astro";
-import Stickers from "./Stickers.astro";
 import { elsewhere } from "../site";
 
 const product: [string, string][] = [
@@ -43,9 +41,6 @@ const product: [string, string][] = [
           <span>© 2026</span>
         </div>
       </div>
-      <div class="stickers">
-        <Stickers />
-      </div>
     </div>
   </div>
 </footer>
@@ -62,12 +57,8 @@ const product: [string, string][] = [
     height: auto;
   }
 
-  /* Under the wordmark and its rule: the links on the left, the stickers on the right. */
+  /* Under the wordmark, its rule and the links. */
   .under {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--col-gap) clamp(32px, 4.4vw, 80px);
-    align-items: start;
     margin-top: clamp(32px, 4vw, 56px);
     padding-top: 20px;
     border-top: var(--rule) solid var(--bone);
@@ -77,12 +68,6 @@ const product: [string, string][] = [
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--col-gap);
-  }
-
-  @media (max-width: 960px) {
-    .under {
-      grid-template-columns: 1fr;
-    }
   }
 
   .cols > div {

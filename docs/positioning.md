@@ -180,7 +180,7 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 
 ### 11. FAQ
 
-- **Heading:** Questions people ask.
+- **Heading:** Questions? Answers.
 
 Short answers, the questions people will actually ask (David, 11 December 2026: the config and
 cloud-agent questions are cut; how Connect handles an agent's config belongs to docs, later):
@@ -219,8 +219,7 @@ How to say the name is not a question (David: "we're too cool"): the hero's sub 
   blue).
 - **Footer:** the wordmark, `OYEZ.`, across the whole width; under a bone rule, the page's
   sections; GitHub, Changelog, @oyez (pending L0 calls 1 and 4, L9); oyez.sh (pending L0 call 1),
-  Made in Saint-Ouen, bisous. © 2026. Beside the links, the stickers (the box, `O.`, the pixel
-  slab, `$ oyez --help`, the two lines), as the brand board draws them: the brand's sign-off. No tagline. The address reads `oyez.sh – Oh, Yeah.`
+  Made in Saint-Ouen, bisous. © 2026. No tagline. The address reads `oyez.sh – Oh, Yeah.`
 
 ---
 
