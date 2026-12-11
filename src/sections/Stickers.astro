@@ -1,0 +1,160 @@
+---
+// A lead from the boards (atelier repo, brand/oyez/creative-work, B2-Applied, "Stickers: the thing
+// developers actually put on a laptop"), drawn as a draft for David to judge: the brand's loud
+// moments as people share them (positioning.md §8, Volume), scattered as stickers, before the
+// close. The box, `O.` on a disc, the command, the two lines and the pixel slab, each tilted (the
+// box's one exception: stickers, brand/oyez/README.md). Drawn at 1400 by 400 and scaled to fit
+// (`Drawn`); it does not move.
+import Drawn from "../components/Drawn.astro";
+import Mark from "../components/Mark.astro";
+import PixelSlab from "../components/PixelSlab.astro";
+---
+
+<section class="stickers draft" data-draft="the stickers, before the close">
+  <div class="wrap">
+    <Drawn
+      class="sheet"
+      label="Stickers: the oyez box, the O. on a disc, the command oyez --help, Never leave an agent waiting, Your agents work. You decide., and the box in terminal pixels."
+    >
+      <div class="board">
+        <div class="st box">
+          <Mark kind="box" />
+        </div>
+        <div class="st disc">
+          <svg viewBox="0 0 132 100" aria-hidden="true">
+            <circle class="ring" cx="50" cy="50" r="37"></circle>
+            <circle class="stop" cx="115" cy="85" r="15"></circle>
+          </svg>
+        </div>
+        <div class="st help">
+          <span>$</span> oyez --help
+        </div>
+        <div class="st pixels">
+          <PixelSlab />
+        </div>
+        <div class="st line">Never leave an agent waiting.</div>
+        <div class="st close">
+          Your agents work.
+          <br />
+          You decide.
+        </div>
+      </div>
+    </Drawn>
+  </div>
+</section>
+
+<style>
+  .stickers {
+    padding-top: var(--section-top);
+  }
+
+  .wrap :global(.sheet) {
+    --w: 1400px;
+    --h: 400px;
+    --min: 0.25;
+  }
+
+  .board {
+    position: relative;
+    height: 100%;
+  }
+
+  /* A sticker: placed, tilted, lifted off the ground by a shadow, as the board draws them. */
+  .st {
+    position: absolute;
+    box-shadow: 0 6px 14px rgb(0 0 0 / 40%);
+    line-height: 0;
+  }
+
+  .box {
+    top: 40px;
+    left: 20px;
+    transform: rotate(-5deg);
+  }
+
+  .box :global(.mark) {
+    height: 104px;
+  }
+
+  .disc {
+    top: 20px;
+    left: 380px;
+    display: grid;
+    place-items: center;
+    width: 172px;
+    height: 172px;
+    border: 6px solid var(--bone);
+    border-radius: 50%;
+    background: var(--night);
+    transform: rotate(8deg);
+  }
+
+  .disc svg {
+    width: 84px;
+  }
+
+  .ring {
+    fill: none;
+    stroke: var(--bone);
+    stroke-width: 26;
+  }
+
+  .stop {
+    fill: var(--bone);
+  }
+
+  .help {
+    top: 56px;
+    left: 610px;
+    padding: 16px 22px;
+    border: 2px solid var(--bone);
+    background: var(--night);
+    color: var(--bone);
+    font: var(--weight-semibold) 26px/1 var(--font);
+    transform: rotate(-3deg);
+  }
+
+  .help span {
+    color: var(--bone-quiet);
+  }
+
+  .pixels {
+    top: 36px;
+    left: 960px;
+    padding: 14px;
+    background: var(--night);
+    transform: rotate(4deg);
+  }
+
+  .pixels :global(.slab) {
+    width: 380px;
+  }
+
+  .line,
+  .close {
+    font: 900 44px/0.9 var(--font-display);
+    white-space: nowrap;
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+  }
+
+  .line {
+    top: 250px;
+    left: 30px;
+    padding: 14px 22px 10px;
+    background: var(--bone);
+    color: var(--night);
+    transform: rotate(2deg);
+  }
+
+  .close {
+    top: 220px;
+    left: 920px;
+    padding: 14px 20px 10px;
+    border: 2px solid var(--bone);
+    background: var(--night);
+    color: var(--bone);
+    font-size: 36px;
+    transform: rotate(-3deg);
+  }
+</style>

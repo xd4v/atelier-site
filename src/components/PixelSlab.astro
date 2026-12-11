@@ -1,0 +1,30 @@
+---
+// The box as the terminal draws it (atelier repo, brand/oyez/assets/Terminal, banner-80.txt): 80
+// columns by 10 rows of █ ▀ ▄ and space, two square pixels a cell, so 80 by 20 pixels here, the
+// bone ones drawn and the letters left as the ground. Taken from the boards' SlabBanner, as one
+// path. Its size is the class's: a width.
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class:list={["slab", className]}
+  viewBox="0 0 80 20"
+  preserveAspectRatio="none"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+>
+  <path d="M0 0h80v1h-80zM0 1h80v1h-80zM0 2h11v1h-11zM17 2h5v1h-5zM27 2h5v1h-5zM36 2h3v1h-3zM52 2h1v1h-1zM67 2h13v1h-13zM0 3h9v1h-9zM19 3h3v1h-3zM27 3h4v1h-4zM36 3h3v1h-3zM52 3h1v1h-1zM67 3h13v1h-13zM0 4h8v1h-8zM20 4h3v1h-3zM28 4h2v1h-2zM35 4h4v1h-4zM52 4h1v1h-1zM67 4h13v1h-13zM0 5h7v1h-7zM21 5h3v1h-3zM28 5h2v1h-2zM35 5h4v1h-4zM52 5h1v1h-1zM67 5h13v1h-13zM0 6h7v1h-7zM12 6h4v1h-4zM21 6h3v1h-3zM34 6h5v1h-5zM43 6h17v1h-17zM67 6h13v1h-13zM0 7h6v1h-6zM11 7h6v1h-6zM22 7h3v1h-3zM33 7h6v1h-6zM43 7h17v1h-17zM66 7h14v1h-14zM0 8h6v1h-6zM10 8h8v1h-8zM22 8h3v1h-3zM33 8h6v1h-6zM50 8h9v1h-9zM65 8h15v1h-15zM0 9h6v1h-6zM10 9h8v1h-8zM22 9h4v1h-4zM32 9h7v1h-7zM50 9h8v1h-8zM64 9h16v1h-16zM0 10h6v1h-6zM10 10h8v1h-8zM22 10h5v1h-5zM32 10h7v1h-7zM50 10h7v1h-7zM63 10h17v1h-17zM0 11h6v1h-6zM10 11h8v1h-8zM22 11h5v1h-5zM31 11h8v1h-8zM50 11h6v1h-6zM62 11h18v1h-18zM0 12h6v1h-6zM11 12h6v1h-6zM22 12h5v1h-5zM31 12h8v1h-8zM43 12h12v1h-12zM61 12h19v1h-19zM0 13h7v1h-7zM12 13h4v1h-4zM21 13h6v1h-6zM31 13h8v1h-8zM43 13h11v1h-11zM60 13h10v1h-10zM72 13h8v1h-8zM0 14h7v1h-7zM21 14h6v1h-6zM31 14h8v1h-8zM52 14h1v1h-1zM67 14h2v1h-2zM73 14h7v1h-7zM0 15h8v1h-8zM20 15h7v1h-7zM31 15h8v1h-8zM52 15h1v1h-1zM67 15h2v1h-2zM74 15h6v1h-6zM0 16h9v1h-9zM19 16h8v1h-8zM31 16h8v1h-8zM52 16h1v1h-1zM67 16h2v1h-2zM73 16h7v1h-7zM0 17h11v1h-11zM17 17h10v1h-10zM31 17h8v1h-8zM52 17h1v1h-1zM67 17h3v1h-3zM73 17h7v1h-7zM0 18h80v1h-80zM0 19h80v1h-80z"></path>
+</svg>
+
+<style>
+  .slab {
+    display: block;
+    height: auto;
+    aspect-ratio: 80 / 22;
+    fill: var(--bone);
+  }
+</style>
