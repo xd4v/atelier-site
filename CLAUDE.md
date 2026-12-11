@@ -43,9 +43,10 @@ is the look it replaced; its drawings of the product still hold.
 - **The name** is `oyez`, lowercase, wherever it is a word, at the start of a sentence too.
   `OYEZ.` only as the box and the wordmark (`Mark.astro`), drawn from the masters' outlines,
   never typed.
-- **Night ground, bone type.** Each section opens with a 2 px bone rule and a short label in mono
-  capitals; a story's act with its own label (`1 / anxiety`) and its title a step louder. Square
-  corners outside.
+- **Night ground, bone type.** Each section opens with a bone rule, then its title, one size for
+  every section; no label over it (David, 11 December 2026: "Drop the section names"). The title
+  and its words on the left, the product on the right from the top, where it fits; under them
+  where it needs the width. Square corners outside.
 - **One filled shape** outside: the box and the one blue button. Nothing else is filled.
 - **It cuts, it does not animate.** The page has no motion of its own; what moves is the product,
   in its drawings (a working dot breathing, the hero's board playing).

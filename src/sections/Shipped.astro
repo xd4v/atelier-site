@@ -90,12 +90,10 @@ const days: { day: string; date?: string; tasks: Done[] }[] = [
     ],
   },
 ];
-
-const count = days.reduce((sum, { tasks }) => sum + tasks.length, 0);
 ---
 
-<Section label="4 / pride" aside={`done · last 7 days · ${count} tasks`}>
-  <h2 class="h act">Look at what you shipped.</h2>
+<Section>
+  <h2 class="h">Look at what you shipped.</h2>
   <p class="lede">
     Every task you finished, a day at a time: when it landed, what it changed, who did it.{" "}
     <b>Not a report for anyone else. Yours.</b>

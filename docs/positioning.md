@@ -22,10 +22,10 @@ Sections 1 to 6 moved there on 11 December 2026; the numbers below are kept so t
 ## 7. The page, top to bottom
 
 The page is the loudest surface the brand has: a loud brand around a quiet tool (`positioning.md`
-§8). Night ground, bone type; each section opened by a 2 px bone rule and a short label in mono
-capitals; every headline in Archivo at its blackest, in capitals, ending with a full stop; every
-other word in JetBrains Mono. The box in the nav and the wordmark across the foot. Under each
-headline, the product as it is, silent: drawn in HTML at its own size and scaled to fit, its own
+§8). Night ground, bone type; each section opened by a bone rule, no label over its title (David,
+11 December 2026); every headline, one size for every section, in Archivo at its blackest, in capitals, ending with a full stop; every
+other word in JetBrains Mono. The box in the nav and the wordmark across the foot. Beside each
+headline and its words, or under them when it needs the width, the product as it is, silent: drawn in HTML at its own size and scaled to fit, its own
 mono, hairlines and dots, live where it moves. The page itself cuts, it does not animate. **And it
 obeys the app's colour rules:** lime only where an agent is working (the breathing dots in the
 hero), blue only where you can act (the download button, the page's only solid blue; inside a
@@ -36,9 +36,7 @@ language of the dot before anyone installs.
 Anxiety: nine tabs, an agent stuck since lunch (the problem). Relief: one dot tells you where
 you are needed (the problem's answer, the space). Confidence: you are sure of the work before the
 PR exists (the checks, plain files). Pride: a week of finished work, laid out by day (what you
-shipped). Every section belongs to one of the four; a section that belongs to none is cut. Each
-act opens with its own label (`1 / anxiety` to `4 / pride`) and its title a step louder than a
-section's (`positioning.md` §9).
+shipped). Every section belongs to one of the four; a section that belongs to none is cut.
 
 ### 1. Hero
 
@@ -65,7 +63,6 @@ typical terminal with tabs is a pain; we built a board with lights"; it absorbed
 section). Plain words at the top of the page; keys and how it works come further down.
 
 - **Heading:** Which tab was it?
-- **Label:** 1 / anxiety · the problem · 9 tabs; its answer, 2 / relief · the dot · 1 board
 - **Body:** Working with tabs in a terminal is taxing. You can run several agents in parallel, but
   nothing tells you which one needs you, so they sit idle more than they should. **Terminals have
   no idea what they are for.**
@@ -89,7 +86,6 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 ### 4. The space (Pillar 2)
 
 - **Heading:** Every task gets its own desk.
-- **Label:** the space · task/drag-cards
 - **Body:** Open a task and its space opens: terminals in its own worktree, its markdown file
   beside them, the worktree set up as your repo needs. Type `claude`, `codex` or `pi` as you
   always do. **Close the app and everything comes back, agents included.**
@@ -109,7 +105,6 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 ### 5. The checks (Pillar 3)
 
 - **Heading:** Push without the flinch.
-- **Label:** 3 / confidence · review → done
 - **Body:** Your agent moves its task to review on its own and writes what it did in the task
   file. When it is right, move it on: **the task moves at once, and your board's checks run after
   it**: tests, push, the pull request. One that fails takes the task back, and shows you why.
@@ -129,7 +124,6 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 ### 6. Plain files (Foundation A)
 
 - **Heading:** Your board is a folder. Your workflow is a file.
-- **Label:** plain files · ~/vault
 - **Body:** Every task is a markdown file in git. oyez changes a status by rewriting one line,
   commits on its own and syncs in the background. Read your tasks on GitHub, edit them in vim.
   **Nothing lives in our database, because there isn't one.**
@@ -146,7 +140,6 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 ### 7. Your agents (Foundation B)
 
 - **Heading:** Bring your own agent.
-- **Label:** your agents · no model of its own
 - **Body:** Claude Code, Codex and pi connect in one click. Any other CLI agent reports with one
   line. **Your agents, your subscriptions, your choice.** Switch tomorrow; the board does not
   care.
@@ -159,7 +152,6 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 ### 8. Speed (Foundation C)
 
 - **Heading:** Native, and measured.
-- **Label:** speed · rust · gpui · alacritty_terminal
 - **Body:** Written in Rust and drawn on the GPU with GPUI, the framework behind Zed. Terminals run
   on `alacritty_terminal`. Three numbers, not adjectives.
 - **Visual:** three numbers, set large: `1 ms` a frame, scrolling a board of 1,000 tasks · `3 ms`
@@ -169,7 +161,6 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 ### 9. What oyez is not
 
 - **Heading:** What it doesn't do.
-- **Label:** on purpose · 6
 - **Body**, a plain list, each line then, quieter, why:
   - It doesn't run agents in the cloud. They run on your Mac, where you can see them.
   - It doesn't start or prompt your agents. You do.
@@ -182,7 +173,6 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 ### 10. Pricing
 
 - **Heading:** Free for individuals.
-- **Label:** pricing · no account
 - **Body:** oyez is free for individuals: every feature, with your own git remote for sync.
   **No account, no credit card.**
 - **Visual:** one plan, set as a price tag, no card: individuals, `FREE.` in display capitals, every feature in the app, sync through your own git
@@ -193,7 +183,6 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 ### 11. FAQ
 
 - **Heading:** Questions people ask.
-- **Label:** faq · 6
 
 Short answers, the questions people will actually ask (David, 11 December 2026: the config and
 cloud-agent questions are cut; how Connect handles an agent's config belongs to docs, later):
@@ -216,7 +205,6 @@ cloud-agent questions are cut; how Connect handles an agent's config belongs to 
 ### 12. What you shipped (pride)
 
 - **Heading:** Look at what you shipped.
-- **Label:** 4 / pride · done · last 7 days · 11 tasks
 - **Body:** Every task you finished, a day at a time: when it landed, what it changed, who did
   it. **Not a report for anyone else. Yours.**
 - **Visual:** the done timeline (`atelier-done-timeline`), a real week of it: `today · sun 6 dec`,

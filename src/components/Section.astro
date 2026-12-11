@@ -1,27 +1,25 @@
 ---
 // A section of the page, as the brand opens one (atelier repo, brand/oyez/volume.md, "Building the
-// website (loud)"; the boards' HTML, creative-work): a 2 px bone rule, a short label in mono
-// capitals under it, what it is on the left and a fact on the right; then its title in display
-// capitals (`.h`; `.h.act` for the title of one of the story's four acts, a step louder) and its
-// line of mono (`.lede`), set by the section in its slot, and the product drawn under them.
+// website (loud)"; the boards' HTML, creative-work): a bone rule, then its title in display
+// capitals (`.h`), one size for every section, and its line of mono (`.lede`), set by the section
+// in its slot. No label over the title (David, 11 December 2026: "Drop the section names"); the
+// review sheet (/frame) alone captions its sections, with `label`. The product goes beside the
+// words (`.two`: title and lede on the left, the picture on the right, from the top) or, when it
+// needs the width, under them.
 interface Props {
-  /** What it is, in the label's left: `the problem`. */
-  label: string;
-  /** A fact, in the label's right: `9 tabs`. */
-  aside?: string;
+  /** The review sheet's caption, in mono capitals over the title; none on the page. */
+  label?: string;
   /** The section's anchor, for a link to it. */
   id?: string;
 }
 
-const { label, aside, id } = Astro.props;
+const { label, id } = Astro.props;
 ---
 
 <section class="s" id={id}>
   <div class="wrap">
-    <div class="lab">
-      <span>{label}</span>
-      {aside && <span class="r">{aside}</span>}
-    </div>
+    <div class="rule"></div>
+    {label && <div class="lab">{label}</div>}
     <slot />
   </div>
 </section>
@@ -31,36 +29,26 @@ const { label, aside, id } = Astro.props;
     padding: var(--section-top) 0 0;
   }
 
-  .lab {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 24px;
-    padding-top: 14px;
+  .rule {
     border-top: var(--rule) solid var(--bone);
+  }
+
+  .lab {
+    padding-top: 14px;
     color: var(--bone);
     font: var(--size-label) / 1.4 var(--font);
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
   }
 
-  .r {
-    margin-left: auto;
-  }
-
   .s :global(.h) {
     max-width: 18ch;
-    margin: clamp(32px, 4vw, 56px) 0 0;
+    margin: clamp(28px, 3.4vw, 48px) 0 0;
     color: var(--bone);
     font: 900 var(--size-display-m) / var(--leading-display-m) var(--font-display);
     letter-spacing: var(--tracking-display);
     text-transform: uppercase;
     text-wrap: balance;
-  }
-
-  .s :global(.h.act) {
-    max-width: 14ch;
-    font-size: var(--size-display-l);
-    line-height: var(--leading-display-l);
   }
 
   .s :global(.lede) {
@@ -75,25 +63,21 @@ const { label, aside, id } = Astro.props;
     font-weight: var(--weight-regular);
   }
 
-  /* The words on the left, the product on the right, both under the title; stacked when narrow. */
-  .s :global(.under) {
+  /* The words on the left, the product on the right from the top; stacked when narrow. */
+  .s :global(.two) {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-    gap: var(--col-gap) clamp(32px, 5vw, 96px);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--col-gap) clamp(32px, 4.4vw, 80px);
     align-items: start;
   }
 
-  .s :global(.under > .lede) {
-    margin-top: clamp(32px, 4vw, 56px);
+  .s :global(.two > .stage) {
+    margin-top: clamp(28px, 3.4vw, 48px);
   }
 
   @media (max-width: 960px) {
-    .s :global(.under) {
+    .s :global(.two) {
       grid-template-columns: 1fr;
-    }
-
-    .s :global(.under > .lede) {
-      margin-top: clamp(20px, 2.4vw, 32px);
     }
   }
 

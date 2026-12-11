@@ -14,7 +14,7 @@ const reports: { state: "working" | "waiting" | "done"; lights: string }[] = [
 ];
 ---
 
-<Section label="your agents" aside="no model of its own">
+<Section>
   <h2 class="h">Bring your own agent.</h2>
   <p class="lede">
     Claude Code, Codex and pi connect in one click. Any other CLI agent reports with one line.{" "}
@@ -50,15 +50,21 @@ const reports: { state: "working" | "waiting" | "done"; lights: string }[] = [
 </Section>
 
 <style>
+  /* Four names side by side, a bone rule between each, none over them (David's note). */
   .agents {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     margin-top: clamp(40px, 5vw, 72px);
-    border-top: var(--rule) solid var(--bone);
   }
 
   .agents div {
-    padding: 24px 20px 28px 0;
+    padding: 4px clamp(16px, 2vw, 30px) 28px;
+    border-left: var(--rule) solid var(--bone);
+  }
+
+  .agents div:first-child {
+    padding-left: 0;
+    border-left: 0;
   }
 
   .agents b {
@@ -83,6 +89,11 @@ const reports: { state: "working" | "waiting" | "done"; lights: string }[] = [
   @media (max-width: 760px) {
     .agents {
       grid-template-columns: 1fr 1fr;
+    }
+
+    .agents div:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
     }
   }
 
