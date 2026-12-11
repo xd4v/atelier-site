@@ -1,8 +1,11 @@
 // @ts-check
 import { defineConfig, envField, fontProviders } from "astro/config";
+import { feedback } from "./scripts/feedback.mjs";
 
 // Static output, no adapter: one page needs no server.
 export default defineConfig({
+  // The comment tool's store, under `pnpm dev` only (scripts/feedback.mjs).
+  vite: { plugins: [feedback()] },
   env: {
     schema: {
       // Set by Vercel at build time; unset on this Mac and in CI. Only production loads analytics.

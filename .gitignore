@@ -4,3 +4,6 @@ dist/
 .env
 .env.*
 .DS_Store
+
+# The comment tool's notes (scripts/feedback.mjs): read by the agent, never committed.
+feedback/

@@ -1,24 +1,69 @@
 ---
 // 2. The problem (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David, 10
 // December 2026): anxiety, the arc's first feeling. Beside the words, the page's only "before": a
-// terminal with nine tabs that say nothing of what they are for, one with a blue dot too small to
-// see, showing an agent that finished a while ago.
+// terminal with nine tabs that say nothing of what they are for, none saying which one waits,
+// showing an agent that finished a while ago. Then the turn to relief, which was the dot's own
+// section until David merged them (11 December 2026: "working in a terminal with tabs is a pain;
+// we built a board with lights"): the same three agents on a board, drawn at the same size, each
+// with its light, the one waiting on you blue.
 import Section from "../components/Section.astro";
 import Drawn from "../components/Drawn.astro";
+import Dot from "../components/Dot.astro";
 
 const tabs = ["zsh", "claude", "zsh", "claude", "node", "zsh", "claude", "cargo", "zsh"];
 const current = 3;
-const waiting = 6;
+
+type Light = "idle" | "working" | "waiting";
+interface Card {
+  title: string;
+  meta: string;
+  light: Light;
+  /** The part of the meta line said in the primary tone: what it is doing, or that it needs you. */
+  doing?: string;
+}
+
+// The terminal's three agents, now each a card: one working, one waiting on you, one finished and
+// in review; and two tasks not started.
+const columns: { name: string; cards: Card[] }[] = [
+  {
+    name: "todo",
+    cards: [
+      { title: "Settings: shortcuts and theme", meta: "m5-5 · 2d ago", light: "idle" },
+      { title: "Auto-update", meta: "m6-2 · 2d ago", light: "idle" },
+    ],
+  },
+  {
+    name: "ongoing",
+    cards: [
+      {
+        title: "Rename a task from the title bar",
+        meta: "rename · ",
+        doing: "needs you · 12m",
+        light: "waiting",
+      },
+      {
+        title: "Drag tasks between columns",
+        meta: "drag-cards · ",
+        doing: "testing 16s",
+        light: "working",
+      },
+    ],
+  },
+  {
+    name: "review",
+    cards: [{ title: "Export a board as markdown", meta: "export · +126 −1 · now", light: "idle" }],
+  },
+];
 ---
 
-<Section label="the problem" aside="9 tabs" id="how">
+<Section label="the problem" aside="9 tabs, 1 board" id="how">
   <div class="split">
     <div class="txt">
-      <h2 class="h rv">Agents got fast. Your attention didn't.</h2>
+      <h2 class="h rv">Which tab was it?</h2>
       <p class="lede rv">
-        You started three agents on three tasks. One is done. One has been asking permission to run{" "}
-        <code>cargo test</code> for twelve minutes. You will find out which when you click through
-        every tab. <b>Terminals have no idea what they are for.</b>
+        Working with tabs in a terminal is taxing. You can run several agents in parallel, but
+        nothing tells you which one needs you, so they sit idle more than they should.{" "}
+        <b>Terminals have no idea what they are for.</b>
       </p>
     </div>
     <div class="stage rv">
@@ -34,10 +79,7 @@ const waiting = 6;
           </div>
           <div class="tabs" aria-hidden="true">
             {tabs.map((tab, i) => (
-              <span class:list={{ on: i === current }}>
-                {tab}
-                {i === waiting && <i class="tiny" />}
-              </span>
+              <span class:list={{ on: i === current }}>{tab}</span>
             ))}
           </div>
           <pre class="term"><span class="m">$</span> claude "Export a board as markdown"
@@ -56,9 +98,148 @@ Done. Two files changed, nine tests pass.
       </p>
     </div>
   </div>
+  <div class="split after">
+    <div class="stage rv">
+      <Drawn
+        class="board-shot"
+        label="The same agents on a board: one working, its light lime; one waiting on you, its light blue; one finished, in review."
+      >
+        <div class="win">
+          <div class="tbar">
+            <span class="lights" aria-hidden="true">
+              <i class="tl"></i>
+              <i class="tl"></i>
+              <i class="tl"></i>
+            </span>
+            <span>atelier</span>
+            <span class="secondary">5 tasks</span>
+          </div>
+          <div class="cols">
+            {columns.map(({ name, cards }) => (
+              <div>
+                <div class="ch">
+                  {name}
+                  <span>{cards.length}</span>
+                </div>
+                {cards.map(({ title, meta, doing, light }) => (
+                  <div class="card">
+                    <Dot state={light} />
+                    <span class="t">{title}</span>
+                    <span class:list={["m", { you: light === "waiting" }]}>
+                      {meta}
+                      {doing && <span class="w">{doing}</span>}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div class="sbar">
+            <span class="it">
+              <Dot state="working" />1 agent working
+            </span>
+            <span class="sep">·</span>
+            <span class="it lk">
+              <Dot state="waiting" />1 waiting on you
+            </span>
+          </div>
+        </div>
+      </Drawn>
+      <p class="joke">The same agents. The one waiting on you is blue.</p>
+    </div>
+    <div class="txt">
+      <h3 class="h rv">Every agent. One glance.</h3>
+      <p class="lede rv">
+        Every task is a card, and every agent on it has a light: lime while it works, blue when it
+        needs you, on the board and in the sidebar. <b>You see where you are needed at a glance.</b>
+      </p>
+    </div>
+  </div>
 </Section>
 
 <style>
+  /* The turn: the picture first, the words beside it, the opposite of the problem's. */
+  .after {
+    margin-top: clamp(64px, 8vw, 120px);
+  }
+
+  @media (min-width: 901px) {
+    .split.after {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .after .stage {
+      margin-top: 0;
+    }
+  }
+
+  /* The board, drawn at the terminal's size: 760 by 356. */
+  .stage :global(.board-shot) {
+    --w: 760px;
+    --h: 356px;
+    --min: 0.46;
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: start;
+    height: 279px;
+    padding: 20px 24px 0;
+  }
+
+  .ch {
+    display: flex;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: var(--hairline-width) solid var(--hairline);
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 6px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 4px;
+    padding: 12px 0;
+    border-bottom: var(--hairline-width) solid var(--hairline);
+    font-size: 12px;
+  }
+
+  .card :global(.dot) {
+    margin-top: 6px;
+  }
+
+  .t {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .m {
+    grid-column: 2;
+    overflow: hidden;
+    color: var(--text-secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .m .w {
+    color: var(--text);
+  }
+
+  .m.you .w {
+    color: var(--you);
+  }
+
+  .after .sbar {
+    padding: 8px 24px;
+  }
+
   /* The drawing's own measures: a terminal window at 760 by 356, as the mockup draws it. */
   .stage :global(.problem-shot) {
     --w: 760px;
@@ -88,15 +269,6 @@ Done. Two files changed, nine tests pass.
   .tabs span.on {
     background: var(--ground);
     color: var(--text);
-  }
-
-  /* The one waiting: smaller than the app's dot, and dimmed, so nobody sees it. */
-  .tiny {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--you);
-    opacity: 0.75;
   }
 
   .term {

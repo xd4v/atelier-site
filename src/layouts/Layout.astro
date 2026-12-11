@@ -16,6 +16,11 @@ interface Props {
 }
 
 const { title, description, noindex = false } = Astro.props;
+
+// The comment tool, under `pnpm dev` only: imported only there, so a build has none of it.
+const Feedback = import.meta.env.DEV
+  ? (await import("../components/Feedback.astro")).default
+  : undefined;
 ---
 
 <!doctype html>
@@ -38,6 +43,7 @@ const { title, description, noindex = false } = Astro.props;
       // outside the head.
       VERCEL_ENV === "production" && <Analytics />
     }
+    {Feedback && <Feedback />}
   </body>
 </html>
 
@@ -112,6 +118,26 @@ const { title, description, noindex = false } = Astro.props;
     max-width: calc(var(--wrap) + 2 * var(--gutter));
     margin: 0 auto;
     padding: 0 var(--gutter);
+  }
+
+  /*
+   * A proposal drawn on the page for David to judge in place (L10): red until he keeps it, then
+   * the class goes; one he drops goes with it.
+   */
+  .draft {
+    position: relative;
+    outline: 1px dashed #ff4d6d;
+    outline-offset: 8px;
+    background-image: linear-gradient(rgb(255 77 109 / 7%), rgb(255 77 109 / 7%));
+  }
+
+  .draft::after {
+    position: absolute;
+    top: -26px;
+    right: -8px;
+    color: #ff4d6d;
+    font: 11px var(--font);
+    content: "draft · " attr(data-draft);
   }
 
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {

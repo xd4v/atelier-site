@@ -137,13 +137,16 @@ is kept.
         goes quiet.
       </div>
       <div>
-        <b>A worktree per task.</b>Each repo a task touches gets <code>task/&lt;id&gt;</code>, set
-        up by your <code>repos.yml</code> before your shell starts: dependencies installed,{" "}
-        <code>.env</code> linked.
+        <b>Every task gets its own branch.</b>Technically, its own <em>worktree</em>: a copy of each
+        repo it touches, ready before your shell starts.
       </div>
       <div>
         <b>Nothing is lost.</b>Layout, folders, each agent's session and what each shell showed come
         back. <code>⇧⌘F</code> searches what any task's terminals printed, closed ones included.
+      </div>
+      <div>
+        <b>⌘-click everything.</b>A file path, a URL, a task's id: whatever a pane prints takes you
+        there in one click.
       </div>
     </div>
   </div>
@@ -181,7 +184,7 @@ is kept.
 
   .notes {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: clamp(20px, 3vw, 40px);
     margin-top: 44px;
   }
@@ -203,6 +206,12 @@ is kept.
   .notes code {
     color: var(--text);
     font-size: 0.86em;
+  }
+
+  @media (max-width: 1100px) {
+    .notes {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
   @media (max-width: 760px) {

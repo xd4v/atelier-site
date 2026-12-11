@@ -1,8 +1,9 @@
 ---
 // 6. Plain files, Foundation A (`docs/positioning.md` §7), as the mockup draws it (atelier-landing,
 // David, 10 December 2026): confidence. Three files in the page's type, not screenshots: a task
-// file, the one-line `git diff` Atelier committed when it moved, and the `board.yml` whose hooks
-// ran on that move.
+// file (a payments task, which most developers have lived), the one-line `git diff` Atelier
+// committed when it moved, and the `board.yml` whose hooks ran on that move, in the app's own
+// format (decisions.md §11).
 import Section from "../components/Section.astro";
 import Dot from "../components/Dot.astro";
 ---
@@ -17,33 +18,33 @@ import Dot from "../components/Dot.astro";
   <div class="files rv">
     <div class="file">
       <div class="fh">
-        <b>drag-cards.md</b>
+        <b>stripe-retries.md</b>
         <span class="r">task</span>
       </div>
       <pre><span class="m">---
-id: drag-cards
+id: stripe-retries
 status: done
-branch: task/drag-cards
+branch: task/stripe-retries
 ---</span>
 
 ## Spec
-Drag a task to another column to
-change its status. Escape cancels.
+Retry a failed Stripe webhook three
+times, then flag the payment.
 
 ## Implementation
-DragState tracks the task, its origin
-and the hovered column. Commits on
-drop. 12 tests.</pre>
+Retries with backoff (1s, 2s, 4s),
+keyed on the event id, so a payment
+is never charged twice. 9 tests.</pre>
     </div>
     <div class="file">
       <div class="fh">
         <b>git diff</b>
         <span class="r">one line</span>
       </div>
-      <pre><span class="m">tasks/drag-cards.md</span>
+      <pre><span class="m">boards/payments/stripe-retries.md</span>
 <span class="d">@@ -2,3 +2,3 @@</span>
- id: drag-cards
-<span class="del">-status: review</span><span class="add">+status: done</span> branch: task/drag-cards</pre>
+ id: stripe-retries
+<span class="del">-status: review</span><span class="add">+status: done</span> branch: task/stripe-retries</pre>
       <div class="cap">committed by Atelier, 17:52</div>
     </div>
     <div class="file">
@@ -51,22 +52,21 @@ drop. 12 tests.</pre>
         <b>board.yml</b>
         <span class="r">
           <Dot state="automating" />
-          ran on that move
+          hooks ran on status change
         </span>
       </div>
-      <pre><span class="m">columns:</span>
-  todo:
-  ongoing:
-  review:
-  done:
-    - cargo test
-    - git push -u origin HEAD
-    - gh pr create --fill
+      <pre><span class="m">columns:</span> [todo, ongoing, review, done]
+<span class="m">hooks:</span>
+  <span class="m">on_status:</span>
+    done:
+      - pnpm test
+      - git push -u origin HEAD
+      - gh pr create --fill
 
-<span class="m"># one line each. anything that runs
-# in a shell: a deploy, a message
-# to your chat.</span></pre>
-      <div class="cap">every command asks before it first runs</div>
+<span class="m"># hooks: one line each. anything
+# that runs in a shell: a deploy,
+# a message to your chat.</span></pre>
+      <div class="cap">every hook asks before it first runs</div>
     </div>
   </div>
   <p class="aside">
