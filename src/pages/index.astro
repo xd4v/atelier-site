@@ -1,8 +1,9 @@
 ---
 // The page, top to bottom (`docs/positioning.md` §7), at full volume (oyez repo, positioning.md
-// §8, Volume): each section is its own file in src/sections, in the story's order, each act opened
-// by its title in display capitals: anxiety and relief (the problem, the space), confidence (the
-// checks, plain files, your agents, speed), pride (what you shipped). The top is the hero's.
+// §8, Volume): each section is its own file in src/sections. First the story, in one run (David,
+// 12 December 2026, with Impeccable's critique): anxiety and relief (the problem, the space),
+// confidence (the checks, plain files), pride (what you shipped). Then the facts in one band (your
+// agents, speed, what it doesn't do, the price), the questions, and the close.
 import Layout from "../layouts/Layout.astro";
 import Footer from "../components/Footer.astro";
 import Hero from "../sections/Hero.astro";
@@ -10,10 +11,7 @@ import Problem from "../sections/Problem.astro";
 import Space from "../sections/Space.astro";
 import Checks from "../sections/Checks.astro";
 import Files from "../sections/Files.astro";
-import Agents from "../sections/Agents.astro";
-import Speed from "../sections/Speed.astro";
-import Not from "../sections/Not.astro";
-import Pricing from "../sections/Pricing.astro";
+import Facts from "../sections/Facts.astro";
 import Faq from "../sections/Faq.astro";
 import Shipped from "../sections/Shipped.astro";
 import Close from "../sections/Close.astro";
@@ -29,12 +27,9 @@ import Close from "../sections/Close.astro";
     <Space />
     <Checks />
     <Files />
-    <Agents />
-    <Speed />
-    <Not />
-    <Pricing />
-    <Faq />
     <Shipped />
+    <Facts />
+    <Faq />
     <Close />
   </main>
   <Footer />

@@ -38,6 +38,11 @@ you are needed (the problem's answer, the space). Confidence: you are sure of th
 PR exists (the checks, plain files). Pride: a week of finished work, laid out by day (what you
 shipped). Every section belongs to one of the four; a section that belongs to none is cut.
 
+**The order** (David, 12 December 2026, with Impeccable's critique): the story in one run, 1 to
+6 then 12 (what you shipped right after plain files); then 7 to 10 in one band of four quarters
+(your agents, speed, what it doesn't do, the price), then the FAQ and the close. The numbers below
+keep the sections' old places.
+
 ### 1. Hero
 
 - **Headline:** **Never leave an agent waiting.**

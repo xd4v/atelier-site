@@ -1,0 +1,270 @@
+---
+// 7 to 10. The facts, after the story (`docs/positioning.md` §7; David, 12 December 2026, with
+// Impeccable's critique: the story runs on its own, the facts in one band you scan in ten
+// seconds). Four quarters under the band's rule, each a title and what proves it: your agents
+// (Foundation B), speed (Foundation C, its numbers pending until measured, L0 call 8), what it
+// doesn't do, and the price (L0 call 3). Bone rules between them, as the manifesto sets columns.
+import Section from "../components/Section.astro";
+import Dot from "../components/Dot.astro";
+import { cli, measured, pricing } from "../site";
+
+const agents = ["Claude Code", "Codex", "pi"];
+const reports: { state: "working" | "waiting" | "done"; lights: string }[] = [
+  { state: "working", lights: "lime, everywhere" },
+  { state: "waiting", lights: "blue, a banner, the Dock badge" },
+  { state: "done", lights: "quiet" },
+];
+
+const numbers: { value: string; unit: string; what: string }[] = [
+  { value: "1", unit: "ms", what: "a frame, scrolling a board of 1,000 tasks" },
+  { value: "3", unit: "ms", what: "a keystroke, searching 10,000 task files" },
+  { value: "2", unit: "ms", what: "to open an 8 MB file" },
+];
+
+const nots: [string, string][] = [
+  ["It doesn't run agents in the cloud.", "They run on your Mac, where you can see them."],
+  ["It doesn't start or prompt your agents.", "You do."],
+  ["It has no AI of its own.", "No model, no tokens, no bill from us."],
+  ["It doesn't impose a process.", "Your columns, your hooks, your template."],
+  ["No plugins, no git panel, no browser.", "A column hook is one line of YAML."],
+  ["It doesn't need an account.", "Open it and point it at a folder."],
+];
+
+const gives = [
+  "Every feature in the app.",
+  "Sync through your own git remote.",
+  "Any number of boards and agents.",
+  "No account, no credit card.",
+];
+---
+
+<Section id="pricing">
+  <div class="facts">
+    <div class="q">
+      <h2 class="t">Bring your own agent.</h2>
+      <p class="names">
+        {agents.map((name) => (
+          <span>{name}</span>
+        ))}
+        <span class="any">any CLI agent</span>
+      </p>
+      <p class="say">
+        Claude Code, Codex and pi connect in one click. Any other reports with one line. Switch
+        tomorrow; the board does not care.
+      </p>
+      <div class="hook" data-pending={cli.pending}>
+        {reports.map(({ state, lights }) => (
+          <>
+            <code>
+              {cli.name} status {state}
+            </code>
+            <span class="lit">
+              <Dot state={state} />
+              {lights}
+            </span>
+          </>
+        ))}
+      </div>
+    </div>
+
+    <div class="q">
+      <h2 class="t">Native, and measured.</h2>
+      <p class="say">
+        Rust, drawn on the GPU with GPUI, the framework behind Zed. Terminals on{" "}
+        <code>alacritty_terminal</code>.
+      </p>
+      <dl data-pending={measured.pending}>
+        {numbers.map(({ value, unit, what }) => (
+          <div>
+            <dt>
+              {value}
+              <small>{unit}</small>
+            </dt>
+            <dd>{what}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="fine" data-pending={measured.pending}>
+        Measured on the release build, on {measured.on}.
+      </p>
+    </div>
+
+    <div class="q">
+      <h2 class="t">What it doesn't do.</h2>
+      <ul class="lines">
+        {nots.map(([not, why]) => (
+          <li>
+            {not} <span>{why}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="q">
+      <h2 class="t">Free for individuals.</h2>
+      <ul class="lines" data-pending={pricing.pending}>
+        {gives.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  /* Two by two, a bone rule between the columns and over the second row. */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .q {
+    padding: clamp(28px, 3.4vw, 48px) clamp(20px, 3vw, 48px) clamp(40px, 4vw, 64px) 0;
+  }
+
+  .q:nth-child(even) {
+    padding-right: 0;
+    padding-left: clamp(20px, 3vw, 48px);
+    border-left: var(--rule) solid var(--bone);
+  }
+
+  .q:nth-child(n + 3) {
+    border-top: var(--rule) solid var(--bone);
+  }
+
+  .t {
+    margin: 0;
+    color: var(--bone);
+    font: 900 var(--size-display-m) / var(--leading-display-m) var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+  }
+
+  .say {
+    max-width: 52ch;
+    margin: 20px 0 0;
+    color: var(--bone-body);
+    font: var(--size-text) / var(--leading-text) var(--font);
+  }
+
+  .say code {
+    color: var(--bone);
+  }
+
+  /* The agents' names, said out loud in a row; the open door quieter. */
+  .names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5em;
+    margin: 20px 0 0;
+    color: var(--bone);
+    font: 900 var(--size-display-s) / 1.1 var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+  }
+
+  .names span:not(:last-child)::after {
+    content: " /";
+    color: var(--bone-quiet);
+  }
+
+  .names .any {
+    color: var(--bone-quiet);
+  }
+
+  /* The product's own words: the line an agent runs, and what it lights. */
+  .hook {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 24px;
+    margin-top: 24px;
+    padding: 16px 18px;
+    border: var(--hairline-width) solid var(--hairline-strong);
+    border-radius: var(--radius);
+    color: var(--text);
+    font: 13px/1.8 var(--font);
+  }
+
+  .hook code {
+    font: inherit;
+  }
+
+  .lit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+  }
+
+  dl {
+    margin: 24px 0 0;
+    border-top: var(--hairline-width) solid var(--frame);
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: var(--col-gap);
+    align-items: baseline;
+    padding: 12px 0 10px;
+    border-bottom: var(--hairline-width) solid var(--frame);
+  }
+
+  dt {
+    color: var(--bone);
+    font: 900 var(--size-display-s) / 1 var(--font-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  small {
+    margin-left: 0.15em;
+    font: var(--size-label) var(--font);
+    letter-spacing: 0;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--bone-body);
+    font: var(--size-text) / var(--leading-text) var(--font);
+  }
+
+  .fine {
+    margin: 14px 0 0;
+    color: var(--bone-quiet);
+    font: var(--size-label) / var(--leading-text) var(--font);
+  }
+
+  .lines {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--hairline-width) solid var(--frame);
+  }
+
+  .lines li {
+    padding: 12px 0;
+    border-bottom: var(--hairline-width) solid var(--frame);
+    color: var(--bone);
+    font: var(--size-text) / var(--leading-text) var(--font);
+  }
+
+  .lines span {
+    color: var(--bone-quiet);
+  }
+
+  @media (max-width: 960px) {
+    .facts {
+      grid-template-columns: 1fr;
+    }
+
+    .q,
+    .q:nth-child(even) {
+      padding: 32px 0 40px;
+      border-left: 0;
+    }
+
+    .q + .q {
+      border-top: var(--rule) solid var(--bone);
+    }
+  }
+</style>
