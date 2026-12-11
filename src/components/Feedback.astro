@@ -5,7 +5,7 @@
 // (scripts/feedback.mjs), with where it was left (the section, a CSS path, the element's words),
 // and shows on the page as a numbered pin. The agent answers on the note; a pin with an answer
 // you have not replied to is drawn hollow. A pin opens its thread, where you answer back or
-// Resolve it, which takes it away. The page asks for the notes every few seconds, so an answer
+// Resolve it, which takes it away; a click anywhere else closes it. The page asks for the notes every few seconds, so an answer
 // shows without a reload.
 ---
 
@@ -117,6 +117,15 @@
     popover = null;
   };
 
+  // A click anywhere else closes the open note, as a popover does.
+  document.addEventListener(
+    "mousedown",
+    (event) => {
+      if (popover && !popover.contains(event.target as Node)) close();
+    },
+    true,
+  );
+
   const at = (box: HTMLElement, rect: DOMRect) => {
     box.style.top = `${rect.bottom + scrollY + 8}px`;
     box.style.left = `${Math.min(rect.left + scrollX, scrollX + innerWidth - 340)}px`;
@@ -199,7 +208,7 @@
     const actions = document.createElement("div");
     actions.className = "fb-actions";
     actions.innerHTML =
-      '<button type="button" data-close>Close</button><button type="button" data-resolve>Resolve</button><button type="submit">Reply</button>';
+      '<button type="button" data-resolve>Resolve</button><button type="submit">Reply</button>';
     box.append(where, thread, field, actions);
     at(box, rect);
     document.body.append(box);
@@ -223,7 +232,6 @@
       if (event.key === "Enter" && event.metaKey) void reply();
       if (event.key === "Escape") close();
     });
-    box.querySelector("[data-close]")?.addEventListener("click", close);
     box.querySelector("[data-resolve]")?.addEventListener("click", async () => {
       await fetch(`${api}?id=${encodeURIComponent(note.id)}`, { method: "DELETE" });
       close();
