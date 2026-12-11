@@ -203,8 +203,6 @@ How to say the name is not a question (David: "we're too cool"): the hero's sub 
 - **Visual:** the done timeline (`oyez-done-timeline`), a real week of it: `today · sun 6 dec`,
   the quiet dots down the day's rail, `+210 −34`, the avatars. Nothing on it moves or glows: the
   title is loud, and the work, finished, stays quiet under it.
-- **Beside the title:** the stickers (the box, `O.`, the pixel slab, `$ oyez --help`, the two
-  lines), as the brand board draws them: the one moment the brand speaks for you.
 - Not a pillar: it is not part of the loop, it is what the loop gives you. It sits last, just
   before the close, as the story's last feeling.
 
@@ -216,7 +214,8 @@ How to say the name is not a question (David: "we're too cool"): the hero's sub 
   blue).
 - **Footer:** the wordmark, `OYEZ.`, across the whole width; under a bone rule, the page's
   sections; GitHub, Changelog, @oyez (pending L0 calls 1 and 4, L9); oyez.sh (pending L0 call 1),
-  Made in Saint-Ouen, bisous. © 2026. No tagline. The address reads `oyez.sh – Oh, Yeah.`
+  Made in Saint-Ouen, bisous. © 2026. Beside the links, the stickers (the box, `O.`, the pixel
+  slab, `$ oyez --help`, the two lines), as the brand board draws them: the brand's sign-off. No tagline. The address reads `oyez.sh – Oh, Yeah.`
 
 ---
 

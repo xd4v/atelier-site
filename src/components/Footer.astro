@@ -1,9 +1,11 @@
 ---
 // The page's foot, as the brand ends a board (oyez repo, creative-work, B2-Manifesto): the
 // wordmark across the whole width, then, under a bone rule, the page's sections, the links
-// elsewhere and where it is made, in mono. No tagline (positioning.md §11: "your atelier" is
+// elsewhere and where it is made, in mono, and beside them the stickers, the brand's sign-off
+// (David, 11 December 2026). No tagline (positioning.md §11: "your atelier" is
 // retired). The address waits on the domain (L0 call 1).
 import Mark from "./Mark.astro";
+import Stickers from "./Stickers.astro";
 import { elsewhere } from "../site";
 
 const product: [string, string][] = [
@@ -17,27 +19,32 @@ const product: [string, string][] = [
 <footer>
   <div class="wrap">
     <Mark kind="wordmark" class="big" label="OYEZ." />
-    <div class="cols">
-      <div>
-        <h2>product</h2>
-        {product.map(([label, href]) => (
-          <a href={href}>{label}</a>
-        ))}
+    <div class="under">
+      <div class="cols">
+        <div>
+          <h2>product</h2>
+          {product.map(([label, href]) => (
+            <a href={href}>{label}</a>
+          ))}
+        </div>
+        <div>
+          <h2>elsewhere</h2>
+          {elsewhere.map(({ label, href, pending }) => (
+            <a href={href} data-pending={pending}>
+              {label}
+            </a>
+          ))}
+        </div>
+        <div>
+          <h2 data-pending="L0 call 1">
+            oyez.sh <span class="yeah">– Oh, Yeah.</span>
+          </h2>
+          <span>Made in Saint-Ouen, bisous.</span>
+          <span>© 2026</span>
+        </div>
       </div>
-      <div>
-        <h2>elsewhere</h2>
-        {elsewhere.map(({ label, href, pending }) => (
-          <a href={href} data-pending={pending}>
-            {label}
-          </a>
-        ))}
-      </div>
-      <div>
-        <h2 data-pending="L0 call 1">
-          oyez.sh <span class="yeah">– Oh, Yeah.</span>
-        </h2>
-        <span>Made in Saint-Ouen, bisous.</span>
-        <span>© 2026</span>
+      <div class="stickers">
+        <Stickers />
       </div>
     </div>
   </div>
@@ -55,13 +62,27 @@ const product: [string, string][] = [
     height: auto;
   }
 
+  /* Under the wordmark and its rule: the links on the left, the stickers on the right. */
+  .under {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--col-gap) clamp(32px, 4.4vw, 80px);
+    align-items: start;
+    margin-top: clamp(32px, 4vw, 56px);
+    padding-top: 20px;
+    border-top: var(--rule) solid var(--bone);
+  }
+
   .cols {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--col-gap);
-    margin-top: clamp(32px, 4vw, 56px);
-    padding-top: 20px;
-    border-top: var(--rule) solid var(--bone);
+  }
+
+  @media (max-width: 960px) {
+    .under {
+      grid-template-columns: 1fr;
+    }
   }
 
   .cols > div {
