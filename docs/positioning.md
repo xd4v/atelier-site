@@ -41,7 +41,7 @@ shipped). Every section belongs to one of the four; a section that belongs to no
 ### 1. Hero
 
 - **Headline:** **Never leave an agent waiting.**
-- **Sub:** oyez is a native Mac workspace for running coding agents in parallel. Every task gets
+- **Sub:** oyez (oh-YAY) is a native Mac workspace for running coding agents in parallel. Every task gets
   its own terminals, branch and markdown file, and **one dot, everywhere, tells you which agent is
   working and which is waiting on you.** (the last clause in the primary tone)
 - **Button (the one solid blue):** Download for Mac, in the nav, beside a text link (How it works)
@@ -173,12 +173,10 @@ a page. Its point, where you are needed at a glance, is the problem's answer.
 ### 10. Pricing
 
 - **Heading:** Free for individuals.
-- **Body:** oyez is free for individuals: every feature, with your own git remote for sync.
-  **No account, no credit card.**
-- **Visual:** one plan, set as a price tag, no card: individuals, `FREE.` in display capitals, every feature in the app, sync through your own git
-  remote, any number of boards and agents. Nothing about teams (David, 11 December 2026: nothing
-  is said until there is something to say; a paid plan may come with a feature that needs one).
-  **confirm** the exact words (L0 call 3).
+- **Beside it**, a line each (David, 11 December 2026: the price said once): Every feature in the
+  app. Sync through your own git remote. Any number of boards and agents. No account, no credit
+  card. Nothing about teams (nothing is said until there is something to say; a paid plan may
+  come with a feature that needs one). **confirm** the exact words (L0 call 3).
 
 ### 11. FAQ
 
@@ -197,10 +195,10 @@ cloud-agent questions are cut; how Connect handles an agent's config belongs to 
 - **Where is my data?** In markdown files on your disk, synced through your own git remote. No
   tracking, no telemetry: oyez sends nothing anywhere else.
 - **Linux? Windows?** Mac first. Linux later.
-- **How do you say oyez?** Oh-YAY. It's the app, the command and the cask: `oyez status`,
-  `brew install --cask oyez`. A draft on the page (it replaces "Why a5r?"): **confirm** the
-  question, and the cask with the domain (L0 call 1).
 - **Is it open source?** Not on the page until L0 call 4 answers it.
+
+How to say the name is not a question (David: "we're too cool"): the hero's sub says it once,
+`oyez (oh-YAY)`.
 
 ### 12. What you shipped (pride)
 

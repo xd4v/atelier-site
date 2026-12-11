@@ -1,85 +1,42 @@
 ---
-// 10. Pricing (`docs/positioning.md` §7): free for individuals, and no other plan (David, 11 December 2026: nothing is
-// said of teams until there is something to say). decisions.md §15 is a direction, not a promise,
-// so the words are pending until L0 call 3 makes them one. The one plan is set as a price tag: no
-// card, nothing filled, the price said out loud and what it gives beside it.
+// 10. Pricing (`docs/positioning.md` §7): free for individuals, and no other plan (David, 11
+// December 2026: nothing is said of teams until there is something to say). decisions.md §15 is a
+// direction, not a promise, so the words are pending until L0 call 3 makes them one. Said once
+// (David's note: "a bit much"): the price is the title, on the left; what it gives, on the right,
+// a line each.
 import Section from "../components/Section.astro";
 import { pricing } from "../site";
 
 const gives = [
-  "every feature in the app",
-  "sync through your own git remote",
-  "any number of boards and agents",
+  "Every feature in the app.",
+  "Sync through your own git remote.",
+  "Any number of boards and agents.",
+  "No account, no credit card.",
 ];
 ---
 
 <Section id="pricing">
-  <h2 class="h">Free for individuals.</h2>
-  <p class="lede" data-pending={pricing.pending}>
-    oyez is free for individuals: every feature, with your own git remote for sync.{" "}
-    <b>No account, no credit card.</b>
-  </p>
-  <div class="price" data-pending={pricing.pending}>
-    <div>
-      <h3>individuals</h3>
-      <div class="p">Free.</div>
-    </div>
-    <div>
-      <ul>
-        {gives.map((line) => (
-          <li>{line}</li>
-        ))}
-      </ul>
-    </div>
+  <div class="two">
+    <h2 class="h">Free for individuals.</h2>
+    <ul class="stage" data-pending={pricing.pending}>
+      {gives.map((line) => (
+        <li>{line}</li>
+      ))}
+    </ul>
   </div>
 </Section>
 
 <style>
-  .price {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-    gap: var(--col-gap) clamp(32px, 5vw, 96px);
-    margin-top: clamp(40px, 5vw, 72px);
-    padding-top: 20px;
-    border-top: var(--rule) solid var(--bone);
-  }
-
-  h3 {
-    margin: 0;
-    color: var(--bone);
-    font: var(--size-label) var(--font);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-  }
-
-  .p {
-    margin-top: var(--stack);
-    color: var(--bone);
-    font: 900 var(--size-display-xl) / var(--leading-display-xl) var(--font-display);
-    letter-spacing: var(--tracking-display);
-    text-transform: uppercase;
-  }
-
   ul {
-    margin: 0;
     padding: 0;
     list-style: none;
+    border-top: var(--hairline-width) solid var(--frame);
   }
 
   li {
-    padding: 14px 0;
+    padding: 16px 0;
     border-bottom: var(--hairline-width) solid var(--frame);
     color: var(--bone);
     font: var(--size-lede) / var(--leading-text) var(--font);
-  }
-
-  li:first-child {
-    padding-top: 0;
-  }
-
-  @media (max-width: 760px) {
-    .price {
-      grid-template-columns: 1fr;
-    }
   }
 </style>

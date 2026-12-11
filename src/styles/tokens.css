@@ -20,6 +20,7 @@
   --bone-lede: #d9d6cf; /* a lede, the words beside the product */
   --bone-body: #b9b5ac; /* a paragraph, a nav link */
   --bone-quiet: #8c887f; /* a caption, `MACOS · FREE` */
+  --on-bone-quiet: #5b574f; /* quiet type on bone: a prompt, a copy button (6:1) */
   --frame: #2a2c33; /* the boards' hairline: a row, a question, a frame round the page's own parts */
 
   /* The product: theme.rs `colour` (the greys in core/src/ink.rs, which `colour` reads). */

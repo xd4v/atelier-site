@@ -1,60 +1,53 @@
 ---
-// 11. FAQ (`docs/positioning.md` §7): the questions people ask, a plain list under a bone rule,
-// each a <details>, so it opens without a script, and cuts open: nothing slides. The answer that
-// hangs on the domain (L0 call 1) is marked pending.
+// 11. FAQ (`docs/positioning.md` §7): the questions people ask, a plain list,
+// each a <details>, so it opens without a script, and cuts open: nothing slides. The title on the
+// left, the questions on the right.
 import Section from "../components/Section.astro";
-import { cli, install } from "../site";
 ---
 
 <Section id="faq">
-  <h2 class="h">Questions people ask.</h2>
-  <div class="faq">
-    <details>
-      <summary>How is this different from tmux or a terminal with tabs?</summary>
-      <div class="a">
-        A tab doesn't know what it's for. In oyez every terminal belongs to a task, and every task
-        knows whether its agent needs you.
-      </div>
-    </details>
-    <details>
-      <summary>Which agents work?</summary>
-      <div class="a">
-        You bring your own agent. Any CLI agent with hooks works; Claude Code, Codex and pi connect
-        in one click.
-      </div>
-    </details>
-    <details>
-      <summary>Do I have to change how my team reviews?</summary>
-      <div class="a">
-        No. Pull requests stay where your team reads them; a column's hook opens them. oyez is where
-        you are sure of the work before the PR exists.
-      </div>
-    </details>
-    <details>
-      <summary>Where is my data?</summary>
-      <div class="a">
-        In markdown files on your disk, synced through your own git remote. No tracking, no
-        telemetry: oyez sends nothing anywhere else.
-      </div>
-    </details>
-    <details>
-      <summary>Linux? Windows?</summary>
-      <div class="a">Mac first. Linux later.</div>
-    </details>
-    <details class="draft" data-draft="replaces Why a5r?" data-pending={install.pending}>
-      <summary>How do you say oyez?</summary>
-      <div class="a">
-        Oh-YAY. It's the app, the command and the cask: <code>{cli.name} status</code>,{" "}
-        <code>{install.command}</code>.
-      </div>
-    </details>
+  <div class="two">
+    <h2 class="h">Questions people ask.</h2>
+    <div class="faq stage">
+      <details>
+        <summary>How is this different from tmux or a terminal with tabs?</summary>
+        <div class="a">
+          A tab doesn't know what it's for. In oyez every terminal belongs to a task, and every task
+          knows whether its agent needs you.
+        </div>
+      </details>
+      <details>
+        <summary>Which agents work?</summary>
+        <div class="a">
+          You bring your own agent. Any CLI agent with hooks works; Claude Code, Codex and pi
+          connect in one click.
+        </div>
+      </details>
+      <details>
+        <summary>Do I have to change how my team reviews?</summary>
+        <div class="a">
+          No. Pull requests stay where your team reads them; a column's hook opens them. oyez is
+          where you are sure of the work before the PR exists.
+        </div>
+      </details>
+      <details>
+        <summary>Where is my data?</summary>
+        <div class="a">
+          In markdown files on your disk, synced through your own git remote. No tracking, no
+          telemetry: oyez sends nothing anywhere else.
+        </div>
+      </details>
+      <details>
+        <summary>Linux? Windows?</summary>
+        <div class="a">Mac first. Linux later.</div>
+      </details>
+    </div>
   </div>
 </Section>
 
 <style>
   .faq {
-    margin-top: clamp(40px, 5vw, 72px);
-    border-top: var(--rule) solid var(--bone);
+    border-top: var(--hairline-width) solid var(--frame);
   }
 
   details {
@@ -65,7 +58,7 @@ import { cli, install } from "../site";
     display: flex;
     align-items: center;
     gap: 20px;
-    padding: 22px 0;
+    padding: 20px 0;
     color: var(--bone);
     font: var(--size-lede) / var(--leading-text) var(--font);
     list-style: none;

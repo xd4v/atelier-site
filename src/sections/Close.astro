@@ -1,10 +1,12 @@
 ---
 // 13. Close (`docs/positioning.md` §7): the release after the story, said at the hero's volume,
-// and the download button again, large, the page's only other solid blue.
+// and the download button again, large, the page's only other solid blue. Drawn as a draft on a
+// bone ground, night type (a lead from the boards: the social card, "the bright card in a dark
+// feed"), for David to judge against the one-filled-shape rule.
 import Cta from "../components/Cta.astro";
 ---
 
-<section class="close">
+<section class="close bright draft" data-draft="the close on bone">
   <div class="wrap">
     <h2>
       Your agents work.
@@ -18,6 +20,26 @@ import Cta from "../components/Cta.astro";
 <style>
   .close {
     padding: calc(var(--section-top) * 1.25) 0 var(--section-top);
+  }
+
+  /* On bone: the type and the install line go night; the button stays the one blue. */
+  .bright {
+    margin: var(--section-top) 0;
+    padding: var(--section-top) 0;
+    background: var(--bone);
+  }
+
+  .bright h2 {
+    color: var(--night);
+  }
+
+  .bright :global(.brew) {
+    color: var(--night);
+  }
+
+  .bright :global(.p),
+  .bright :global(.copy) {
+    color: var(--on-bone-quiet);
   }
 
   /* A step under the hero's, so "Your agents work." holds one line from a laptop up. */

@@ -1,7 +1,7 @@
 ---
 // 9. What oyez is not (`docs/positioning.md` §7): short, as written, set as the brand sets what it
-// never does (atelier repo, creative-work, B2-Volume, "Never inside."): plain lines in a row under
-// a bone rule. Each says what it doesn't do, then, quieter, why that is on purpose.
+// never does (atelier repo, creative-work, B2-Volume, "Never inside."): the title on the left,
+// plain lines on the right. Each says what it doesn't do, then, quieter, why that is on purpose.
 import Section from "../components/Section.astro";
 
 const nots: [string, string][] = [
@@ -18,26 +18,27 @@ const nots: [string, string][] = [
 ---
 
 <Section>
-  <h2 class="h">What it doesn't do.</h2>
-  <ul>
-    {nots.map(([not, why]) => (
-      <li>
-        <div>
-          {not} <span>{why}</span>
-        </div>
-      </li>
-    ))}
-  </ul>
+  <div class="two">
+    <h2 class="h">What it doesn't do.</h2>
+    <ul class="stage">
+      {nots.map(([not, why]) => (
+        <li>
+          <div>
+            {not} <span>{why}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
 </Section>
 
 <style>
   ul {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 var(--col-gap);
-    margin: clamp(40px, 5vw, 72px) 0 0;
     padding: 0;
-    border-top: var(--rule) solid var(--bone);
+    border-top: var(--hairline-width) solid var(--frame);
     list-style: none;
   }
 
@@ -51,12 +52,6 @@ const nots: [string, string][] = [
   span {
     display: block;
     color: var(--bone-quiet);
-  }
-
-  @media (max-width: 960px) {
-    ul {
-      grid-template-columns: 1fr 1fr;
-    }
   }
 
   @media (max-width: 640px) {
