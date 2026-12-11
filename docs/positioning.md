@@ -9,6 +9,10 @@ the root of the atelier repo (`github.com/xd4v/atelier`, on `main`; on this Mac,
 This file follows it: a line it retires (its §11) comes off the page, and nothing here outruns it.
 Items marked **confirm** need David's call before the page ships.
 
+**The product is now oyez** (David, 11 December 2026), and its brand is loud outside the product
+(`positioning.md` §8, Volume): the page will go loud in `landing-page/site-goes-loud`, after the
+studio's design system. Until then this file is the page as built, and says Atelier.
+
 Sections 1 to 6 moved there on 11 December 2026; the numbers below are kept so the references to
 §7 to §9 in the page's code still hold. Lines below that it has since retired (the sign-off, five
 meanings, checks running first) come off with `landing-page/page-follows-positioning`.
@@ -250,13 +254,13 @@ Short answers, the questions people will actually ask:
 
 ## 9. Before it ships: confirm
 
-1. The name and the domain. Checked 9 December 2026: `atelier.sh`, `atelier.dev`, `atelier.app`,
-   `getatelier.com` and `useatelier.com` are all registered, `atelier.dev` to a VS Code tool "where
-   your thinking is grounded in your codebase"; `bipa-app/atelier` (crates `atelier-sdk`,
-   `atelier-ws`) is "versioned workspaces for humans and AI agents", pre-alpha, with MCP and an
-   `atelier` CLI. The `atelier` crate, npm package and GitHub user are taken; the `atelier` cask
-   and the `atelier-sh` GitHub name are free. The trademark search (classes 9 and 42) is a
-   lawyer's, before the brand work starts.
+1. ~~The name and the domain~~ **Answered (David, 11 December 2026): the name is oyez**, written
+   `oyez` as a word and OYEZ at full volume (the atelier repo's `positioning.md` §7 rule 9 and §8).
+   The domain is `oyez.sh`, free when checked on 11 December and **to buy** (David; about USD 31
+   the first year at Porkbun, 47 after, if it is not premium-priced). The trademark search
+   (classes 9 and 42) is a lawyer's, before the launch. Atelier was dropped for its namesakes in
+   the category (`atelier.so`, `atelier.dev`, `bipa-app/atelier`) and its taken domains. Until the
+   site's revamp (`landing-page/site-goes-loud`), the page still says Atelier and `a5r`.
 2. Price words: "free for solo use" as a promise or a direction.
 3. Download path: the Homebrew cask name, and early access until M6.1 (signing) lands.
 4. Each performance number, measured on the release build on a stated Mac.
