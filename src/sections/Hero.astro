@@ -3,9 +3,9 @@
 // 2026): the headline, the sub, the one blue button and the install command beside it, the fine
 // line under them, then the board, live. The arc's first feeling, anxiety, is the reader's own;
 // the hero promises the relief.
-import Download from "../components/Download.astro";
+import Cta from "../components/Cta.astro";
 import HeroBoard from "./HeroBoard.astro";
-import { fine, install } from "../site";
+import { fine } from "../site";
 ---
 
 <section class="hero" id="download">
@@ -16,56 +16,13 @@ import { fine, install } from "../site";
       own terminals, branch and markdown file, and{" "}
       <b>one dot, everywhere, tells you which agent is working and which is waiting on you.</b>
     </p>
-    <div class="cta rv">
-      <Download />
-      <span class="brew" data-pending={install.pending}>
-        <code>{install.command}</code>
-        <button
-          class="copy"
-          type="button"
-          data-copy={install.command}
-          aria-label="Copy the install command"
-        >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.3"
-            aria-hidden="true"
-          >
-            <rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect>
-            <path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"></path>
-          </svg>
-        </button>
-      </span>
-    </div>
+    <Cta />
     <p class="fine rv">
       <span data-pending={fine.pending}>{fine.price}</span> · {fine.agents}
     </p>
     <HeroBoard />
   </div>
 </section>
-
-<script>
-  // Client JavaScript, the mockup's: the copy button puts the install command on the clipboard and
-  // says so with a check for a moment.
-  const copied =
-    '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
-  document.querySelectorAll<HTMLButtonElement>(".copy").forEach((button) => {
-    button.addEventListener("click", () => {
-      navigator.clipboard?.writeText(button.dataset["copy"] ?? "").catch(() => {});
-      const icon = button.innerHTML;
-      button.innerHTML = copied;
-      button.setAttribute("aria-label", "Copied");
-      setTimeout(() => {
-        button.innerHTML = icon;
-        button.setAttribute("aria-label", "Copy the install command");
-      }, 1400);
-    });
-  });
-</script>
 
 <style>
   .hero {
@@ -92,47 +49,6 @@ import { fine, install } from "../site";
   .sub b {
     color: var(--text);
     font-weight: 400;
-  }
-
-  .cta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px 26px;
-    margin-top: 38px;
-  }
-
-  .brew {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--text-secondary);
-    font: 13px var(--font);
-  }
-
-  .brew code {
-    color: var(--text);
-  }
-
-  .copy {
-    all: unset;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 5px;
-    color: var(--text-secondary);
-    cursor: pointer;
-  }
-
-  .copy:hover {
-    background: var(--selected);
-    color: var(--text);
-  }
-
-  .copy:focus-visible {
-    outline: 2px solid var(--text);
   }
 
   .fine {

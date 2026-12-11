@@ -1,0 +1,186 @@
+/*
+ * The parts of a drawing of the app (atelier-landing mockup, David, 10 December 2026): a window,
+ * its title bar and traffic lights, a terminal's text, panes and their tab strips, the status bar,
+ * a key chip. Global, so every section's drawing is built from the same parts; the app's own
+ * values where it has them (theme.rs), the mockup's where it has not.
+ */
+
+.win {
+  overflow: hidden;
+  border: var(--hairline-width) solid var(--hairline-strong);
+  border-radius: 12px;
+  background: var(--ground);
+  box-shadow:
+    0 40px 120px -40px rgb(0 0 0 / 90%),
+    0 0 0 1px rgb(0 0 0 / 60%);
+  color: var(--text);
+  font: 14px/1.5 var(--font);
+}
+
+.tl {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--light-off);
+}
+
+.tbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 40px;
+  padding: 0 12px 0 20px;
+  border-bottom: var(--hairline-width) solid var(--hairline);
+  font-size: 12px;
+}
+
+.tbar .lights {
+  display: flex;
+  gap: 8px;
+  margin-right: 8px;
+}
+
+.tbar .secondary {
+  color: var(--text-secondary);
+}
+
+.tbar .quiet {
+  color: var(--quiet);
+}
+
+.term {
+  margin: 0;
+  padding: 20px 22px;
+  color: var(--text);
+  font: 12px/1.75 var(--font);
+  white-space: pre;
+}
+
+.term .m {
+  color: var(--text-secondary);
+}
+
+.term .d {
+  color: var(--quiet);
+}
+
+.term .agent {
+  color: var(--agent);
+}
+
+.term .you {
+  color: var(--you);
+}
+
+.panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--hairline);
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--ground);
+}
+
+.pane .term {
+  flex: 1;
+}
+
+.ptabs {
+  display: flex;
+  align-items: stretch;
+  height: 34px;
+  border-bottom: var(--hairline-width) solid var(--hairline);
+  background: var(--strip);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.ptabs > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-right: var(--hairline-width) solid var(--hairline);
+  white-space: nowrap;
+}
+
+.ptabs > span.on {
+  background: var(--ground);
+  color: var(--text);
+}
+
+.ptabs .r {
+  margin-left: auto;
+  border: 0;
+}
+
+.ln {
+  display: inline-block;
+  width: 3ch;
+  margin-right: 2ch;
+  color: var(--quiet);
+  text-align: right;
+}
+
+.caret {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  vertical-align: -2px;
+  background: var(--agent);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.sbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 35px;
+  padding: 8px 40px;
+  border-top: var(--hairline-width) solid var(--hairline);
+  font-size: 12px;
+}
+
+.sbar .it {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sbar .sep {
+  color: var(--quiet);
+}
+
+.sbar .lk {
+  color: var(--you);
+}
+
+.sbar .r {
+  margin-left: auto;
+  color: var(--text-secondary);
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 7px;
+  border: var(--hairline-width) solid var(--hairline-strong);
+  border-radius: 4px;
+  background: var(--sheet);
+  color: var(--text);
+  font-size: 11px;
+}

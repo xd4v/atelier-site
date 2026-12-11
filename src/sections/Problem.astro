@@ -30,7 +30,7 @@ const waiting = 6;
               <i class="tl"></i>
               <i class="tl"></i>
             </span>
-            <span class="title">Terminal</span>
+            <span class="secondary">Terminal</span>
           </div>
           <div class="tabs" aria-hidden="true">
             {tabs.map((tab, i) => (
@@ -59,72 +59,11 @@ Done. Two files changed, nine tests pass.
 </Section>
 
 <style>
-  .split {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(32px, 5vw, 80px);
-    align-items: start;
-  }
-
-  .txt .h {
-    max-width: 12ch;
-  }
-
-  @media (max-width: 900px) {
-    .split {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .stage {
-    margin-top: 44px;
-  }
-
   /* The drawing's own measures: a terminal window at 760 by 356, as the mockup draws it. */
   .stage :global(.problem-shot) {
     --w: 760px;
     --h: 356px;
     --min: 0.46;
-  }
-
-  .win {
-    overflow: hidden;
-    border: var(--hairline-width) solid var(--hairline-strong);
-    border-radius: 12px;
-    background: var(--ground);
-    box-shadow:
-      0 40px 120px -40px rgb(0 0 0 / 90%),
-      0 0 0 1px rgb(0 0 0 / 60%);
-    color: var(--text);
-    font: 14px/1.5 var(--font);
-  }
-
-  .tbar {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    height: 40px;
-    padding: 0 12px 0 20px;
-    border-bottom: var(--hairline-width) solid var(--hairline);
-    font-size: 12px;
-  }
-
-  .lights {
-    display: flex;
-    gap: 8px;
-    margin-right: 8px;
-  }
-
-  .tl {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--light-off);
-  }
-
-  .title {
-    color: var(--text-secondary);
   }
 
   .tabs {
@@ -162,19 +101,6 @@ Done. Two files changed, nine tests pass.
 
   .term {
     height: 276px;
-    margin: 0;
-    padding: 20px 22px;
-    color: var(--text);
-    font: 12px/1.75 var(--font);
-    white-space: pre;
-  }
-
-  .term .m {
-    color: var(--text-secondary);
-  }
-
-  .term .d {
-    color: var(--quiet);
   }
 
   .joke {

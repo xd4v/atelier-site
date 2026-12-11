@@ -69,4 +69,39 @@ const { label, aside, id } = Astro.props;
     color: var(--text);
     font-size: 0.86em;
   }
+
+  /* Words on the left, the picture on the right; stacked on a narrow screen. */
+  .s :global(.split) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+
+  .s :global(.split .txt .h) {
+    max-width: 12ch;
+  }
+
+  @media (max-width: 900px) {
+    .s :global(.split) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* The picture under the words, or beside them. */
+  .s :global(.stage) {
+    margin-top: clamp(40px, 5vw, 64px);
+  }
+
+  .s :global(.split .stage) {
+    margin-top: 44px;
+  }
+
+  /* A quiet line under a picture. */
+  .s :global(.aside) {
+    max-width: 72ch;
+    margin-top: 20px;
+    color: var(--text-fine);
+    font: 13px/1.6 var(--font);
+  }
 </style>

@@ -1,0 +1,22 @@
+---
+// The way to get the app, as the mockup draws it twice (atelier-landing, David, 10 December 2026):
+// the download button, and the install command beside it, wrapping under it on a phone. In the
+// hero and at the close, nowhere else.
+import Download from "./Download.astro";
+import Install from "./Install.astro";
+---
+
+<div class="cta rv">
+  <Download />
+  <Install />
+</div>
+
+<style>
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 26px;
+    margin-top: 38px;
+  }
+</style>

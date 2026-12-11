@@ -1,0 +1,83 @@
+---
+// The install command beside the download button, with a button that copies it, as the mockup
+// draws it (atelier-landing, David, 10 December 2026). Used where the button is: the hero and the
+// close. Its words are in src/site.ts.
+import { install } from "../site";
+---
+
+<span class="brew" data-pending={install.pending}>
+  <code>{install.command}</code>
+  <button
+    class="copy"
+    type="button"
+    data-copy={install.command}
+    aria-label="Copy the install command"
+  >
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.3"
+      aria-hidden="true"
+    >
+      <rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect>
+      <path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"></path>
+    </svg>
+  </button>
+</span>
+
+<script>
+  // Client JavaScript, the mockup's: the copy button puts the install command on the clipboard and
+  // says so with a check for a moment.
+  const copied =
+    '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+  document.querySelectorAll<HTMLButtonElement>(".copy").forEach((button) => {
+    button.addEventListener("click", () => {
+      navigator.clipboard?.writeText(button.dataset["copy"] ?? "").catch(() => {});
+      const icon = button.innerHTML;
+      button.innerHTML = copied;
+      button.setAttribute("aria-label", "Copied");
+      setTimeout(() => {
+        button.innerHTML = icon;
+        button.setAttribute("aria-label", "Copy the install command");
+      }, 1400);
+    });
+  });
+</script>
+
+<style>
+  .brew {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+    font: 13px var(--font);
+  }
+
+  code {
+    color: var(--text);
+  }
+
+  .copy {
+    all: unset;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .copy:hover {
+    background: var(--selected);
+    color: var(--text);
+  }
+
+  .copy:focus-visible {
+    outline: 2px solid var(--text);
+  }
+</style>

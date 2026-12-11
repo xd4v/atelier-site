@@ -14,7 +14,7 @@ const state = first();
   class="hero-shot rv"
   label="The Atelier board. Three agents work, their dots breathing lime. One turns blue: it needs permission. A macOS banner appears, the status bar reads 2 agents working, 1 waiting on you, and one key takes you there."
 >
-  <div class="hero-board">
+  <div class="win hero-board">
     <div class="tbar">
       <span class="lights" aria-hidden="true">
         <i class="tl"></i>
@@ -192,42 +192,10 @@ const state = first();
     margin-top: clamp(48px, 6vw, 80px);
   }
 
+  /* A window of the app (drawing.css `.win`), its banner placed over it. */
   .hero-board {
     position: relative;
     height: 100%;
-    overflow: hidden;
-    border: var(--hairline-width) solid var(--hairline-strong);
-    border-radius: 12px;
-    background: var(--ground);
-    box-shadow:
-      0 40px 120px -40px rgb(0 0 0 / 90%),
-      0 0 0 1px rgb(0 0 0 / 60%);
-    color: var(--text);
-    font: 14px/1.5 var(--font);
-  }
-
-  .hero-board .tl {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--light-off);
-  }
-
-  .hero-board .tbar {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    height: 40px;
-    padding: 0 12px 0 20px;
-    border-bottom: var(--hairline-width) solid var(--hairline);
-    font-size: 12px;
-  }
-
-  .hero-board .lights {
-    display: flex;
-    gap: 8px;
-    margin-right: 8px;
   }
 
   .hero-board .ic {
@@ -383,45 +351,8 @@ const state = first();
     font-size: 12px;
   }
 
-  .hero-board .sbar {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    min-height: 35px;
-    padding: 8px 40px;
-    border-top: var(--hairline-width) solid var(--hairline);
-    font-size: 12px;
-  }
-
-  .hero-board .sbar .it {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .hero-board .sbar .sep {
-    color: var(--quiet);
-  }
-
-  .hero-board .sbar .lk {
-    color: var(--you);
-  }
-
-  .hero-board .sbar .r {
-    margin-left: auto;
-    color: var(--text-secondary);
-  }
-
+  /* The key as it is pressed, in the loop. */
   .hero-board .key {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 2px 7px;
-    border: var(--hairline-width) solid var(--hairline-strong);
-    border-radius: 4px;
-    background: var(--sheet);
-    color: var(--text);
-    font-size: 11px;
     transition:
       background 0.15s,
       border-color 0.15s;
