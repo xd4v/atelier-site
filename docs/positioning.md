@@ -244,7 +244,7 @@ Every section belongs to one of the four; a section that belongs to none is cut.
   its own terminals, branch and markdown file, and **one dot, everywhere, tells you which agent is
   working and which is waiting on you.** (the last clause in the primary tone)
 - **Button (the one solid blue):** Download for Mac, and beside it `brew install --cask a5r` with
-  a copy button. Under them, quiet: free for solo use · Claude Code, Codex, pi and any CLI agent.
+  a copy button. Under them, quiet: free for individuals · Claude Code, Codex, pi and any CLI agent.
   **confirm** the cask name (L0 calls 1 and 2) and the price line (L0 call 3).
 - **Visual:** the board, drawn live: three agents breathe lime; one turns blue, asking permission,
   and a macOS banner slides in (`Claude Code needs permission`); ⇧⌘U is pressed, it works again;
@@ -372,37 +372,33 @@ click · Settings › Agents`, and `any CLI agent`, `one line, below`; then the 
 
 ### 10. Pricing
 
-- **Heading:** Free for one person.
+- **Heading:** Free for individuals.
 - **Label:** pricing · no account
-- **Body:** Atelier is free for solo use, with your own git remote for sync. Teams will pay for a
-  hosted relay later. **We will tell you before it exists, not after.** (§15)
-- **Visual:** two plans. solo, Free: every feature in the app, sync through your own git remote,
-  any number of boards and agents. teams, Later (a dashed frame): a hosted relay for shared
-  boards, announced here first, solo stays free. **confirm**: the direction in §15 is not yet a
-  promise; agree the exact words (L0 call 3).
+- **Body:** Atelier is free for individuals: every feature, with your own git remote for sync.
+  **No account, no card.**
+- **Visual:** one plan, individuals, Free: every feature in the app, sync through your own git
+  remote, any number of boards and agents. Nothing about teams (David, 11 December 2026: nothing
+  is said until there is something to say; a paid plan may come with a feature that needs one).
+  **confirm** the exact words (L0 call 3).
 
 ### 11. FAQ
 
 - **Heading:** Questions people ask.
-- **Label:** faq · 8
+- **Label:** faq · 6
 
-Short answers, the questions people will actually ask:
+Short answers, the questions people will actually ask (David, 11 December 2026: the config and
+cloud-agent questions are cut; how Connect handles an agent's config belongs to docs, later):
 
 - **How is this different from tmux or a terminal with tabs?** A tab doesn't know what it's for.
   In Atelier every terminal belongs to a task, and every task knows whether its agent needs you.
-- **How is it different from background or cloud agents?** Those hand you a result. Atelier
-  keeps the work in front of you, so you can steer it mid-run.
-- **Which agents work?** Claude Code, Codex and pi connect in one click. Any CLI agent with hooks
-  reports with `a5r status`.
-- **Does it touch my agent's config?** Only when you click Connect. It backs the file up first, and
-  Disconnect gives it back exactly as it was, unless something else changed it since; then only
-  Atelier's hooks come out.
+- **Which agents work?** You bring your own agent. Any CLI agent with hooks works; Claude Code,
+  Codex and pi connect in one click.
 - **Do I have to change how my team reviews?** No. Pull requests stay where your team reads
   them; a column's hook opens them. Atelier is where you are sure of the work before the PR
   exists.
-- **Where is my data?** In a folder of markdown files on your disk, in your git.
-- **Linux? Windows?** Mac first. Linux later, from the same code. **confirm** whether to say
-  anything about Windows.
+- **Where is my data?** In markdown files on your disk, synced through your own git remote. No
+  tracking, no telemetry: Atelier sends nothing anywhere else.
+- **Linux? Windows?** Mac first. Linux later.
 - **Why a5r?** The app is Atelier. a5r is how you type it: an a, five letters, an r. It's the
   address, the command and the cask: `a5r.sh`, `a5r status`, `brew install --cask a5r`. Say it
   however you like; we say atelier. **confirm** with the name (L0 call 1).

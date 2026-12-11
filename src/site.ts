@@ -26,7 +26,7 @@ export const install: { command: string; pending: string | undefined } = {
  * promise or a direction, decisions.md §15), so the page marks it pending until made.
  */
 export const fine: { price: string; pending: string | undefined; agents: string } = {
-  price: "free for solo use",
+  price: "free for individuals",
   pending: "L0 call 3",
   agents: "Claude Code, Codex, pi and any CLI agent",
 };

@@ -1,47 +1,34 @@
 ---
 // 10. Pricing (`docs/positioning.md` §7), as the mockup draws it (atelier-landing, David, 10
-// December 2026): what solo use costs, and what teams will. decisions.md §15 is a direction, not
-// a promise, so the words are pending until L0 call 3 makes them one.
+// December 2026): free for individuals, and no other plan (David, 11 December 2026: nothing is
+// said of teams until there is something to say). decisions.md §15 is a direction, not a promise,
+// so the words are pending until L0 call 3 makes them one.
 import Section from "../components/Section.astro";
 import { pricing } from "../site";
 
-const plans: { name: string; price: string; gives: string[]; later?: boolean }[] = [
-  {
-    name: "solo",
-    price: "Free",
-    gives: [
-      "every feature in the app",
-      "sync through your own git remote",
-      "any number of boards and agents",
-    ],
-  },
-  {
-    name: "teams",
-    price: "Later",
-    gives: ["a hosted relay for shared boards", "announced here first", "solo stays free"],
-    later: true,
-  },
+const gives = [
+  "every feature in the app",
+  "sync through your own git remote",
+  "any number of boards and agents",
 ];
 ---
 
 <Section label="pricing" aside="no account" id="pricing">
-  <h2 class="h rv">Free for one person.</h2>
+  <h2 class="h rv">Free for individuals.</h2>
   <p class="lede rv" data-pending={pricing.pending}>
-    Atelier is free for solo use, with your own git remote for sync. Teams will pay for a hosted
-    relay later. <b>We will tell you before it exists, not after.</b>
+    Atelier is free for individuals: every feature, with your own git remote for sync.{" "}
+    <b>No account, no card.</b>
   </p>
   <div class="price rv" data-pending={pricing.pending}>
-    {plans.map(({ name, price, gives, later }) => (
-      <div class:list={{ later }}>
-        <h3>{name}</h3>
-        <div class="p">{price}</div>
-        <ul>
-          {gives.map((line) => (
-            <li>{line}</li>
-          ))}
-        </ul>
-      </div>
-    ))}
+    <div>
+      <h3>individuals</h3>
+      <div class="p">Free</div>
+      <ul>
+        {gives.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+    </div>
   </div>
 </Section>
 
@@ -63,11 +50,6 @@ const plans: { name: string; price: string; gives: string[]; later?: boolean }[]
     border-radius: 12px;
   }
 
-  /* Not there yet: a dashed frame, the price in grey. */
-  .price > .later {
-    border-style: dashed;
-  }
-
   h3 {
     margin: 0;
     color: var(--text);
@@ -78,10 +60,6 @@ const plans: { name: string; price: string; gives: string[]; later?: boolean }[]
     color: var(--bone);
     font: 500 52px/1 var(--font-text);
     letter-spacing: -0.04em;
-  }
-
-  .later .p {
-    color: var(--text-secondary);
   }
 
   ul {
