@@ -62,11 +62,10 @@
   /*
    * Type, outside: one face shouts, one types (positioning.md §8, Type). Oyez Display, the brand's
    * own (Archivo made monoline, with the wordmark's letters), in capitals, tight, for anything said
-   * out loud; JetBrains Mono for every other word. --font-oyez, --font-archivo and --font-mono are
-   * Astro's (astro.config.mjs).
+   * out loud, and in sentence case for a statement; JetBrains Mono for every other word.
+   * --font-oyez and --font-mono are Astro's (astro.config.mjs).
    */
   --font-display: var(--font-oyez), "Arial Black", sans-serif;
-  --font-statement: var(--font-archivo), "Arial Black", sans-serif; /* lowercase: see below */
   --font: var(--font-mono), monospace; /* theme.rs FAMILY: the page's words and the product's */
   --tracking-display: -0.045em; /* brand/oyez/README.md: -4.5%, in capitals */
   /*
@@ -82,9 +81,9 @@
   --leading-display-m: 0.92;
   --leading-display-s: 0.9;
   /*
-   * A statement: Archivo in sentence case, the one place the page shouts in lowercase (David, 11
-   * December 2026: "it works quite well to emphasize something"), as B2-Manifesto ends. Oyez Display
-   * has no lowercase, so a statement keeps Archivo 900.
+   * A statement: Oyez Display in sentence case, the one place the page shouts in lowercase (David,
+   * 11 December 2026: "it works quite well to emphasize something"), as B2-Manifesto ends. Its
+   * lowercase is Archivo's made monoline, o and c drawn as the ring (David, 12 December 2026).
    */
   --size-statement: clamp(20px, 1.9vw, 28px);
   /* Mono, outside: brand-lede, brand-body, brand-label. */

@@ -2,13 +2,10 @@
 # Subsets the app's JetBrains Mono (oyez repo, crates/app/assets/fonts) to Latin plus the
 # glyphs the page draws (key hints, arrows, the check mark), as woff2, into src/assets/fonts.
 # Run again when the app's fonts change: scripts/subset-fonts.sh ~/oyez/crates/app/assets/fonts
-# With a second argument, the variable Archivo from google/fonts (ofl/archivo/Archivo[wdth,wght].ttf,
-# its OFL.txt beside it), the face that shouts (oyez repo, positioning.md §8, Type), is cut to
-# its blackest: width 100, weight 900; Latin, its lowercase too, for a statement in sentence case.
+# The face that shouts, Oyez Display, is built in the oyez repo (brand/oyez/font) and copied as is.
 set -eu
 
-src=${1:?usage: scripts/subset-fonts.sh <oyez repo>/crates/app/assets/fonts [<Archivo[wdth,wght].ttf>]}
-archivo=${2:-}
+src=${1:?usage: scripts/subset-fonts.sh <oyez repo>/crates/app/assets/fonts}
 out=$(dirname "$0")/../src/assets/fonts
 
 # Latin as Google Fonts cuts it, then: arrows, ⌘ ⌥ ⌃ ⎋ ⏎, ⇧ ⇥ ↵, ✓ ✗.
@@ -28,18 +25,3 @@ for weight in Regular SemiBold; do
     --output-file="$out/JetBrainsMono-$weight.woff2"
 done
 cp "$src/OFL.txt" "$out/OFL.txt"
-
-if [ -n "$archivo" ]; then
-  tmp=$(mktemp -d)
-  uvx --from fonttools fonttools varLib.instancer "$archivo" wdth=100 wght=900 \
-    --output "$tmp/Archivo.ttf"
-  # Basic Latin, Latin-1, then quotes and dashes.
-  uvx --from 'fonttools[woff]' pyftsubset "$tmp/Archivo.ttf" \
-    --unicodes="U+0020-007E,U+00A0-00FF,U+2010-2027,U+20AC,U+2212" \
-    --layout-features='kern' \
-    --no-hinting \
-    --flavor=woff2 \
-    --output-file="$out/Archivo-Black.woff2"
-  cp "$(dirname "$archivo")/OFL.txt" "$out/OFL-Archivo.txt"
-  rm -r "$tmp"
-fi

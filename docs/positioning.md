@@ -23,7 +23,7 @@ Sections 1 to 6 moved there on 11 December 2026; the numbers below are kept so t
 
 The page is the loudest surface the brand has: a loud brand around a quiet tool (`positioning.md`
 §8). Night ground, bone type; each section opened by a bone rule, no label over its title (David,
-11 December 2026); every headline, one size for every section, in Archivo at its blackest, in capitals, ending with a full stop; every
+11 December 2026); every headline, one size for every section, in Oyez Display (the brand's own face), in capitals, ending with a full stop; every
 other word in JetBrains Mono. The box in the nav and the wordmark across the foot. Beside each
 headline and its words, or under them when it needs the width, the product as it is, silent: drawn in HTML at its own size and scaled to fit, its own
 mono, hairlines and dots, live where it moves. The page itself cuts, it does not animate. **And it
@@ -71,7 +71,7 @@ section). Plain words at the top of the page; keys and how it works come further
 - **Body** (David, 12 December 2026, cheekier): You run three agents at once. Your terminal shows
   nine tabs, four of them called zsh. Nothing tells you which one needs you, so they sit there,
   waiting, burning your afternoon. `:this-is-fine:` (the Slack reaction, in the paragraph's grey).
-  Then, in Archivo, sentence case: **Terminals have no idea what they are for.**
+  Then, in Oyez Display, sentence case: **Terminals have no idea what they are for.**
 - **Visual:** a terminal window with nine tabs named only for what runs in them (`zsh`, `claude`,
   `node`, `cargo`), none saying which one waits; the tab in front shows an agent that finished a
   while ago. Restraint: this is the only "before" image.

@@ -17,5 +17,6 @@ Hosted on Vercel, from `main` only: `main` is production, task branches do not d
 
 What the page says is [`docs/positioning.md`](docs/positioning.md), under the oyez repo's
 `positioning.md`; how to work here is [`CLAUDE.md`](CLAUDE.md). The fonts are JetBrains Mono (SIL Open Font License,
-`src/assets/fonts/OFL.txt`), subset from the app's own files, and Archivo (SIL Open Font License,
-`src/assets/fonts/OFL-Archivo.txt`), from google/fonts, both by `scripts/subset-fonts.sh`.
+`src/assets/fonts/OFL.txt`), subset from the app's own files by `scripts/subset-fonts.sh`, and Oyez
+Display (SIL Open Font License, `src/assets/fonts/OFL-OyezDisplay.txt`), built in the oyez repo's
+`brand/oyez/font`.
