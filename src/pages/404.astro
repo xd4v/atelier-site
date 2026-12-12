@@ -1,0 +1,74 @@
+---
+// A page not found, anywhere on the site: it says so, then searches the docs for the words of the
+// address asked for (`/docs/hooks-yaml` searches `hooks yaml`). Without the search's script, it
+// links to every page of the docs and the landing page.
+import Docs from "../layouts/Docs.astro";
+import { ordered } from "../docs/pages";
+
+const docs = await ordered();
+---
+
+<Docs
+  title="Not found · oyez docs"
+  description="No page at this address. Search the docs, or start from the list of every page."
+  path="/404"
+  docs={docs}
+  kind="website"
+  noindex
+  markdown={false}
+>
+  <article class="doc">
+    <p class="crumbs">404</p>
+    <h1>Not here</h1>
+    <p class="lede">
+      No page at this address. The search has its words: pick a result, or start from
+      <a href="/docs">every page of the docs</a>, or <a href="/">the landing page</a>.
+    </p>
+  </article>
+</Docs>
+
+<script>
+  import { open } from "../docs/search";
+
+  // The address's words, as a search: `/docs/concepts/worktree-setup` is `worktree setup`.
+  const words = decodeURIComponent(location.pathname)
+    .replace(/^\/docs\/?/, "")
+    .split(/[/\-_.]+/)
+    .filter((word) => word && !/^(md|html)$/.test(word))
+    .join(" ");
+  open(words);
+</script>
+
+<style>
+  .doc {
+    max-width: 780px;
+  }
+
+  .crumbs {
+    margin: 0 0 20px;
+    color: var(--bone-quiet);
+    font-size: var(--size-meta);
+    letter-spacing: var(--tracking-label);
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--bone);
+    font: 900 clamp(40px, 5vw, 72px) / 0.92 var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+  }
+
+  .lede {
+    max-width: 62ch;
+    margin: 24px 0 0;
+    color: var(--bone-lede);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .lede a {
+    color: var(--bone);
+    text-underline-offset: 4px;
+  }
+</style>
