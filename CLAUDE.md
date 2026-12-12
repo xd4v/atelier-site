@@ -111,8 +111,10 @@ not after each commit.
 ## Comments on the page
 
 Under `pnpm dev`, David leaves notes on the page's elements (C, then a click: `Feedback.astro`).
-They are in `feedback/comments.json`, each with its section, a CSS path, the element's words and
-its thread. When he says he has commented: read the file, act on each note, then answer each on
+The mockups take notes too: `pnpm dev` serves `docs/mockups/` at `/mockups/` (an index, then each
+mockup with the tool put in, reloaded as its file changes; the file on disk stays as drawn). Open
+a mockup for him there, not from Finder. The notes are in `feedback/comments.json`, each with its
+page (`/` or `/mockups/<file>`), its section, a CSS path, the element's words and its thread. When he says he has commented: read the file, act on each note, then answer each on
 its thread, what changed or what you need from him:
 
 ```sh

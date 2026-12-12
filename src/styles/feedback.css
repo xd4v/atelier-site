@@ -13,7 +13,7 @@
   border-radius: 999px;
   background: #1a0f14;
   color: #ffd6de;
-  font: 13px var(--font);
+  font: 13px var(--font, "JetBrains Mono", monospace);
   cursor: pointer;
 }
 
@@ -61,7 +61,7 @@
   border-radius: 50%;
   background: #ff4d6d;
   color: #0e0f13;
-  font: 600 11px var(--font);
+  font: 600 11px var(--font, "JetBrains Mono", monospace);
   cursor: pointer !important;
 }
 
@@ -77,8 +77,8 @@
   border-radius: 10px;
   background: #16171c;
   box-shadow: 0 20px 50px rgb(0 0 0 / 60%);
-  color: var(--text);
-  font: 13px/1.5 var(--font);
+  color: var(--text, #e6e6ea);
+  font: 13px/1.5 var(--font, "JetBrains Mono", monospace);
   cursor: auto !important;
 }
 
@@ -93,7 +93,7 @@
 
 .fb-where {
   overflow: hidden;
-  color: var(--text-secondary);
+  color: var(--text-secondary, #8b8d98);
   font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -104,7 +104,7 @@
   border: 1px solid #2a2b32;
   border-radius: 6px;
   background: #0e0f13;
-  color: var(--text);
+  color: var(--text, #e6e6ea);
   font: inherit;
   resize: vertical;
 }
@@ -118,7 +118,7 @@
 
 .fb-hint {
   margin-right: auto;
-  color: var(--text-secondary);
+  color: var(--text-secondary, #8b8d98);
   font-size: 11px;
 }
 
@@ -127,7 +127,7 @@
   border: 1px solid #2a2b32;
   border-radius: 6px;
   background: transparent;
-  color: var(--text);
+  color: var(--text, #e6e6ea);
   font: inherit;
   cursor: pointer !important;
 }
@@ -154,7 +154,7 @@
 }
 
 .fb-said span {
-  color: var(--text-secondary);
+  color: var(--text-secondary, #8b8d98);
   font-size: 11px;
 }
 
