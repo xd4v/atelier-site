@@ -134,8 +134,10 @@ carries `class="draft" data-draft="<what it is>"` (red, from the Layout) until h
   hand-format against it.
 - **Never wait silently for more than 60 seconds.** Builds and CI runs that take longer are
   checked in short polls, saying what is running and what was last seen.
-- **Do not launch the app.** Screenshots and the video are David's to take; the agent stages
-  them and processes the files.
+- **The agent records the app for the page** (David, 12 December 2026: "I don't want to do it,
+  you can do it"): screenshots and the video are the agent's to stage, take and process, in a
+  second oyez with a home of its own and the dummy vault (`docs/video/`), never David's vaults
+  or windows. Launching the app is for that alone.
 - **Outward-facing steps are David's:** creating repos, connecting Vercel, buying the domain,
   posting the launch. The agent prepares them and says exactly what to click.
 
