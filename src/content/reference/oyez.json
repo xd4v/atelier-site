@@ -1,0 +1,873 @@
+{
+  "//": "Written by scripts/reference.mjs from the oyez repo; never edited by hand.",
+  "commit": "fe899ab",
+  "mcp": {
+    "server": "oyez",
+    "instructions": "oyez keeps tasks as markdown files on boards, one column each. Use these tools to read and change them (get_task gives a task's file, update_task its fields, column and board); in an oyez pane, `task` defaults to the pane's own task. A task's status is yours to keep true: move it as its work moves, without asking. A move sets off its new column's hooks (a merge, a push), and its answer names them: whether they run now or wait for the person to confirm them. One that fails moves the task back where it came from. How they end, and any move the person makes, reach you as your next turn starts. For anything that may take more than a few seconds (builds, tests, servers), use run: it runs in a pane the person can see, and wait_for_exit tells you how it ended.",
+    "tools": [
+      {
+        "name": "list_boards",
+        "description": "The boards, their columns and how many tasks each holds.",
+        "live": false,
+        "params": []
+      },
+      {
+        "name": "create_board",
+        "description": "Creates a board.",
+        "live": false,
+        "params": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "description": "Its name, a slug (`web`)."
+          },
+          {
+            "name": "columns",
+            "type": "array",
+            "required": false,
+            "description": "Its columns in order; todo, ongoing, review, done if omitted."
+          }
+        ]
+      },
+      {
+        "name": "list_tasks",
+        "description": "The tasks of every board, or of one, by column.",
+        "live": false,
+        "params": [
+          {
+            "name": "board",
+            "type": "string",
+            "required": false,
+            "description": "Only this board."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "description": "Only this column."
+          }
+        ]
+      },
+      {
+        "name": "get_task",
+        "description": "A task: its file's path, its fields, and each section of its file by its heading.",
+        "live": false,
+        "params": [
+          {
+            "name": "task",
+            "type": "string",
+            "required": false,
+            "description": "The task's id (`fix-auth`) or board/id; defaults to this oyez pane's task."
+          }
+        ]
+      },
+      {
+        "name": "create_task",
+        "description": "Creates a task on a board. Set its repos to those the work happens in: opening it makes their copies, on its branch task/<id>, so give it an id that names the work (made from the title if omitted).",
+        "live": false,
+        "params": [
+          {
+            "name": "board",
+            "type": "string",
+            "required": true,
+            "description": "Its board."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": true,
+            "description": "What it is, concise but precise: 40 characters at most, or it is cut where it shows."
+          },
+          {
+            "name": "spec",
+            "type": "string",
+            "required": false,
+            "description": "What it asks, in markdown."
+          },
+          {
+            "name": "repos",
+            "type": "array",
+            "required": false,
+            "description": "The repos it works in, by address (github.com/owner/name); those of the task you work in if omitted."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "description": "Its column; the board's first if omitted."
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "description": "Its id, a slug; made from the title if omitted."
+          }
+        ]
+      },
+      {
+        "name": "update_task",
+        "description": "Changes a task in one write: its title, fields, status, board. Its status is yours to move as its work moves.",
+        "live": false,
+        "params": [
+          {
+            "name": "task",
+            "type": "string",
+            "required": false,
+            "description": "The task's id (`fix-auth`) or board/id; defaults to this oyez pane's task."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "description": "Its new column."
+          },
+          {
+            "name": "board",
+            "type": "string",
+            "required": false,
+            "description": "Its new board: its file, copies, branch and agents go with it; it keeps its column if the board has one of that name, else lands in its first."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": false,
+            "description": "Its new title, concise but precise: 40 characters at most."
+          },
+          {
+            "name": "fields",
+            "type": "object",
+            "required": false,
+            "description": "Front matter fields to set: a string, or a list of strings."
+          }
+        ]
+      },
+      {
+        "name": "run",
+        "description": "Runs a shell command in a pane the person can see, next to yours: use it for anything that may take more than a few seconds (builds, tests, servers). Answers at once with its pane; then wait_for_exit. A new pane shows once it has run 10 seconds, so a quick command never flashes one; show_now shows it at once, for something the person types into (a token, a prompt).",
+        "live": true,
+        "params": [
+          {
+            "name": "command",
+            "type": "string",
+            "required": true,
+            "description": "The command, as typed at a prompt (your login shell, your folder)."
+          },
+          {
+            "name": "pane",
+            "type": "integer",
+            "required": false,
+            "description": "Type it into this pane instead of a new one."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": "What the person sees it called, in its tab: what it is for (`Snyk token`, `dev server`), so you both say that, not its number."
+          },
+          {
+            "name": "show_now",
+            "type": "boolean",
+            "required": false,
+            "description": "Show its pane at once: the person types into it (a token, a prompt)."
+          }
+        ]
+      },
+      {
+        "name": "wait_for_exit",
+        "description": "Waits for what runs in a pane to end, a minute at most: how it ended (ok, failed and its exit code, or stopped by the user), or that it still runs, with its last line. Your turn comes back to you meanwhile: answer the person, then wait again.",
+        "live": true,
+        "params": [
+          {
+            "name": "pane",
+            "type": "integer",
+            "required": true,
+            "description": "The pane, as run or open_pane said."
+          },
+          {
+            "name": "seconds",
+            "type": "integer",
+            "required": false,
+            "description": "How long to wait, at most 60 (the default)."
+          }
+        ]
+      },
+      {
+        "name": "read_pane",
+        "description": "What a terminal of your task shows, its scrollback included: when the person says to check the terminal, the server or the logs. Without a pane, the other one of your task's panes, or, when there are several, which there are and what runs in each.",
+        "live": true,
+        "params": [
+          {
+            "name": "pane",
+            "type": "integer",
+            "required": false,
+            "description": "The pane; none for the other one."
+          },
+          {
+            "name": "lines",
+            "type": "integer",
+            "required": false,
+            "description": "How many, at most 1000 (100 by default)."
+          }
+        ]
+      },
+      {
+        "name": "open_pane",
+        "description": "Opens a shell pane next to yours, without taking the person's keyboard: beside yours when it is the only one, else a tab of the pane next to it.",
+        "live": true,
+        "params": [
+          {
+            "name": "direction",
+            "type": "string",
+            "required": false,
+            "description": "right (the default) or down, when yours is the only pane."
+          },
+          {
+            "name": "cwd",
+            "type": "string",
+            "required": false,
+            "description": "Its folder; yours by default."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "description": "What the person sees it called, in its tab: what it is for (`Snyk token`, `dev server`), so you both say that, not its number."
+          }
+        ]
+      },
+      {
+        "name": "close_pane",
+        "description": "Closes a pane, stopping what runs in it. Never your own.",
+        "live": true,
+        "params": [
+          {
+            "name": "pane",
+            "type": "integer",
+            "required": true,
+            "description": "The pane."
+          }
+        ]
+      },
+      {
+        "name": "open_space",
+        "description": "Starts a task's space in oyez if it is not running, without changing what the person looks at, and lists its panes and what runs in each.",
+        "live": true,
+        "params": [
+          {
+            "name": "task",
+            "type": "string",
+            "required": false,
+            "description": "The task's id (`fix-auth`) or board/id; defaults to this oyez pane's task."
+          }
+        ]
+      },
+      {
+        "name": "open_file",
+        "description": "Opens a file in a tab beside your pane, for the person to read or edit: when they ask to see a file (a plan, a config). Markdown has a preview (Cmd-E). Their keyboard stays where it was.",
+        "live": true,
+        "params": [
+          {
+            "name": "path",
+            "type": "string",
+            "required": true,
+            "description": "The file: absolute, or from your folder."
+          },
+          {
+            "name": "line",
+            "type": "integer",
+            "required": false,
+            "description": "The line to show."
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "tool": "create_board",
+        "arguments": {
+          "name": "web"
+        },
+        "error": false,
+        "answer": "{\"name\":\"web\",\"path\":\"~/oyez/boards/web/board.yml\",\"columns\":[\"todo\",\"ongoing\",\"review\",\"done\"]}"
+      },
+      {
+        "tool": "create_task",
+        "arguments": {
+          "board": "web",
+          "title": "Fix token refresh race",
+          "spec": "Two tabs refresh at once."
+        },
+        "error": false,
+        "answer": "{\"id\":\"fix-token-refresh\",\"board\":\"web\",\"status\":\"todo\",\"path\":\"~/oyez/boards/web/fix-token-refresh.md\",\"repos\":[],\"branch\":\"task/fix-token-refresh\"}"
+      },
+      {
+        "tool": "list_boards",
+        "arguments": {},
+        "error": false,
+        "answer": "[{\"name\":\"web\",\"tasks\":1,\"columns\":[{\"name\":\"todo\",\"tasks\":1},{\"name\":\"ongoing\",\"tasks\":0},{\"name\":\"review\",\"tasks\":0},{\"name\":\"done\",\"tasks\":0}]}]"
+      },
+      {
+        "tool": "list_tasks",
+        "arguments": {
+          "board": "web"
+        },
+        "error": false,
+        "answer": "[{\"id\":\"fix-token-refresh\",\"board\":\"web\",\"column\":\"todo\",\"status\":\"todo\",\"title\":\"Fix token refresh race\",\"assignee\":null,\"tags\":[]}]"
+      },
+      {
+        "tool": "get_task",
+        "arguments": {
+          "task": "web/fix-token-refresh"
+        },
+        "error": false,
+        "answer": "{\"id\":\"fix-token-refresh\",\"board\":\"web\",\"path\":\"~/oyez/boards/web/fix-token-refresh.md\",\"title\":\"Fix token refresh race\",\"status\":\"todo\",\"assignee\":null,\"tags\":[],\"repos\":[],\"branch\":null,\"created\":\"2026-12-01\",\"sections\":{\"Spec\":\"Two tabs refresh at once.\\n\\n\",\"Implementation\":\"<!-- the agent moves the task as its work goes, without asking: to ongoing when it starts the work, to review with its summary of the work here (rewritten each time), to done when the person says it is merged, or straight to done with its summary when there is nothing to merge -->\\n\\n\",\"Open questions\":\"\"}}"
+      },
+      {
+        "tool": "update_task",
+        "arguments": {
+          "task": "fix-token-refresh",
+          "status": "ongoing"
+        },
+        "error": false,
+        "answer": "{\"id\":\"fix-token-refresh\",\"board\":\"web\",\"path\":\"~/oyez/boards/web/fix-token-refresh.md\",\"title\":\"Fix token refresh race\",\"status\":\"ongoing\",\"assignee\":null,\"tags\":[],\"repos\":[],\"branch\":null,\"created\":\"2026-12-01\",\"sections\":{\"Spec\":\"Two tabs refresh at once.\\n\\n\",\"Implementation\":\"<!-- the agent moves the task as its work goes, without asking: to ongoing when it starts the work, to review with its summary of the work here (rewritten each time), to done when the person says it is merged, or straight to done with its summary when there is nothing to merge -->\\n\\n\",\"Open questions\":\"\"},\"note\":\"no assignee set: oyez does not know your GitHub username; set it as \\\"username\\\" in ~/Library/Application Support/oyez/settings.json\\nno hooks run for ongoing\"}"
+      },
+      {
+        "tool": "create_board",
+        "arguments": {
+          "name": "web"
+        },
+        "error": true,
+        "answer": "board `web` already exists"
+      },
+      {
+        "tool": "create_task",
+        "arguments": {
+          "board": "web"
+        },
+        "error": true,
+        "answer": "`title` is required"
+      },
+      {
+        "tool": "create_task",
+        "arguments": {
+          "board": "web",
+          "title": "Refresh the session token before it expires, not after"
+        },
+        "error": false,
+        "answer": "{\"id\":\"refresh-session-token\",\"board\":\"web\",\"status\":\"todo\",\"path\":\"~/oyez/boards/web/refresh-session-token.md\",\"repos\":[],\"branch\":\"task/refresh-session-token\",\"note\":\"its title is 54 characters: past 40 it is cut on the board and in Go to, so a shorter one, concise but precise, reads whole\"}"
+      },
+      {
+        "tool": "get_task",
+        "arguments": {
+          "task": "nope"
+        },
+        "error": true,
+        "answer": "`nope`: no task has this id"
+      },
+      {
+        "tool": "update_task",
+        "arguments": {
+          "task": "fix-token-refresh",
+          "status": "shipping"
+        },
+        "error": true,
+        "answer": "`shipping` is not a column of board `web`: todo, ongoing, review, done"
+      },
+      {
+        "tool": "run",
+        "arguments": {
+          "command": "cargo test"
+        },
+        "error": true,
+        "answer": "the live tools work from an oyez pane: run the agent in a task's pane"
+      }
+    ]
+  },
+  "cli": {
+    "help": "oyez: your boards and tasks, from a terminal\n\nusage: oyez [--vault <path>] [--json] <command>\n\n  board list                          boards, with their tasks per column\n  board new <name> [--columns a,b,c]  a new board (columns default to todo, ongoing, review, done)\n  task list [--board <b>] [--status <s>]\n  task new <title> --board <b> [--status <s>] [--id <id>] [--spec <text>] [--repo <address>]...\n                                      in a task's pane, its repos unless --repo names some\n  task show [<task>]                  the task file; <task> is an id, board/id or a branch (task/<id>);\n                                      none: this pane's task, else this branch's\n  task path [<task>]                  the task file's path\n  task section <name> [<task>]        one `## <name>` section of it, e.g. Implementation\n  task move <task> [<status>] [--board <b>]\n                                      to a column, another board, or both; on\n                                      another board it keeps its column if it can,\n                                      else lands in the first\n  task edit <task> [--title <t>] [--set key=value]...\n  setup                               this task's copies of its repos set up (repos.yml), and what\n                                      they lack said; a new task's first pane runs it\n  link <file>                         a file of your checkout linked into this copy, and into every\n                                      task's (repos.yml), e.g. oyez link .env\n  open <file> [--line <n>]            the file in a tab of this pane's space, beside it, e.g. oyez\n                                      open docs/plan.md\n  send <text>                         typed into this task's agent's pane and sent, as ⌘L does,\n                                      e.g. from a column's hook: oyez send /quality-check\n  status working|waiting|done         an agent's state, from its hooks, in a task's pane\n  mcp                                 the MCP server, for an agent (its MCP config runs it)\n\n  --vault <path>  the vault (default: $OYEZ_VAULT, then ~/oyez)\n  --json          machine-readable output, for scripts and agents\n"
+  },
+  "shortcuts": [
+    {
+      "group": "navigate",
+      "label": "Go to task or board",
+      "keys": ["⌘P"],
+      "where": "anywhere"
+    },
+    {
+      "group": "navigate",
+      "label": "Commands",
+      "keys": ["⇧⌘P"],
+      "where": "anywhere"
+    },
+    {
+      "group": "navigate",
+      "label": "Search the vault",
+      "keys": ["⇧⌘F"],
+      "where": "anywhere"
+    },
+    {
+      "group": "navigate",
+      "label": "Back",
+      "keys": ["⌘["],
+      "where": "anywhere"
+    },
+    {
+      "group": "navigate",
+      "label": "Up to the board",
+      "keys": ["⌘↑"],
+      "where": "anywhere"
+    },
+    {
+      "group": "navigate",
+      "label": "Forward",
+      "keys": ["⌘]"],
+      "where": "anywhere"
+    },
+    {
+      "group": "navigate",
+      "label": "Next task waiting on you",
+      "keys": ["⇧⌘U"],
+      "where": "anywhere"
+    },
+    {
+      "group": "navigate",
+      "label": "Board above",
+      "keys": ["⌥⌘↑"],
+      "where": "on a board"
+    },
+    {
+      "group": "navigate",
+      "label": "Board below",
+      "keys": ["⌥⌘↓"],
+      "where": "on a board"
+    },
+    {
+      "group": "navigate",
+      "label": "Board 1 to 9",
+      "keys": ["⌘1 to ⌘9"],
+      "where": "anywhere"
+    },
+    {
+      "group": "navigate",
+      "label": "Switch vault",
+      "keys": ["⌃⌘1 to ⌃⌘9"],
+      "where": "anywhere"
+    },
+    {
+      "group": "navigate",
+      "label": "Toggle sidebar",
+      "keys": ["⌘B"],
+      "where": "anywhere"
+    },
+    {
+      "group": "tasks",
+      "label": "New task",
+      "keys": ["⌘N"],
+      "where": "anywhere"
+    },
+    {
+      "group": "tasks",
+      "label": "New board",
+      "keys": ["⇧⌘B"],
+      "where": "anywhere"
+    },
+    {
+      "group": "tasks",
+      "label": "Move task left",
+      "keys": ["⌥←"],
+      "where": "on a board"
+    },
+    {
+      "group": "tasks",
+      "label": "Move task right",
+      "keys": ["⌥→"],
+      "where": "on a board"
+    },
+    {
+      "group": "tasks",
+      "label": "Retry a move a hook stopped",
+      "keys": ["⌘↵"],
+      "where": "in a space"
+    },
+    {
+      "group": "tasks",
+      "label": "Diff",
+      "keys": ["⇧⌘G"],
+      "where": "in a space"
+    },
+    {
+      "group": "tasks",
+      "label": "Send selection to agent",
+      "keys": ["⌘L"],
+      "where": "in the diff"
+    },
+    {
+      "group": "tasks",
+      "label": "Send a hook’s output to agent",
+      "keys": ["⌘L"],
+      "where": "in a hook's output"
+    },
+    {
+      "group": "panes",
+      "label": "New terminal",
+      "keys": ["⌘T"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Open a file",
+      "keys": ["⌘O"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Split right",
+      "keys": ["⌘D"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Split down",
+      "keys": ["⇧⌘D"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Close tab",
+      "keys": ["⌘W"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Reopen closed tab",
+      "keys": ["⇧⌘T"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Next tab",
+      "keys": ["⌃⇥", "⇧⌘]"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Previous tab",
+      "keys": ["⌃⇧⇥", "⇧⌘["],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Tab 1 to 9",
+      "keys": ["⌃1 to ⌃9"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Move tab left",
+      "keys": ["⌥⇧⌘["],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Move tab right",
+      "keys": ["⌥⇧⌘]"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Move tab to the pane left",
+      "keys": ["⌥⇧⌘←"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Move tab to the pane right",
+      "keys": ["⌥⇧⌘→"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Move tab to the pane above",
+      "keys": ["⌥⇧⌘↑"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Move tab to the pane below",
+      "keys": ["⌥⇧⌘↓"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Focus left",
+      "keys": ["⌥⌘←"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Focus right",
+      "keys": ["⌥⌘→"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Focus up",
+      "keys": ["⌥⌘↑"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Focus down",
+      "keys": ["⌥⌘↓"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Resize pane left",
+      "keys": ["⌃⇧H"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Resize pane down",
+      "keys": ["⌃⇧J"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Resize pane up",
+      "keys": ["⌃⇧K"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Resize pane right",
+      "keys": ["⌃⇧L"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Even out splits",
+      "keys": ["⌃⇧⌘="],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Rename tab",
+      "keys": ["⌘R"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Show or hide the task file",
+      "keys": ["⇧⌘E"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Edit or preview a markdown file",
+      "keys": ["⌘E"],
+      "where": "in a markdown file"
+    },
+    {
+      "group": "panes",
+      "label": "Save file",
+      "keys": ["⌘S"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Clear the pane",
+      "keys": ["⌘K"],
+      "where": "in a terminal"
+    },
+    {
+      "group": "panes",
+      "label": "Find in the pane",
+      "keys": ["⌘F"],
+      "where": "in a terminal, in a markdown file"
+    },
+    {
+      "group": "panes",
+      "label": "Find next",
+      "keys": ["⌘G"],
+      "where": "in a terminal, in a markdown file"
+    },
+    {
+      "group": "panes",
+      "label": "Find previous",
+      "keys": ["⌥⌘G"],
+      "where": "in a terminal, in a markdown file"
+    },
+    {
+      "group": "panes",
+      "label": "Clear screen",
+      "keys": ["⇧⌘K"],
+      "where": "in a terminal"
+    },
+    {
+      "group": "panes",
+      "label": "Terminal text bigger",
+      "keys": ["⌃⌘="],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Terminal text smaller",
+      "keys": ["⌃⌘-"],
+      "where": "in a space"
+    },
+    {
+      "group": "panes",
+      "label": "Terminal text size reset",
+      "keys": ["⌃⌘0"],
+      "where": "in a space"
+    },
+    {
+      "group": "window",
+      "label": "Settings",
+      "keys": ["⌘,"],
+      "where": "anywhere"
+    },
+    {
+      "group": "window",
+      "label": "Full screen",
+      "keys": ["⌃⌘F"],
+      "where": "anywhere"
+    },
+    {
+      "group": "window",
+      "label": "Quit",
+      "keys": ["⌘Q"],
+      "where": "anywhere"
+    }
+  ],
+  "keys": [
+    {
+      "command": "Text top",
+      "keys": "⌘↑",
+      "where": "in text you type"
+    },
+    {
+      "command": "Select up",
+      "keys": "↑",
+      "where": "on a board"
+    },
+    {
+      "command": "Select down",
+      "keys": "↓",
+      "where": "on a board"
+    },
+    {
+      "command": "Select left",
+      "keys": "←",
+      "where": "on a board"
+    },
+    {
+      "command": "Select right",
+      "keys": "→",
+      "where": "on a board"
+    },
+    {
+      "command": "Select top",
+      "keys": "⌘↑",
+      "where": "on a board"
+    },
+    {
+      "command": "Select bottom",
+      "keys": "⌘↓",
+      "where": "on a board"
+    },
+    {
+      "command": "Select first column",
+      "keys": "⌘←",
+      "where": "on a board"
+    },
+    {
+      "command": "Select last column",
+      "keys": "⌘→",
+      "where": "on a board"
+    },
+    {
+      "command": "Open selected",
+      "keys": "↵",
+      "where": "on a board"
+    },
+    {
+      "command": "Delete selected",
+      "keys": "⌘⌫",
+      "where": "on a board"
+    },
+    {
+      "command": "Deselect",
+      "keys": "esc",
+      "where": "on a board"
+    },
+    {
+      "command": "Copy",
+      "keys": "⌘C",
+      "where": "in a terminal"
+    },
+    {
+      "command": "Copy",
+      "keys": "⌘C",
+      "where": "in a markdown file"
+    },
+    {
+      "command": "Paste",
+      "keys": "⌘V",
+      "where": "in a terminal"
+    },
+    {
+      "command": "Look again",
+      "keys": "⌘R",
+      "where": "in Settings"
+    },
+    {
+      "command": "Confirm",
+      "keys": "⌘↵",
+      "where": "in a sheet"
+    },
+    {
+      "command": "Cancel",
+      "keys": "esc",
+      "where": "in a sheet"
+    },
+    {
+      "command": "Next field",
+      "keys": "⇥",
+      "where": "in a sheet"
+    },
+    {
+      "command": "Previous field",
+      "keys": "⇧⇥",
+      "where": "in a sheet"
+    },
+    {
+      "command": "Confirm delete",
+      "keys": "⌘⌫",
+      "where": "in a dialog"
+    },
+    {
+      "command": "Palette up",
+      "keys": "↑",
+      "where": "in go to, commands and search"
+    },
+    {
+      "command": "Palette down",
+      "keys": "↓",
+      "where": "in go to, commands and search"
+    },
+    {
+      "command": "Palette run",
+      "keys": "↵",
+      "where": "in go to, commands and search"
+    },
+    {
+      "command": "Palette close",
+      "keys": "esc",
+      "where": "in go to, commands and search"
+    }
+  ]
+}
