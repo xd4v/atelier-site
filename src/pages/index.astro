@@ -15,11 +15,25 @@ import Facts from "../sections/Facts.astro";
 import Faq from "../sections/Faq.astro";
 import Shipped from "../sections/Shipped.astro";
 import Close from "../sections/Close.astro";
+
+// What oyez is, for search and answer engines (schema.org). No price: it is L0 call 3's.
+const app = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "oyez",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "macOS",
+  description:
+    "A native Mac workspace for running coding agents. Run Claude Code, Codex and pi side by side: every task gets its own space, and one dot tells you which agent is waiting on you.",
+  url: Astro.site?.href,
+};
 ---
 
 <Layout
   title="oyez, a native Mac workspace for running coding agents"
   description="Run Claude Code, Codex and pi side by side. Every task gets its own space, and one dot tells you which agent is waiting on you."
+  path="/"
+  data={[app]}
 >
   <main>
     <Hero />

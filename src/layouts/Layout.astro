@@ -15,9 +15,28 @@ interface Props {
   description: string;
   /** Kept out of search engines: a page for review only (`/frame`). */
   noindex?: boolean;
+  /** Its address on the site (`/docs/agents/mcp`): its canonical URL and its card's. */
+  path?: string;
+  /** Its card, for a link shared (Open Graph, X): an image under public/. */
+  image?: string;
+  /** What the card says it is: the landing page a website, a doc an article. */
+  kind?: "website" | "article";
+  /** Structured data for search and answer engines (schema.org), as JSON-LD. */
+  data?: Record<string, unknown>[];
 }
 
-const { title, description, noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  noindex = false,
+  path,
+  image = "/og/oyez.png",
+  kind = "website",
+  data = [],
+} = Astro.props;
+const site = Astro.site ?? new URL("https://oyez.baussart.me");
+const canonical = path === undefined ? undefined : new URL(path, site).href;
+const card = new URL(image, site).href;
 
 // The comment tool, under `pnpm dev` only: imported only there, so a build has none of it.
 const Feedback = import.meta.env.DEV
@@ -33,7 +52,33 @@ const Feedback = import.meta.env.DEV
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={kind} />
+    <meta property="og:site_name" content="oyez" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={card} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={card} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <slot name="head" />
+    {
+      // A data block, never run: the browser executes no `application/ld+json`, so the policy
+      // has nothing to allow.
+      data.map((block) => (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(block).replace(/</g, "\\u003c")}
+        />
+      ))
+    }
     <Font cssVariable="--font-oyez" preload />
     <Font cssVariable="--font-mono" preload />
   </head>
