@@ -8,10 +8,11 @@ set -eu
 src=${1:?usage: scripts/subset-fonts.sh <oyez repo>/crates/app/assets/fonts}
 out=$(dirname "$0")/../src/assets/fonts
 
-# Latin as Google Fonts cuts it, then: arrows, ⌘ ⌥ ⌃ ⎋ ⏎, ⇧ ⇥ ↵, ✓ ✗.
+# Latin as Google Fonts cuts it, then: arrows, ⌘ ⌥ ⌃ ⎋ ⏎ ⌫, ⇧ ⇥ ↵, ▸, ✓ ✗ (the docs' keys and
+# menus too).
 unicodes="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,\
 U+2000-206F,U+20AC,U+2122,U+2190-2199,U+21B5,U+21E5,U+21E7,U+2212,U+2215,U+2303,U+2318,U+2325,\
-U+238B,U+23CE,U+25CF,U+2713,U+2717,U+FEFF,U+FFFD"
+U+232B,U+238B,U+23CE,U+25B8,U+25CF,U+2713,U+2717,U+FEFF,U+FFFD"
 
 # Without `calt`, JetBrains Mono's coding ligatures: the product's words as the mockup and a terminal
 # draw them, `->` and `==` two characters each. A `font` shorthand resets CSS's own switch for
