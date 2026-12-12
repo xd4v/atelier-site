@@ -1,7 +1,7 @@
 # oyez-site: project rules
 
-The landing page for oyez, a fast, native Mac workspace for developers running coding agents.
-One static page, built with Astro.
+The site of oyez, a fast, native Mac workspace for developers running coding agents: the landing
+page, and the docs under `/docs`. Static pages, built with Astro.
 
 **Read first:** `positioning.md` at the root of the oyez repo (`github.com/xd4v/oyez`, on
 `main`; on this Mac, `~/oyez/positioning.md`). It is the one place for what oyez is, who it is
@@ -21,6 +21,34 @@ the page in the same commit. What the product says changes in the oyez repo's
 `positioning.md` first (a decision there changes it in the same commit); then a task on the
 `landing-page` board brings the page along. Items marked **confirm** in the doc are
 David's calls (`landing-page` board, L0); until made, the page marks them pending.
+
+## The docs
+
+The docs (`/docs`, `src/content/docs/`, one Markdown file a page) are held to the same truth, the
+product's every surface an agent or a developer can use: a product change that changes what a
+page says changes the page, in a task on the `landing-page` board, as the landing page does.
+
+- **Reference pages come from the product, never retyped.** `node scripts/reference.mjs` builds
+  `oyez` in the oyez repo (`~/oyez`, on `main`) and asks it, in a scratch vault with a clean
+  environment: the MCP server's instructions, `tools/list` and real answers and errors, `oyez
+help`, and the keymap (`crates/app/src/keymap.rs`). It writes `src/content/reference/oyez.json`,
+  committed, so a change in the product shows here as a diff. Vercel builds without the oyez repo:
+  the build reads the snapshot, never the repo. A doc asks for a table with a line of its own
+  (`<!-- reference: mcp-tools -->`, `src/docs/reference.ts`). Run it again when the product's
+  tools, commands or keys change.
+- **Every page has a title and a description** (checked as the site builds, `src/content.config.ts`):
+  the description is the page's answer in a sentence or two, shown under its title, and its
+  meta description, card and line in `llms.txt`. The body goes on from it.
+- **Answer first, questions as headings** ("How do I give an agent access to oyez?"), facts said
+  plainly (names, commands, numbers), so a model quoting one paragraph quotes something true.
+- **A title is set in Oyez Display capitals, without the landing page's full stop** (David, 12
+  December 2026), so it never holds the name: `oyez` is lowercase wherever it is a word. Questions
+  (h2) are in the face's sentence case and may.
+- **What a page says is also text:** each page is at its address plus `.md`, all of them in
+  `/llms-full.txt`, each with its line in `/llms.txt`; the sitemap, `robots.txt` (the answer
+  engines welcome by name) and the search's index are made from the same Markdown.
+- The look is `docs/mockups/docs-b-masthead.html`, the direction David picked (12 December 2026):
+  the calm side of the brand, made to be read long.
 
 ## Voice and words
 
@@ -76,10 +104,13 @@ constant it copies. The page obeys the app's colour rules, and teaches them:
 
 The site sells a fast native app; it must be fast itself.
 
-- **Client JavaScript only where the product moves** (the hero's loop) and for the copy
-  button. A component that needs any says why in a
-  comment, and the commit says it too. The page reads complete without it, and it never shifts
-  the layout: what scripts change is drawn first on the server, and moves are transforms.
+- **Client JavaScript only where the product moves** (the hero's loop), for the copy buttons,
+  and for the docs' search (⌘K, `src/docs/search.ts`, on the docs' pages only: a fuzzy search
+  needs the words typed, and there is no server; its index is the site's own
+  `/docs/search.json`). A component that needs any says why in a comment, and the commit says it
+  too. The page reads complete without it (the docs' search link goes to the list of every page),
+  and it never shifts the layout: what scripts change is drawn first on the server, and moves are
+  transforms.
 - **No UI framework, no CSS framework.** Astro components and plain CSS with custom properties.
 - **Fonts are self-hosted** (`src/assets/fonts`: Oyez Display copied as the oyez repo builds it,
   and JetBrains Mono subset by `scripts/subset-fonts.sh` from the app's own files), never from a
