@@ -10,3 +10,6 @@ feedback/
 
 # The Impeccable design skill, installed by .agents/install-impeccable (about 2 MB).
 .agents/skills/impeccable/
+
+# The loop's scripts import each other (scripts/video).
+__pycache__/
