@@ -66,3 +66,9 @@ export const elsewhere: { label: string; href: string | undefined; pending: stri
     { label: "Changelog", href: undefined, pending: "L9" },
     { label: "@oyez", href: undefined, pending: "L0 call 1" },
   ];
+
+/**
+ * Where a doc is written (this repo, public): its "Edit on GitHub" link is this, then the file's
+ * path (src/content/docs/agents/mcp.md).
+ */
+export const docsSource = "https://github.com/xd4v/oyez-site/edit/main/";

@@ -2,8 +2,15 @@
 import { defineConfig, envField, fontProviders } from "astro/config";
 import { feedback } from "./scripts/feedback.mjs";
 
-// Static output, no adapter: one page needs no server.
+// Static output, no adapter: the landing page and the docs are files; nothing needs a server.
 export default defineConfig({
+  // The site's address, in this one place: canonical URLs, the sitemap, llms.txt and the Open Graph
+  // cards read it. It moves to https://oyez.sh once the domain is bought (L0 call 1, L9).
+  site: "https://oyez.baussart.me",
+  // One URL a page: /docs/agents/mcp, never /docs/agents/mcp/ beside it. Each page is a file
+  // (docs/agents/mcp.html) that Vercel serves without its extension (vercel.json, cleanUrls).
+  trailingSlash: "never",
+  build: { format: "file" },
   // The comment tool's store, under `pnpm dev` only (scripts/feedback.mjs).
   vite: { plugins: [feedback()] },
   env: {
@@ -17,8 +24,12 @@ export default defineConfig({
       }),
     },
   },
-  // No Markdown on the page; Shiki's inline styles would not pass the policy below anyway.
-  markdown: { syntaxHighlight: false },
+  markdown: {
+    // The docs' code, highlighted as they are built, with no script in the page: Prism, which
+    // marks tokens with classes the docs' CSS colours. Shiki writes each colour into an inline
+    // style attribute, which the policy below refuses (no 'unsafe-inline').
+    syntaxHighlight: "prism",
+  },
   security: {
     // The Content-Security-Policy, as a <meta> Astro writes into each page: it hashes the inline
     // <style>s (the font's @font-face rules, the page's CSS) and scripts, so neither directive

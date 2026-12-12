@@ -1,0 +1,341 @@
+---
+// Every doc, at /docs/<its path> (src/content/docs/<its path>.md): its title, its answer, its
+// words, what is on it, the pages before and after, and its structured data (TechArticle and
+// BreadcrumbList; FAQPage on the FAQ) for search and answer engines.
+import { render } from "astro:content";
+import Docs from "../../layouts/Docs.astro";
+import { fullTitle, grouped, href, markdownHref, ordered, type Doc } from "../../docs/pages";
+import { sectionTitle } from "../../docs/sections";
+import { parts, plain } from "../../docs/text";
+import { docsSource } from "../../site";
+import { inlineHtml, unmarked } from "../../docs/inline";
+
+export async function getStaticPaths() {
+  const docs = await ordered();
+  return docs.map((doc) => ({
+    params: { slug: doc.id === "index" ? undefined : doc.id },
+    props: { doc, docs },
+  }));
+}
+
+interface Props {
+  doc: Doc;
+  docs: Doc[];
+}
+
+const { doc, docs } = Astro.props;
+const { Content, headings } = await render(doc);
+const path = href(doc);
+const site = Astro.site ?? new URL("https://oyez.baussart.me");
+const url = new URL(path, site).href;
+const at = docs.indexOf(doc);
+const previous = docs[at - 1];
+const next = docs[at + 1];
+const toc = [
+  ...headings.filter((heading) => heading.depth === 2 || heading.depth === 3),
+  ...(doc.id === "index" ? [{ depth: 2, slug: "every-page", text: "Every page" }] : []),
+];
+const updated = doc.data.updated ? new Date(doc.data.updated) : undefined;
+const said = updated?.toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+// Ask an answer engine about this page: it reads the page's Markdown.
+const ask = `Read ${new URL(markdownHref(doc), site).href} and answer my questions about oyez from it.`;
+
+const publisher = { "@type": "Organization", name: "oyez", url: site.href };
+const data: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: doc.data.title,
+    description: unmarked(doc.data.description),
+    url,
+    inLanguage: "en",
+    ...(updated ? { dateModified: updated.toISOString() } : {}),
+    articleSection: sectionTitle(doc.data.section),
+    isPartOf: { "@type": "WebSite", name: "oyez docs", url: new URL("/docs", site).href },
+    about: { "@type": "SoftwareApplication", name: "oyez", operatingSystem: "macOS" },
+    author: publisher,
+    publisher,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "oyez", item: site.href },
+      { "@type": "ListItem", position: 2, name: "Docs", item: new URL("/docs", site).href },
+      ...(doc.id === "index"
+        ? []
+        : [{ "@type": "ListItem", position: 3, name: doc.data.title, item: url }]),
+    ],
+  },
+];
+if (doc.data.faq) {
+  data.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: parts(doc.body ?? "", headings)
+      .filter((part) => part.depth === 2)
+      .map((part) => ({
+        "@type": "Question",
+        name: part.heading,
+        acceptedAnswer: { "@type": "Answer", text: plain(part.markdown) },
+      })),
+  });
+}
+---
+
+<Docs
+  title={fullTitle(doc)}
+  description={unmarked(doc.data.description)}
+  path={path}
+  docs={docs}
+  data={data}
+>
+  <article class="doc">
+    <p class="crumbs">
+      <a href="/docs">Docs</a>
+      {doc.id !== "index" && (
+        <>
+          <span aria-hidden="true">/</span>
+          {sectionTitle(doc.data.section)}
+        </>
+      )}
+    </p>
+    <h1>{doc.data.title}</h1>
+    <p class="lede" set:html={inlineHtml(doc.data.description)} />
+    <div class="actions">
+      <a href={markdownHref(doc)} data-copy-markdown>
+        Copy as Markdown
+      </a>
+      <a href={`https://claude.ai/new?q=${encodeURIComponent(ask)}`}>Open in Claude</a>
+      <a href={`https://chatgpt.com/?q=${encodeURIComponent(ask)}`}>Open in ChatGPT</a>
+      <a href={markdownHref(doc)}>{markdownHref(doc).split("/").pop()}</a>
+    </div>
+    <div class="prose">
+      <Content />
+      {
+        // The first page lists every page: where the search link leads without its script.
+        doc.id === "index" && (
+          <>
+            <h2 id="every-page">
+              Every page
+              <a class="anchor" href="#every-page" aria-label="Link to this section" />
+            </h2>
+            {grouped(docs).map((section) => (
+              <>
+                <h3>{section.title}</h3>
+                <ul>
+                  {section.docs
+                    .filter((each) => each !== doc)
+                    .map((each) => (
+                      <li>
+                        <a href={href(each)}>{each.data.title}</a>:{" "}
+                        <span set:html={inlineHtml(each.data.description)} />
+                      </li>
+                    ))}
+                </ul>
+              </>
+            ))}
+          </>
+        )
+      }
+    </div>
+    <nav class="pager" aria-label="Previous and next">
+      {previous ? (
+        <a href={href(previous)} class="prev" rel="prev">
+          <span>Previous</span>
+          {previous.data.nav ?? previous.data.title}
+        </a>
+      ) : (
+        <span />
+      )}
+      {next && (
+        <a href={href(next)} class="next" rel="next">
+          <span>Next</span>
+          {next.data.nav ?? next.data.title}
+        </a>
+      )}
+    </nav>
+    <p class="meta">
+      <a href={`${docsSource}${doc.filePath}`}>Edit on GitHub</a>
+      {said && <span>Updated {said}</span>}
+    </p>
+  </article>
+  {toc.length > 1 && (
+    <nav class="toc" slot="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ul>
+        {toc.map((heading) => (
+          <li class={`l${heading.depth}`}>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+</Docs>
+
+<style>
+  .doc {
+    max-width: 780px;
+  }
+
+  .crumbs {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 20px;
+    color: var(--bone-quiet);
+    font-size: var(--size-meta);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .crumbs a {
+    color: var(--bone-quiet);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--bone);
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--bone);
+    font: 900 clamp(40px, 5vw, 72px) / 0.92 var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+    font-feature-settings: var(--features-display);
+    text-wrap: balance;
+  }
+
+  .lede :global(code) {
+    color: var(--bone);
+  }
+
+  .lede {
+    max-width: 62ch;
+    margin: 24px 0 0;
+    color: var(--bone-lede);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 28px 0 0;
+  }
+
+  .actions a {
+    color: var(--bone-body);
+    font-size: var(--size-meta);
+    text-decoration: underline;
+    text-decoration-color: var(--frame);
+    text-underline-offset: 4px;
+  }
+
+  .actions a:hover {
+    color: var(--bone);
+    text-decoration-color: var(--bone-quiet);
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 88px;
+  }
+
+  .pager a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 0;
+    border-top: var(--rule) solid var(--bone);
+    color: var(--bone);
+    font: 900 22px/1.1 var(--font-display);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .pager span {
+    color: var(--bone-quiet);
+    font: var(--size-meta) var(--font);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .pager .next {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  .pager a:hover span {
+    color: var(--bone);
+  }
+
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 28px;
+    color: var(--bone-quiet);
+    font-size: var(--size-meta);
+  }
+
+  .meta a {
+    color: var(--bone-body);
+  }
+
+  .toc {
+    position: sticky;
+    top: var(--docs-top);
+    align-self: start;
+    max-height: calc(100vh - var(--docs-top));
+    overflow: auto;
+    padding: 56px var(--gutter) 48px 0;
+  }
+
+  .toc-title {
+    margin: 0 0 12px;
+    color: var(--bone-quiet);
+    font-size: var(--size-meta);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .toc ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc a {
+    display: block;
+    padding: 4px 0;
+    color: var(--bone-quiet);
+    font-size: var(--size-meta);
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  .toc .l3 a {
+    padding-left: 14px;
+  }
+
+  .toc a:hover {
+    color: var(--bone);
+  }
+
+  @media (max-width: 1200px) {
+    .toc {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,262 @@
+/*
+ * A doc's words, as Markdown renders them (src/pages/docs/[...slug].astro, `.prose`), in the
+ * direction David picked (docs-b-masthead): mono at the text's size on night, each question (h2)
+ * under a bone rule in Oyez Display's sentence case, so the name stays lowercase; h3 in mono. The
+ * product's colours keep their meanings, so code is greys and bone, never lime, blue or coral.
+ */
+
+.prose {
+  color: var(--bone-body);
+  font-size: var(--size-text);
+  line-height: 1.7;
+}
+
+.prose > * {
+  max-width: 64ch;
+}
+
+.prose > .code,
+.prose > .table,
+.prose > table {
+  max-width: none;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 16px 0 0;
+}
+
+.prose h2 {
+  position: relative;
+  max-width: none;
+  margin: 72px 0 0;
+  padding-top: 20px;
+  border-top: var(--rule) solid var(--bone);
+  color: var(--bone);
+  font: 900 clamp(24px, 2.3vw, 32px) / 1.1 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.prose h3 {
+  position: relative;
+  margin: 44px 0 0;
+  color: var(--bone);
+  font-size: var(--size-text);
+  font-weight: var(--weight-semibold);
+}
+
+.prose h2 + p,
+.prose h2 + ul {
+  margin-top: 18px;
+}
+
+.prose h3 + p,
+.prose h3 + ul {
+  margin-top: 10px;
+}
+
+/* A heading's link to itself, its `#` drawn here so its text stays its words (src/docs/rehype.mjs). */
+.prose .anchor {
+  margin-left: 10px;
+  color: var(--bone-quiet);
+  font: 400 var(--size-text) var(--font);
+  text-decoration: none;
+  vertical-align: middle;
+  opacity: 0;
+}
+
+.prose .anchor::after {
+  content: "#";
+}
+
+.prose h2:hover .anchor,
+.prose h3:hover .anchor,
+.prose .anchor:focus-visible {
+  opacity: 1;
+}
+
+.prose a {
+  color: var(--bone-lede);
+  text-decoration: underline;
+  text-decoration-color: var(--bone-quiet);
+  text-underline-offset: 4px;
+}
+
+.prose a:hover {
+  color: var(--bone);
+  text-decoration-color: var(--bone);
+}
+
+.prose strong {
+  color: var(--bone-lede);
+  font-weight: var(--weight-semibold);
+}
+
+/* In a mono page, code is told apart by its tone: bone, a step over the text's. */
+.prose code {
+  color: var(--bone);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 20px;
+}
+
+.prose li {
+  margin: 6px 0;
+}
+
+.prose li::marker {
+  color: var(--bone-quiet);
+}
+
+.prose blockquote {
+  margin: 20px 0 0;
+  padding: 2px 0 2px 18px;
+  border-left: var(--rule) solid var(--frame);
+  color: var(--bone-lede);
+}
+
+.prose blockquote p:first-child {
+  margin-top: 0;
+}
+
+.prose hr {
+  margin: 48px 0;
+  border: 0;
+  border-top: var(--hairline-width) solid var(--frame);
+}
+
+/* Tables: the reference's. Wider than the text, scrolled sideways on a phone. */
+.prose table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  margin: 24px 0 0;
+  border-collapse: collapse;
+}
+
+.prose th,
+.prose td {
+  padding: 10px 18px 10px 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  border-bottom: var(--hairline-width) solid var(--bone-quiet);
+  color: var(--bone-quiet);
+  font-size: var(--size-meta);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.prose td {
+  border-bottom: var(--hairline-width) solid var(--frame);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.prose td:first-child {
+  white-space: nowrap;
+}
+
+.prose td a {
+  text-decoration: none;
+}
+
+.prose td a:hover code {
+  text-decoration: underline;
+}
+
+/* A code block: its language and a copy button over it (src/docs/rehype.mjs), on night. */
+.prose .code {
+  margin: 24px 0 0;
+  border: var(--hairline-width) solid var(--frame);
+}
+
+.prose .code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 6px 16px;
+  border-bottom: var(--hairline-width) solid var(--frame);
+  color: var(--bone-quiet);
+  font-size: var(--size-meta);
+}
+
+.prose .copy {
+  all: unset;
+  padding: 2px 8px;
+  color: var(--bone-body);
+  cursor: pointer;
+}
+
+.prose .copy:hover {
+  color: var(--bone);
+}
+
+.prose .copy:focus-visible {
+  outline: var(--rule) solid var(--bone);
+}
+
+.prose pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 20px;
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.prose pre code {
+  color: inherit;
+}
+
+/* Prism's tokens: tones, not colours. */
+.prose .token {
+  /* Prism's `key` shares its name with a drawing's key chip (drawing.css): a token is no chip. */
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.prose .token.comment,
+.prose .token.prolog {
+  color: var(--text-fine);
+}
+
+.prose .token.punctuation,
+.prose .token.operator {
+  color: var(--bone-quiet);
+}
+
+.prose .token.string,
+.prose .token.char,
+.prose .token.number,
+.prose .token.boolean {
+  color: var(--bone-body);
+}
+
+.prose .token.keyword,
+.prose .token.property,
+.prose .token.key,
+.prose .token.table,
+.prose .token.function,
+.prose .token.builtin {
+  color: var(--bone);
+}
+
+.prose .token.variable,
+.prose .token.atrule,
+.prose .token.parameter {
+  color: var(--bone-lede);
+}

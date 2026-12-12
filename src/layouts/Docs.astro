@@ -1,0 +1,210 @@
+---
+// A docs page, as docs-b-masthead draws it (the direction David picked, 12 December 2026): the
+// header, the sidebar of every page by section, the page (its title in Oyez Display capitals,
+// without the landing page's full stop: David, 12 December 2026), and what is on it, with the
+// search over all of it. The calm side of a loud brand: made to be read long, in mono at the
+// text's size, the display face only where a page or a question is named.
+//
+// Pages stay static HTML. Two scripts, the copy buttons and the search, and the docs read whole
+// without them: the sidebar, the links and the `.md` of each page need none.
+import Layout from "./Layout.astro";
+import DocsTop from "../components/docs/DocsTop.astro";
+import Search from "../components/docs/Search.astro";
+import { grouped, href, type Doc } from "../docs/pages";
+import "../styles/prose.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** The page's address (`/docs/agents/mcp`): canonical, and which sidebar line is current. */
+  path: string;
+  /** Every page, in order: the sidebar. */
+  docs: Doc[];
+  data?: Record<string, unknown>[];
+  kind?: "website" | "article";
+  noindex?: boolean;
+  /** Whether the page has its Markdown at its address plus `.md` (the 404 has none). */
+  markdown?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  docs,
+  data = [],
+  kind = "article",
+  noindex = false,
+  markdown = true,
+} = Astro.props;
+const sections = grouped(docs);
+---
+
+<Layout
+  title={title}
+  description={description}
+  path={path}
+  image="/og/docs.png"
+  kind={kind}
+  data={data}
+  noindex={noindex}
+>
+  {markdown && <link slot="head" rel="alternate" type="text/markdown" href={`${path}.md`} />}
+  <DocsTop />
+  <div class="shell">
+    <details class="menu">
+      <summary>Every page</summary>
+      <nav aria-label="Docs, on a small screen">
+        {sections.map((section) => (
+          <div class="group">
+            <p class="group-title">{section.title}</p>
+            <ul>
+              {section.docs.map((doc) => (
+                <li>
+                  <a href={href(doc)} aria-current={href(doc) === path ? "page" : undefined}>
+                    {doc.data.nav ?? doc.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </details>
+    <aside class="side" aria-label="Docs">
+      {sections.map((section) => (
+        <div class="group">
+          <p class="group-title">{section.title}</p>
+          <ul>
+            {section.docs.map((doc) => (
+              <li>
+                <a href={href(doc)} aria-current={href(doc) === path ? "page" : undefined}>
+                  {doc.data.nav ?? doc.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </aside>
+    <main class="main">
+      <slot />
+    </main>
+    <slot name="toc" />
+  </div>
+  <Search />
+</Layout>
+
+<script>
+  import "../docs/copy";
+</script>
+
+<style>
+  :global(:root) {
+    --docs-top: 80px;
+  }
+
+  :global(html) {
+    scroll-padding-top: calc(var(--docs-top) + 24px);
+  }
+
+  .shell {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr) 248px;
+    max-width: 1520px;
+    margin: 0 auto;
+  }
+
+  .side {
+    position: sticky;
+    top: var(--docs-top);
+    align-self: start;
+    height: calc(100vh - var(--docs-top));
+    overflow: auto;
+    padding: 40px 32px 48px var(--gutter);
+  }
+
+  .group {
+    margin-bottom: 28px;
+  }
+
+  .group-title {
+    margin: 0 0 8px;
+    color: var(--bone);
+    font: 900 17px/1 var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .side a,
+  .menu a {
+    display: block;
+    padding: 4px 0 4px 12px;
+    border-left: var(--rule) solid var(--frame);
+    color: var(--bone-quiet);
+    font-size: var(--size-label);
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  .side a:hover,
+  .menu a:hover {
+    color: var(--bone);
+  }
+
+  .side a[aria-current],
+  .menu a[aria-current] {
+    border-left-color: var(--bone);
+    color: var(--bone);
+  }
+
+  .main {
+    padding: 56px clamp(24px, 4.5vw, 72px) 140px;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  @media (max-width: 1200px) {
+    .shell {
+      grid-template-columns: 260px minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .shell {
+      display: block;
+    }
+
+    .side {
+      display: none;
+    }
+
+    .menu {
+      display: block;
+      padding: 16px var(--gutter);
+      border-bottom: var(--hairline-width) solid var(--frame);
+    }
+
+    .menu summary {
+      color: var(--bone);
+      font: var(--size-label) var(--font);
+      cursor: pointer;
+    }
+
+    .menu nav {
+      padding-top: 24px;
+    }
+
+    .main {
+      padding: 40px var(--gutter) 96px;
+    }
+  }
+</style>

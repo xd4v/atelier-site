@@ -1,0 +1,172 @@
+---
+// The docs' search, as the mockup drew it (docs-b-masthead): a panel under a bone rule, the words
+// typed large, each result the heading and where it is. A native <dialog>, so it takes the
+// keyboard and Esc closes it without a script of ours; filling it is src/docs/search.ts.
+---
+
+<dialog class="search" aria-label="Search the docs">
+  <div class="k">
+    <div class="k-input">
+      <span class="k-prompt" aria-hidden="true">
+        ›
+      </span>
+      <input
+        type="search"
+        placeholder="Search the docs"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-controls="search-results"
+        aria-expanded="false"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd>esc</kbd>
+    </div>
+    <ul class="results" id="search-results" role="listbox" aria-label="Results"></ul>
+    <p class="k-foot">
+      <span>
+        <kbd>↑</kbd>
+        <kbd>↓</kbd> move
+      </span>
+      <span>
+        <kbd>↵</kbd> go
+      </span>
+      <span>
+        <kbd>esc</kbd> close
+      </span>
+      <span class="count" aria-live="polite"></span>
+    </p>
+  </div>
+</dialog>
+
+<script>
+  import "../../docs/search";
+</script>
+
+<style>
+  .search {
+    width: min(760px, calc(100vw - 32px));
+    max-height: calc(100vh - 192px);
+    margin: 96px auto auto;
+    padding: 0;
+    border: var(--hairline-width) solid var(--frame);
+    border-top: var(--rule) solid var(--bone);
+    background: var(--night);
+    color: var(--bone-body);
+  }
+
+  .search::backdrop {
+    background: rgb(14 15 19 / 86%);
+  }
+
+  .k {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 196px);
+  }
+
+  .k-input {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    height: 72px;
+    padding: 0 20px;
+    border-bottom: var(--hairline-width) solid var(--frame);
+  }
+
+  .k-prompt {
+    color: var(--bone-quiet);
+    font: 22px var(--font);
+  }
+
+  input {
+    all: unset;
+    flex: 1;
+    color: var(--bone);
+    font: 22px var(--font);
+  }
+
+  input::placeholder {
+    color: var(--bone-quiet);
+  }
+
+  input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .k-input kbd {
+    color: var(--bone-quiet);
+    font: var(--size-meta) var(--font);
+  }
+
+  .results {
+    overflow-y: auto;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+  }
+
+  .results:empty {
+    display: none;
+  }
+
+  .results :global(a) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 16px;
+    padding: 12px;
+    color: var(--bone-quiet);
+    text-decoration: none;
+  }
+
+  .results :global(a[aria-selected="true"]) {
+    background: var(--selected);
+    box-shadow: inset var(--rule) 0 0 var(--bone);
+  }
+
+  .results :global(.r-title) {
+    color: var(--bone);
+    font-size: var(--size-text);
+  }
+
+  .results :global(.r-where) {
+    font-size: var(--size-meta);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .results :global(.r-text) {
+    grid-column: 1 / -1;
+    color: var(--bone-body);
+    font-size: var(--size-label);
+  }
+
+  .results :global(mark) {
+    background: none;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--bone);
+    text-underline-offset: 3px;
+  }
+
+  .k-foot {
+    display: flex;
+    flex: none;
+    gap: 20px;
+    margin: 0;
+    padding: 10px 16px;
+    border-top: var(--hairline-width) solid var(--frame);
+    color: var(--bone-quiet);
+    font-size: var(--size-meta);
+  }
+
+  .k-foot kbd {
+    color: var(--bone-body);
+    font: inherit;
+  }
+
+  .count {
+    margin-left: auto;
+  }
+</style>

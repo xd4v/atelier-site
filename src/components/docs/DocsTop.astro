@@ -1,0 +1,130 @@
+---
+// The docs' header, the landing page's turned down a step (docs-b-masthead, the direction David
+// picked, 12 December 2026): the box and DOCS in Oyez Display, the search, the way home and the
+// one blue button, over a bone rule. It stays at the top while a page scrolls: the docs are read
+// long, and the search and the button stay in reach.
+import Mark from "../Mark.astro";
+import Download from "../Download.astro";
+---
+
+<header class="top">
+  <a class="home" href="/" aria-label="oyez, home">
+    <Mark kind="box" />
+  </a>
+  <a class="docs" href="/docs">
+    Docs
+  </a>
+  <a class="search-btn" href="/docs" data-search aria-label="Search the docs (⌘K)">
+    <span>Search the docs</span>
+    <kbd>⌘K</kbd>
+  </a>
+  <nav class="links" aria-label="Site">
+    <a href="/">Home</a>
+  </nav>
+  <Download />
+</header>
+
+<style>
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: var(--docs-top);
+    padding: 0 var(--gutter);
+    border-bottom: var(--rule) solid var(--bone);
+    background: var(--night);
+  }
+
+  .home {
+    display: flex;
+  }
+
+  .home :global(.mark) {
+    height: 30px;
+  }
+
+  .docs {
+    margin-left: -6px;
+    color: var(--bone);
+    font: 900 26px/1 var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 300px;
+    height: 40px;
+    margin-left: 24px;
+    padding: 0 14px;
+    border: var(--hairline-width) solid var(--frame);
+    color: var(--bone-quiet);
+    font: var(--size-label) var(--font);
+    text-decoration: none;
+  }
+
+  .search-btn:hover {
+    border-color: var(--bone-quiet);
+    color: var(--bone);
+  }
+
+  kbd {
+    font: inherit;
+  }
+
+  .links {
+    display: flex;
+    gap: 24px;
+    margin-left: auto;
+  }
+
+  .links a {
+    color: var(--bone-body);
+    font: var(--size-label) var(--font);
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--bone);
+  }
+
+  @media (max-width: 960px) {
+    .search-btn {
+      width: auto;
+      margin-left: auto;
+    }
+
+    .search-btn span {
+      display: none;
+    }
+
+    .links {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .top {
+      gap: 14px;
+    }
+
+    .home :global(.mark) {
+      height: 24px;
+    }
+
+    .docs {
+      font-size: 21px;
+    }
+
+    .top :global(.download) {
+      display: none;
+    }
+  }
+</style>
