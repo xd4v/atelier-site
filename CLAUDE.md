@@ -40,7 +40,9 @@ is the look it replaced; its drawings of the product still hold.
 - **Two faces.** Oyez Display (`--font-display`: the brand's own, Archivo made monoline with the
   wordmark's O Y E Z and round dots, built in the oyez repo's `brand/oyez/font`), in capitals,
   tracking -4.5%, for anything said out loud: a headline, a column's title, a number. JetBrains Mono
-  for every other word, the body included. Headlines end with a full stop. Its one exception,
+  for every other word, the body included. Headlines end with a full stop, and an apostrophe in
+  one is the typographer's (’, the face's round full stop with a tail), never the straight one
+  (David, 12 December 2026). Its one exception,
   sparing (David, 11 December 2026: "just one maybe two use, to make it pop"): a statement in
   sentence case under a section's words (`.statement`), two on the page at most, in Archivo 900
   (`--font-statement`), since Oyez Display has no lowercase.
