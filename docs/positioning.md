@@ -85,6 +85,22 @@ section). Plain words at the top of the page; keys and how it works come further
   when it needs you, on the board and in the sidebar. **You see where you are needed at a
   glance.**
 
+### 2b. The loop
+
+Relief, live, right after the board's lights (`landing-page/video-host-landing`): thirty seconds
+of the app recorded as it runs, on a made-up project (`docs/video/script.md`). Five agents work;
+one asks before it touches the database, ⇧⌘U, `yes`, it carries on; another fixes its test,
+writes its summary and moves its own task to review; it is opened, then moved to done and its
+checks run. Shortcuts are captioned under the window. It plays only while on screen; with
+reduced motion, its first frame and the controls.
+
+- **Heading** (draft): Thirty seconds of your afternoon.
+- **Body** (draft): Five agents on one board. One stops to ask before it touches the database:
+  ⇧⌘U takes you there, you answer, it carries on. Another fixes its test, writes up what it did
+  and moves its own task to review. **You only go where you are needed.**
+- **Under it** (draft): Recorded in oyez as it runs, in real time. The project is made up. The
+  app is not.
+
 ### 3. The dot (Pillar 1)
 
 Merged into 2 (David, 11 December 2026): a section of the dot's five states read as a brief, not
@@ -238,14 +254,10 @@ it, `oyez.sh – Oh, Yeah.`
   twenty minutes waiting for a permission I never saw. So I built oyez: every task gets its own
   space, and one dot tells you, everywhere, which agent needs you. Native, Rust, plain markdown
   files in git. Free for individuals."
-- **The 30-second video** (the hero's loop, if motion is used): the board, three tasks, two dots
-  breathing lime. One turns blue; a banner slides in. ⇧⌘U: the space opens on the waiting pane.
-  Enter to allow; the dot goes lime. The agent finishes and its card slides into review on its
-  own. Cut to the space: the diff since you looked, two lines selected, ⌘L, a note typed into
-  the agent's pane. Its next round; the card moves to done, then its checks pass one line at a
-  time (`✓ cargo test · 41 passed  ✓ git push  ✓ gh pr create`), the task goes quiet. End on
-  the done timeline: the task lands at the top of today, its dot quiet among the week's work.
-  No voice-over, no music bed; the app's own sounds, which is to say none.
+- **The 30-second video:** the loop (2b), as `docs/video/script.md` says it: the app recorded as
+  it runs, five agents on a made-up project, the shortcuts captioned under the window. No
+  voice-over, no music bed; the app's own sounds, which is to say none. The diff and ⌘L wait for
+  item 8 of §9 here.
 
 ---
 
