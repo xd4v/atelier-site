@@ -2,11 +2,12 @@
 // 1. Hero (`docs/positioning.md` §7), as the brand draws it (oyez repo, creative-work,
 // B2-Applied): the headline, the loudest thing on the page, across the whole width; under it the
 // sub, with the install command and a quiet line beside it; then the product, right under the
-// headline, live. The one solid blue is the nav's button (Top.astro), which is part of the hero.
+// headline, live: the loop, the app recorded as it runs (David, 12 December 2026; HeroBoard, the
+// board drawn and playing, stays for reuse). The one solid blue is the nav's button (Top.astro), which is part of the hero.
 // The arc's first feeling, anxiety, is the reader's own; the hero promises the relief.
 import Top from "../components/Top.astro";
 import Install from "../components/Install.astro";
-import HeroBoard from "./HeroBoard.astro";
+import Loop from "../components/Loop.astro";
 import { fine } from "../site";
 ---
 
@@ -35,7 +36,7 @@ import { fine } from "../site";
       </div>
     </div>
     <div class="stage">
-      <HeroBoard />
+      <Loop />
     </div>
   </div>
 </section>

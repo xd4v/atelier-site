@@ -53,10 +53,12 @@ keep the sections' old places.
   and across from the box, as the brand draws a hero. Beside the sub, `brew install --cask oyez`
   with a copy button; under it, quiet: `MACOS · FREE FOR INDIVIDUALS`, then Claude Code, Codex, pi
   and any CLI agent. **confirm** the cask (L0 calls 1 and 2) and the price line (L0 call 3).
-- **Visual:** the board, drawn live: three agents breathe lime; one turns blue, asking permission,
-  and a macOS banner slides in (`Claude Code needs permission`); ⇧⌘U is pressed, it works again;
-  a task slides into review on its own. The status bar reads `2 agents working · 1 waiting on you`
-  while one waits. No laptop frame, no gradient.
+- **Visual** (David, 12 December 2026): the loop, thirty seconds of the app recorded as it runs
+  (`docs/video/script.md`): five agents at work; one asks before a migration, ⇧⌘U, `yes`, it
+  carries on; another fixes its test, writes its summary and moves its own task to review; it is
+  opened, then moved to done while its checks run. The shortcuts are captioned under the window.
+  No laptop frame, no gradient. The board drawn live it replaced (`HeroBoard`: three agents
+  breathe lime, one turns blue, ⇧⌘U, a task slides into review on its own) stays for reuse.
 
 Headline alternatives, in order of preference: "Run five agents. Miss none." / "See every agent.
 Answer the one that needs you."
@@ -84,22 +86,6 @@ section). Plain words at the top of the page; keys and how it works come further
 - **Its body:** Every task is a card, and every agent on it has a light: lime while it works, blue
   when it needs you, on the board and in the sidebar. **You see where you are needed at a
   glance.**
-
-### 2b. The loop
-
-Relief, live, right after the board's lights (`landing-page/video-host-landing`): thirty seconds
-of the app recorded as it runs, on a made-up project (`docs/video/script.md`). Five agents work;
-one asks before it touches the database, ⇧⌘U, `yes`, it carries on; another fixes its test,
-writes its summary and moves its own task to review; it is opened, then moved to done and its
-checks run. Shortcuts are captioned under the window. It plays only while on screen; with
-reduced motion, its first frame and the controls.
-
-- **Heading** (draft): Thirty seconds of your afternoon.
-- **Body** (draft): Five agents on one board. One stops to ask before it touches the database:
-  ⇧⌘U takes you there, you answer, it carries on. Another fixes its test, writes up what it did
-  and moves its own task to review. **You only go where you are needed.**
-- **Under it** (draft): Recorded in oyez as it runs, in real time. The project is made up. The
-  app is not.
 
 ### 3. The dot (Pillar 1)
 
@@ -254,7 +240,7 @@ it, `oyez.sh – Oh, Yeah.`
   twenty minutes waiting for a permission I never saw. So I built oyez: every task gets its own
   space, and one dot tells you, everywhere, which agent needs you. Native, Rust, plain markdown
   files in git. Free for individuals."
-- **The 30-second video:** the loop (2b), as `docs/video/script.md` says it: the app recorded as
+- **The 30-second video:** the hero's loop (1), as `docs/video/script.md` says it: the app recorded as
   it runs, five agents on a made-up project, the shortcuts captioned under the window. No
   voice-over, no music bed; the app's own sounds, which is to say none. The diff and ⌘L wait for
   item 8 of §9 here.

@@ -1,6 +1,6 @@
 # The loop: its script
 
-A 30-second loop of the real app, on the page after the board's lights (`src/sections/Loop.astro`,
+A 30-second loop of the real app, the hero's picture (`src/components/Loop.astro`,
 `landing-page/video-host-landing`). Recorded by the agent in a second oyez with a home of its own,
 on a made-up vault, so nothing of David's shows. Every screen is the app as it draws itself, in
 real time; what is staged is the project and what the agents say.
@@ -77,8 +77,8 @@ with no sound track:
 
 - AV1 in MP4, the first source: 0.79 MB.
 - H.264 in MP4, for the browsers without AV1: 0.63 MB.
-- The poster, the first frame, which Astro makes AVIF (41 KB): the section reads complete before
+- The poster, the first frame, which Astro makes AVIF (41 KB): the hero reads complete before
   the video and without it, and a reader who asked for reduced motion gets it with the controls.
 
-On the page it is fetched and plays only while on screen (`Loop.astro`'s script), served from the
+On the page it plays while on screen and pauses off it (`Loop.astro`'s script), served from the
 site itself under a hashed name, cached for a year (the CSP stays self only).

@@ -59,7 +59,7 @@ is the look it replaced; its drawings of the product still hold.
   the lines kept on the page go a step past `positioning.md` §7 rule 4 (one dry line a section,
   never at the agents); the oyez repo's `positioning.md` follows (`oyez/voice-goes-street`).
 - **It cuts, it does not animate.** The page has no motion of its own; what moves is the product,
-  in its drawings (a working dot breathing, the hero's board playing).
+  in its drawings and the hero's loop (a working dot breathing, the app recorded as it runs).
 - **The product is drawn as it is, silent:** in HTML at its own size, scaled to fit (`Drawn`), in
   its own mono, hairlines, dots and radii, no capitals, no logo inside a drawing of the app.
 
@@ -76,7 +76,7 @@ constant it copies. The page obeys the app's colour rules, and teaches them:
 
 The site sells a fast native app; it must be fast itself.
 
-- **Client JavaScript only where the product moves** (the hero's board playing) and for the copy
+- **Client JavaScript only where the product moves** (the hero's loop) and for the copy
   button. A component that needs any says why in a
   comment, and the commit says it too. The page reads complete without it, and it never shifts
   the layout: what scripts change is drawn first on the server, and moves are transforms.

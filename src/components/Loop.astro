@@ -1,0 +1,56 @@
+---
+// The loop (docs/video/script.md): thirty seconds of the app recorded as it runs, on a made-up
+// project (scripts/video), the shortcuts captioned under the window. The hero's picture since
+// David, 12 December 2026 (HeroBoard, the board drawn and playing, kept for reuse). AV1 first,
+// H.264 for the browsers without it; the poster is the first frame, so the hero reads complete
+// before the video and without it.
+import { getImage } from "astro:assets";
+import poster from "../assets/video/loop-poster.png";
+import av1 from "../assets/video/loop.av1.mp4?url";
+import h264 from "../assets/video/loop.h264.mp4?url";
+
+const still = await getImage({ src: poster, format: "avif", width: 1920 });
+---
+
+<video
+  class="loop"
+  width="1920"
+  height="1296"
+  poster={still.src}
+  autoplay
+  muted
+  loop
+  playsinline
+  aria-label="oyez running five agents on a board: one asks a question and is answered, another finishes its task, which is moved to done while its checks run."
+>
+  <source src={av1} type='video/mp4; codecs="av01.0.12M.08"' />
+  <source src={h264} type='video/mp4; codecs="avc1.640033"' />
+</video>
+
+<script>
+  // The product moving (CLAUDE.md, Weight and speed): the loop pauses while it is off screen and
+  // plays again on it. A reader who asked for reduced motion gets its poster and the controls, to
+  // play it if they choose. Without this script it simply plays.
+  const loop = document.querySelector<HTMLVideoElement>("video.loop");
+  if (loop && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    loop.pause();
+    loop.controls = true;
+  } else if (loop) {
+    new IntersectionObserver(([seen]) => {
+      if (seen?.isIntersecting) {
+        loop.play().catch(() => {});
+      } else {
+        loop.pause();
+      }
+    }).observe(loop);
+  }
+</script>
+
+<style>
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--night);
+  }
+</style>
