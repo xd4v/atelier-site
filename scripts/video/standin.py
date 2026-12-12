@@ -41,7 +41,8 @@ def say(*lines: str, pause: float = 0.0) -> None:
 
 
 def pnpm_header(script: str, command: str) -> None:
-    say(f"\n> web@ {script} {os.getcwd()}", f"> {command}\n")
+    # pnpm says the folder too; the take's would say where it was staged.
+    say(f"\n> web@ {script}", f"> {command}\n")
 
 
 SPEC = "tests/checkout.spec.ts"
@@ -132,7 +133,7 @@ def pnpm(args: list[str]) -> None:
         build()
     elif args == ["test"]:
         pnpm_header("test", "vitest run")
-        say(" RUN  v3.2.4 " + os.getcwd(), "", pause=0.4)
+        say(" RUN  v3.2.4", "", pause=0.4)
         for name, count in [("tests/login.test.ts", 6), ("lib/money.test.ts", 4), ("lib/cart.test.ts", 9)]:
             say(f" ✓ {name} ({count} tests) {count * 7}ms", pause=0.25)
         say(" ✓ 11 more files (22 tests)", "", " Test Files  14 passed (14)", "      Tests  41 passed (41)", "   Duration  1.62s")

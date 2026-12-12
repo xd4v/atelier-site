@@ -24,6 +24,9 @@ WIDTH, HEIGHT, SCALE = 1920, 1200, 1.5
 BAND = 96
 FPS = 30
 NIGHT = "0x0e0f13"
+# Where macOS draws its recording dot in the 2560 by 1600 take, and the title bar under it.
+DOT = (2535, 10, 16, 14)
+TITLE_BAR = "0x0a0c10"
 OUT = SITE / "src/assets/video"
 
 
@@ -52,8 +55,12 @@ def main() -> None:
     # The picture: from T0, 30 seconds, a constant 30 frames a second, at 1920, the band under it
     # and each caption over the band for its time. Colours stay sRGB's, said as BT.709.
     inputs = ["-ss", f"{start:.3f}", "-t", f"{beats.END:.3f}", "-i", str(take / "take.mov")]
+    # macOS's screen recording dot, over the title bar's right end, painted out in the title bar's
+    # own colour.
+    dot = f"drawbox=x={DOT[0]}:y={DOT[1]}:w={DOT[2]}:h={DOT[3]}:color={TITLE_BAR}:t=fill"
     graph = [
-        f"[0:v]fps={FPS},scale={WIDTH}:{HEIGHT}:flags=lanczos,pad={WIDTH}:{HEIGHT + BAND}:0:0:color={NIGHT}[v0]",
+        f"[0:v]scale=in_color_matrix=bt709:in_range=tv,format=rgb24,{dot},fps={FPS},"
+        f"scale={WIDTH}:{HEIGHT}:flags=lanczos,pad={WIDTH}:{HEIGHT + BAND}:0:0:color={NIGHT}[v0]",
     ]
     for n, (begin, end, _, _) in enumerate(beats.CAPTIONS):
         inputs += ["-i", str(captions / f"{n}.png")]

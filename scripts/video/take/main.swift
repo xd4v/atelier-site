@@ -20,6 +20,7 @@ struct Plan: Decodable {
         let x: Double?
         let y: Double?
     }
+    let origin: [Double]?  // the window's top left, in points; the screen's top right if none
     let pid: Int32
     let size: [Double]  // the window, in points
     let backdrop: [Double]  // its ground, RGB 0 to 1
@@ -103,6 +104,36 @@ func place(pid: pid_t, frame: CGRect) -> Bool {
     return true
 }
 
+// Brings the app to the front through Accessibility, which works whoever is in front (macOS
+// lets an app take the front only when the one there yields), and says whether it is there.
+func focused() -> pid_t? {
+    var app: CFTypeRef?
+    guard AXUIElementCopyAttributeValue(AXUIElementCreateSystemWide(), kAXFocusedApplicationAttribute as CFString, &app) == .success,
+        let element = app
+    else { return nil }
+    var pid: pid_t = 0
+    AXUIElementGetPid(element as! AXUIElement, &pid)
+    return pid
+}
+
+func front(_ pid: pid_t) async -> Bool {
+    let app = AXUIElementCreateApplication(pid)
+    for _ in 0..<3 {
+        if focused() == pid { return true }
+        NSRunningApplication(processIdentifier: pid)?.activate(options: [.activateAllWindows])
+        AXUIElementSetAttributeValue(app, kAXFrontmostAttribute as CFString, kCFBooleanTrue)
+        var windows: CFTypeRef?
+        if AXUIElementCopyAttributeValue(app, kAXWindowsAttribute as CFString, &windows) == .success,
+            let window = (windows as? [AXUIElement])?.first
+        {
+            AXUIElementSetAttributeValue(window, kAXMainAttribute as CFString, kCFBooleanTrue)
+            AXUIElementPerformAction(window, kAXRaiseAction as CFString)
+        }
+        try? await Task.sleep(nanoseconds: 300_000_000)
+    }
+    return focused() == pid
+}
+
 // ---- the recording --------------------------------------------------------------------------
 
 final class Recorder: NSObject, SCStreamOutput {
@@ -156,6 +187,13 @@ func run(_ plan: Plan) async {
         log("needs Accessibility")
         return
     }
+    // macOS shows its Screen Recording request only when asked outright.
+    if !CGPreflightScreenCaptureAccess() {
+        CGRequestScreenCaptureAccess()
+        log("needs Screen Recording: asked")
+        try? await Task.sleep(nanoseconds: 1_000_000_000)
+        return
+    }
     let content: SCShareableContent
     do {
         content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
@@ -170,7 +208,9 @@ func run(_ plan: Plan) async {
 
     // The window at the screen's top right, under the menu bar, where macOS shows its banners.
     let menuBar = screen.frame.maxY - screen.visibleFrame.maxY
-    let frame = CGRect(x: screen.frame.width - plan.size[0], y: menuBar, width: plan.size[0], height: plan.size[1])
+    let frame = CGRect(
+        x: plan.origin?[0] ?? screen.frame.width - plan.size[0], y: plan.origin?[1] ?? menuBar,
+        width: plan.size[0], height: plan.size[1])
     point(40, screen.frame.height - 40)
 
     // A plain ground behind it, over everything else.
@@ -182,12 +222,11 @@ func run(_ plan: Plan) async {
     NSApp.activate(ignoringOtherApps: true)
     ground.orderFrontRegardless()
 
-    guard let target = NSRunningApplication(processIdentifier: plan.pid) else { return log("no app \(plan.pid)") }
-    target.activate()
-    try? await Task.sleep(nanoseconds: 400_000_000)
+    guard NSRunningApplication(processIdentifier: plan.pid) != nil else { return log("no app \(plan.pid)") }
     if !place(pid: plan.pid, frame: frame) { return log("cannot place the window") }
     log("window at \(frame)")
-    target.activate()
+    if !(await front(plan.pid)) { return log("the app would not come to the front: no take") }
+    log("in front")
 
     let scale = screen.backingScaleFactor
     let configuration = SCStreamConfiguration()
@@ -216,13 +255,29 @@ func run(_ plan: Plan) async {
         return log("cannot capture: \(error.localizedDescription)")
     }
 
-    for action in plan.actions {
+    var stopped = false
+    for action in plan.actions where !stopped {
         await sleep(until: action.at)
+        // A key, a click or a pointer only ever goes to the app: anywhere else, the take stops.
+        if action.do != "front", focused() != plan.pid, !(await front(plan.pid)) {
+            log("\(action.do) not sent: \(focused().map(String.init) ?? "nothing") in front, not \(plan.pid); take stopped")
+            stopped = true
+            break
+        }
         switch action.do {
         case "key": press(action.keys ?? "")
         case "type": type(action.text ?? "")
         case "mouse": point(frame.minX + (action.x ?? 0), frame.minY + (action.y ?? 0))
         case "away": point(40, screen.frame.height - 40)
+        case "click":
+            let at = CGPoint(x: frame.minX + (action.x ?? 0), y: frame.minY + (action.y ?? 0))
+            point(at.x, at.y)
+            for type in [CGEventType.leftMouseDown, .leftMouseUp] {
+                CGEvent(mouseEventSource: nil, mouseType: type, mouseCursorPosition: at, mouseButton: .left)?
+                    .post(tap: .cghidEventTap)
+                usleep(40_000)
+            }
+        case "front": _ = await front(plan.pid)
         default: break
         }
         log("\(action.do) \(action.keys ?? action.text ?? "")")

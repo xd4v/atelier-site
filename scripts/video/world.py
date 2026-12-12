@@ -345,7 +345,7 @@ def task_file(board: str, task: tuple) -> str:
     lines = ["---", f"status: {status}", f"created: {created}", f"repos: [{REPO_OF[board]}]"]
     if assignee:
         lines.append(f"assignee: {assignee}")
-    lines += ["---", "", f"# {title}", "", "## Spec", spec, "", "## Implementation", IMPLEMENTATION_NOTE, ""]
+    lines += ["---", "", f"# {title}", "", "## Spec", spec, "", "## Implementation", IMPLEMENTATION_NOTE, "", "## Open questions"]
     return "\n".join(lines) + "\n"
 
 
@@ -357,6 +357,8 @@ def make_vault() -> None:
     for board, tasks in (("web", WEB), ("api", API), ("docs", DOCS)):
         for task in tasks:
             write(VAULT / "boards" / board / f"{task[0]}.md", task_file(board, task), ago=task[4])
+    # The window opens on web, as the app saves where a window was (else it shows the first board).
+    write(VAULT / ".oyez/windows.json", json.dumps({"schema": 1, "windows": [{"board": "web"}]}) + "\n")
     git(VAULT, "add", ".")
     git(VAULT, "commit", "-q", "-m", "acme: the boards", when=NOW - 10 * DAY, who=PEOPLE[ME])
     # Each file keeps the time it last changed: the card's age, and the column's order.
