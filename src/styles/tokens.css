@@ -68,6 +68,9 @@
   --font-display: var(--font-oyez), "Arial Black", sans-serif;
   --font: var(--font-mono), monospace; /* theme.rs FAMILY: the page's words and the product's */
   --tracking-display: -0.045em; /* brand/oyez/README.md: -4.5%, in capitals */
+  /* A title's hyphens, dashes and ¡ ¿ on the capitals' height: Oyez Display's case forms. A statement
+   * in sentence case keeps them where the lowercase wants them. */
+  --features-display: "case";
   /*
    * The display steps (tokens.css display-xl to display-s), each from a phone's width to the
    * boards' 1440 px hero, where the headline is set at 156 px (B2-Applied, shown at 67%).
